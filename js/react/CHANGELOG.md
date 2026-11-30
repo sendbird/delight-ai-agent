@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.47.3 (Nov 30, 2026) with ChatSDK ^4.22.18
+
+
+### Patch Changes
+
+- Fix the messenger to honor the `prefers-reduced-motion` setting by disabling window open/expand transitions, screen navigation animations, message width transitions, and loading spinner rotation
+- Fix conversation auto-scroll to jump instantly instead of animating, and keep following new messages after sending, when reduced motion is preferred
+
 ## v1.47.2 (Nov 27, 2026) with ChatSDK ^4.22.17
 
 
