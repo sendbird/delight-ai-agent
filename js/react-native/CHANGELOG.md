@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.33.1 (Nov 30, 2026) with ChatSDK ^4.22.18
+
+
+### Patch Changes
+
+- Fix loading spinners and placeholders to stop animating when the device's reduce-motion setting is enabled
+- Fix the bottom sheet to respect reduce motion, to present when the motion preference is unavailable, and to keep swipe-to-dismiss gestures and action callbacks working across rerenders
+- Fix the conversation list to follow the bottom for received messages, streaming responses, shrinking content, and pending sends without animation when reduce motion is enabled, and to keep the typing indicator visible
+- Fix the conversation list losing its scroll position or fling momentum while a gesture is active
+
 ## v1.33.0 (Nov 26, 2026) with ChatSDK ^4.22.17
 
 
