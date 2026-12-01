@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.48.0 (Dec 01, 2026) with ChatSDK ^4.22.18
+
+
+### Patch Changes
+
+- Updated dependencies
+  - @sendbird/ai-agent-messenger-react@1.48.0
+
 ## v1.47.3 (Nov 30, 2026) with ChatSDK ^4.22.18
 
 
