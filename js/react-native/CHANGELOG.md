@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.34.0 (Dec 01, 2026) with ChatSDK ^4.22.18
+
+
+### Minor Changes
+
+- Add `conversation.input.attachmentEnabled` config option to hide the attachment button in the message input
+
 ## v1.33.1 (Nov 30, 2026) with ChatSDK ^4.22.18
 
 
