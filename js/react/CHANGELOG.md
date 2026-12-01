@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.48.0 (Dec 01, 2026) with ChatSDK ^4.22.18
+
+
+### Minor Changes
+
+- Add `conversation.input.attachmentEnabled` config option to hide the attachment button and turn off file attachments, including drag-and-drop and paste, in the message input
+
 ## v1.47.3 (Nov 30, 2026) with ChatSDK ^4.22.18
 
 
