@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.0.0-citest.1 (Dec 03, 2026)
+
+### Improvements
+
+- `SendbirdMarkdownUI`, `SendbirdNetworkImage`, and `Splash` now ship as dynamic frameworks with dSYMs.
+
+### Fixes
+
+- Fixed a crash when a custom conversation header, list, or input, a custom conversation list header, or a custom conversation list cell declared its own stored properties, such as `@LayoutSlot` views. Their `init(frame:)` and `init(style:reuseIdentifier:)` initializers are now public and required so that app subclasses inherit them. A subclass that declares any designated initializer of its own, including one that overrides only `init?(coder:)`, must now implement `init(frame:)` or `init(style:reuseIdentifier:)`; the compiler reports the missing initializer.
+
+> **Notes**
+> This release does not change the CocoaPods distribution. Apps that integrate through CocoaPods are unaffected.
+
 ## v1.24.4 (Nov 20, 2026) with Chat SDK v4.39.15
 
 ### Improvements
