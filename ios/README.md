@@ -535,7 +535,7 @@ AIAgentMessenger.attachLauncher(
     aiAgentId: {AIAgentId}
 ) { params in
     params.language = "en" // (opt)default: Locale.preferredLanguages.first
-    params.countryCode = "US" // (opt)default: Locale.current.regionCode
+    params.countryCode = "US" // (opt)default: nil (the server applies its default)
     params.context = ["key": "value"] // (opt)
 }
 ```
@@ -546,7 +546,7 @@ AIAgentMessenger.presentConversation(
     aiAgentId: {AIAgentId}
 ) { params in
     params.language = "en" // (opt)default: Locale.preferredLanguages.first
-    params.countryCode = "US" // (opt)default: Locale.current.regionCode
+    params.countryCode = "US" // (opt)default: nil (the server applies its default)
     params.context = ["key": "value"] // (opt)
 }
 ```
