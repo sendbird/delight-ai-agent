@@ -24,7 +24,6 @@ This guide explains:
     - [Update SDK Theme](#update-sdk-theme)
     - [Deauthenticate and clear session](#deauthenticate-and-clear-session)
     - [Passing context object to Agent](#passing-context-object-to-agent)
-    - [Custom Localization Multi-language Support](#custom-localization-multi-language-support)
 
 ---
 
@@ -548,9 +547,5 @@ AIAgentMessenger.presentConversation(
 >   - See also: [List of common primary language subtags](https://en.wikipedia.org/wiki/IETF_language_tag#List_of_common_primary_language_subtags)
 > - `countryCode` value should follow the **ISO 3166** format.
 >   - For example, it might be "KR" for South Korea or "US" for the United States.
-
-### Custom Localization (Multi-language Support)
-
-AIAgent supports adding and customizing multi languages. For more information, see [this detail page](MULTILANGUAGE.md).
 
 [def]: #prerequisites
