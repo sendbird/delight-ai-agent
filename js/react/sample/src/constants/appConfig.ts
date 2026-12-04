@@ -3,6 +3,7 @@ type CONFIG = {
   aiAgentId: string;
   userId?: string;
   authToken?: string;
+  customApiHost?: string;
 };
 
 const DEFAULT_CONFIG: CONFIG = {
@@ -17,4 +18,5 @@ export const APP_CONFIG: CONFIG = {
   aiAgentId: import.meta.env.VITE_NEW_AI_AGENT_ID || DEFAULT_CONFIG.aiAgentId,
   userId: import.meta.env.VITE_NEW_USER_ID || DEFAULT_CONFIG.userId,
   authToken: import.meta.env.VITE_NEW_USER_AUTH_TOKEN || DEFAULT_CONFIG.authToken,
+  customApiHost: import.meta.env.VITE_CUSTOM_API_HOST,
 };

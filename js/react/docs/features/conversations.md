@@ -16,7 +16,7 @@ This guide explains:
     - [With FixedMessenger](#with-fixedmessenger)
     - [With direct presentation](#with-direct-presentation)
 - [Advanced configuration](#advanced-configuration)
-    - [Opening a specific conversation with channel URL](#opening-a-specific-conversation-with-channel-url)
+    - [Opening a specific conversation with channel ID](#opening-a-specific-conversation-with-channel-id)
     - [Start a conversation in multiple conversation mode](#start-a-conversation-in-multiple-conversation-mode)
 - [API references](#api-references)
 
@@ -87,7 +87,7 @@ import { FixedMessenger } from '@sendbird/ai-agent-messenger-react';
   aiAgentId={'YOUR_AI_AGENT_ID'}
   entryPoint={'Conversation'}
   language={'en-US'}
-  context={{ user_type: 'premium' }}
+  initialContext={{ user_type: 'premium' }}
 >
   <FixedMessenger.Style
     position={'start-bottom'}
@@ -146,7 +146,7 @@ This approach is recommended when:
 - You want to embed the conversation in a specific part of your UI.
 - You need custom navigation or layout control.
 - You want to build a full-page conversation experience.
-- You need to open a specific conversation programmatically with its `channelUrl`.
+- You need to open a specific conversation programmatically with its `channelId`.
 
 The following snippet demonstrates how to render a conversation directly by wrapping the `Conversation` component with `AgentProviderContainer`.
 
@@ -154,18 +154,18 @@ The following snippet demonstrates how to render a conversation directly by wrap
 import { AgentProviderContainer, Conversation } from '@sendbird/ai-agent-messenger-react';
 
 function DirectConversationView() {
-  const [channelUrl, setChannelUrl] = useState<string | undefined>();
+  const [channelId, setChannelId] = useState<string | undefined>();
 
   return (
     <AgentProviderContainer
       appId={'YOUR_APP_ID'}
       aiAgentId={'YOUR_AI_AGENT_ID'}
       language={'en-US'}
-      context={{ launch_source: 'direct_view' }}
     >
       <Conversation
-        channelUrl={channelUrl}
-        onClearChannelUrl={() => setChannelUrl(undefined)}
+        channelId={channelId}
+        onClearChannelId={() => setChannelId(undefined)}
+        initialContext={{ launch_source: 'direct_view' }}
       />
     </AgentProviderContainer>
   );
@@ -178,13 +178,13 @@ function DirectConversationView() {
 
 Beside the conversation mode, you can further configure how the conversation channels are created and built.
 
-When a new conversation begins, you can pass over user information to the channel so that AI agent can provide more personalized assistance to the user. This information is contained in a `context` object, which can be set at the creation of the conversation.
+When a new conversation begins, you can pass over user information to the channel so that AI agent can provide more personalized assistance to the user. This information is contained in a `context` object, which is sent once when a new conversation starts.
 
-Also, you can open a specific conversation channel by passing its URL, or manually create a new one while in multiple conversation mode.
+Also, you can open a specific conversation channel by passing its ID, or manually create a new one while in multiple conversation mode.
 
 #### Context object for personalized conversation
 
-The `context` object allows you to provide user's information to AI agents for more personalized service, such as their country code and language preference. This context can be set when creating conversations to enhance the user experience. Use the `FixedMessenger` component props to configure these settings at the provider level.
+The `context` object allows you to provide user's information to AI agents for more personalized service, such as their country code and language preference. This context is sent once, when a new conversation starts, to enhance the user experience. Use the `initialContext` prop of `FixedMessenger` to set it. To change it later, use `patchContext` or `updateContext` (see [Context object](../context-object.md)).
 
 ```tsx
 // Setting context through FixedMessenger props
@@ -193,7 +193,7 @@ The `context` object allows you to provide user's information to AI agents for m
   aiAgentId={'YOUR_AI_AGENT_ID'}
   language={'en-US'}  // IETF BCP 47 format
   countryCode={'US'}  // ISO 3166 format
-  context={{
+  initialContext={{
     customer_tier: 'premium',
     previous_interaction: 'support_ticket_123',
     user_preferences: 'technical_support'
@@ -201,9 +201,9 @@ The `context` object allows you to provide user's information to AI agents for m
 />
 ```
 
-### Opening a specific conversation with channel URL
+### Opening a specific conversation with channel ID
 
-You can open a specific conversation by passing its channel URL to the `Conversation` component. This is useful when you want to display a specific conversation directly without using the launcher.
+You can open a specific conversation by passing its channel ID to the `Conversation` component. This is useful when you want to display a specific conversation directly without using the launcher.
 
 ```tsx
 import { useState } from 'react';
@@ -211,7 +211,7 @@ import { FixedMessenger, Conversation, AgentProviderContainer } from '@sendbird/
 
 // Using Conversation component directly to open specific conversation
 function CustomMessengerView() {
-  const [channelUrl] = useState('sendbird_group_channel_12345');
+  const [channelId] = useState('YOUR_CHANNEL_ID');
 
   return (
     <AgentProviderContainer
@@ -219,8 +219,8 @@ function CustomMessengerView() {
       aiAgentId={'YOUR_AI_AGENT_ID'}
     >
       <Conversation
-        channelUrl={channelUrl}
-        onClearChannelUrl={() => {/* Handle clear */}}
+        channelId={channelId}
+        onClearChannelId={() => {/* Handle clear */}}
       />
     </AgentProviderContainer>
   );
@@ -241,7 +241,7 @@ function CreateConversationButton() {
 
   const handleCreateConversation = async () => {
     try {
-      const channelUrl = await createConversation({
+      const channelId = await createConversation({
         aiAgentId: 'YOUR_AI_AGENT_ID',
         language: 'en-US',
         country: 'US',
@@ -251,9 +251,9 @@ function CreateConversationButton() {
         }
       });
 
-      console.log('Successfully created conversation:', channelUrl);
+      console.log('Successfully created conversation:', channelId);
 
-      // You can now use this channelUrl to open the specific conversation
+      // You can now use this channelId to open the specific conversation
       // See "With direct presentation" section for details
 
     } catch (error) {
@@ -277,7 +277,7 @@ function CreateConversationButton() {
 </FixedMessenger>
 ```
 
->__Note__: The conversation is created for the user signed in when `createConversation()` is called. If a different user is signed in (or no one is) when it completes, the promise still resolves with its channel URL, but the conversation is not kept as the signed-in user's active conversation. If the user can change meanwhile, compare the latest `sdkUser?.userId` with the one at the call before opening the URL. The promise rejects if no user is signed in at the call or the request fails.
+>__Note__: The conversation is created for the user signed in when `createConversation()` is called. If a different user is signed in (or no one is) when it completes, the promise still resolves with its channel ID, but the conversation is not kept as the signed-in user's active conversation. If the user can change meanwhile, compare the latest `currentUser?.userId` with the one at the call before opening the channel. The promise rejects if no user is signed in at the call or the request fails.
 
 ---
 
@@ -295,7 +295,7 @@ Configuration options for the `FixedMessenger` component.
 | `userSessionInfo` | ManualSessionInfo \| AnonymousSessionInfo | - | User session information for authentication. |
 | `language` | string | navigator.language | Language setting following IETF BCP 47 format (e.g., "en-US", "ko-KR"). |
 | `countryCode` | string | - | Country code following ISO 3166 format (e.g., "US", "KR"). |
-| `context` | Record<string, string> | - | Context object for personalized AI agent responses. |
+| `initialContext` | Record<string, string> | - | Context object for personalized AI agent responses. Sent once, when a new conversation starts. |
 | `queryParams` | AIAgentQueryParams | - | Global default query parameters for AI agent. |
 | `config` | AIAgentConfig | - | Global default configuration for AI agent. |
 | `theme` | object | - | Theme customization for palette and typography. |
@@ -305,7 +305,7 @@ Configuration options for the `FixedMessenger` component.
 | `dir` | 'ltr' \| 'rtl' | - | Text direction for the widget. |
 | `entryStyle` | CSSProperties | - | Custom CSS styles for the entry container element. |
 | `rootElement` | HTMLElement | document.body | Root HTML element to which the messenger will be appended. |
-| `initialChannelUrl` | string | - | The URL of the channel to open initially when the messenger is first loaded, and again when the session user changes to a different user. Only the value given at mount is used. |
+| `initialChannelId` | string | - | The ID of the channel to open initially when the messenger is first loaded, and again when the session user changes to a different user. Only the value given at mount is used. |
 | `state` | { opened?: boolean; setOpened?: (value: boolean) => void; expanded?: boolean; setExpanded?: (value: boolean) => void; } | - | Custom state management for opened/expanded states. |
 
 ### FixedMessenger.Style Props
@@ -324,8 +324,9 @@ Configuration options for the `Conversation` component.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `channelUrl` | string | - | Channel URL to open. If not provided, uses active channel from context. |
-| `onClearChannelUrl` | () => void | - | Callback when channel URL should be cleared. |
+| `channelId` | string | - | Channel ID to open. If not provided, uses active channel from context. |
+| `onClearChannelId` | () => void | - | Callback when channel ID should be cleared. |
+| `initialContext` | Record<string, string> | - | Context to give the conversation when it starts. Sent once, only when the channel has no conversation yet. |
 | `onNavigateToConversationList` | () => void | - | Callback to navigate to conversation list. |
 | `shouldMarkAsRead` | boolean | true | Whether to mark messages as read when viewed. |
 | `style` | CSSProperties | - | Custom CSS styles for the conversation container. |
@@ -338,15 +339,15 @@ Access to messenger session context and conversation management functions.
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `sdkUser` | User \| null | Sendbird Chat SDK user object. |
+| `currentUser` | User \| null | The signed-in user. |
 
 - Methods
 
 | Method | Parameters | Return Type | Description |
 |--------|------------|-------------|-------------|
-| `createConversation` | params: ConversationCreateParams | Promise<string> | Creates a new conversation for the user signed in at call time and returns its channel URL. |
-| `refreshActiveChannel` | - | Promise<string> | Refreshes the active channel and returns URL. |
-| `authenticate` | - | Promise<MessengerSettingsResponse> | Authenticates the user session. |
+| `createConversation` | params: ConversationCreateParams | Promise<string> | Creates a new conversation for the user signed in at call time and returns its channel ID. |
+| `refreshActiveChannel` | - | Promise<string> | Refreshes the active channel and returns its ID. |
+| `authenticate` | - | Promise<void> | Authenticates the user session. |
 | `deauthenticate` | - | Promise<void> | Deauthenticates the user session. The session state is cleared even if signing out fails, and the promise then rejects with the error. |
 
 ### ConversationCreateParams

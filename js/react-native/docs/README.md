@@ -34,8 +34,8 @@ You can find them under the **Channels** > **Messenger** menu on the Delight AI 
 
 - React >= 18.0.0
 - React Native >= 0.80.0
-- @sendbird/chat ^4.22.13
 - react-native-mmkv >= 3.0.0
+- expo-network >= 7.0.0 or @react-native-community/netinfo >= 11.0.0
 - react-native-safe-area-context >= 5.0.0
 - date-fns >= 4.0.0
 - @react-native-clipboard/clipboard >= 1.0.0
@@ -51,7 +51,15 @@ Quickly install and initialize the AI Agent SDK by following the steps below.
 Install the package with its peer dependencies using npm or yarn:
 
 ```bash
-npm install @sendbird/ai-agent-messenger-react-native @sendbird/chat react-native-mmkv react-native-safe-area-context date-fns @react-native-clipboard/clipboard
+npm install @sendbird/ai-agent-messenger-react-native@beta react-native-mmkv react-native-safe-area-context date-fns @react-native-clipboard/clipboard
+```
+
+Install one network state module as well: `expo-network` for Expo projects, or `@react-native-community/netinfo` for bare React Native projects.
+
+```bash
+npm install expo-network
+# or
+npm install @react-native-community/netinfo
 ```
 
 **(Optional) File attachment support:**
@@ -76,17 +84,19 @@ npm install react-native-image-picker @react-native-documents/picker react-nativ
 
 ### Step 2. Configure native modules
 
-The SDK requires native module configuration. Only `mmkv` is required; picker modules are optional.
+The SDK requires native module configuration. `mmkv` and `netInfo` are required; picker modules are optional. `mmkv` is a function that opens the MMKV instance with the given ID, because the SDK keeps its data in several instances (react-native-mmkv v3: `(id) => new MMKV({ id })`).
 
 **Minimal setup (without file attachment):**
 
 ```tsx
 import { createMMKV } from 'react-native-mmkv';
+import * as Network from 'expo-network';
 
-const mmkv = createMMKV();
+const mmkv = (id: string) => createMMKV({ id });
 
 const nativeModules = {
   mmkv,
+  netInfo: Network,
 };
 ```
 
@@ -94,13 +104,15 @@ const nativeModules = {
 
 ```tsx
 import { createMMKV } from 'react-native-mmkv';
+import * as Network from 'expo-network';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 
-const mmkv = createMMKV();
+const mmkv = (id: string) => createMMKV({ id });
 
 const nativeModules = {
   mmkv,
+  netInfo: Network,
   imagePicker: ImagePicker,
   documentPicker: DocumentPicker,
 };
@@ -110,14 +122,16 @@ const nativeModules = {
 
 ```tsx
 import { createMMKV } from 'react-native-mmkv';
+import * as NetInfo from '@react-native-community/netinfo';
 import * as ImagePicker from 'react-native-image-picker';
 import * as DocumentPicker from '@react-native-documents/picker';
 import * as Permissions from 'react-native-permissions';
 
-const mmkv = createMMKV();
+const mmkv = (id: string) => createMMKV({ id });
 
 const nativeModules = {
   mmkv,
+  netInfo: NetInfo,
   imagePicker: ImagePicker,
   documentPicker: DocumentPicker,
   permissions: Permissions, // Required for react-native-image-picker
@@ -271,10 +285,10 @@ You can configure which screen appears first when opening the messenger:
 <FixedMessenger entryPoint={'ConversationList'} />
 ```
 
-You can also specify an initial channel URL to open a specific conversation:
+You can also specify an initial channel ID to open a specific conversation:
 
 ```tsx
-<FixedMessenger initialChannelUrl={'sendbird_group_channel_xxx'} />
+<FixedMessenger initialChannelId={'YOUR_CHANNEL_ID'} />
 ```
 
 ### Manage user sessions
@@ -339,7 +353,7 @@ You can manually control user authentication using `useMessengerSessionContext`.
 import { useMessengerSessionContext } from '@sendbird/ai-agent-messenger-react-native';
 
 const App = () => {
-  const { authenticate, sdkUser } = useMessengerSessionContext();
+  const { authenticate, currentUser } = useMessengerSessionContext();
 
   useEffect(() => {
     authenticate();
@@ -437,13 +451,14 @@ This allows for a more personalized and context-aware interaction experience.
   language={'en-US'}
   // Country code setting (ISO 3166 format)
   countryCode={'US'}
-  // Context object for the AI Agent
-  context={{
-    userPreference: 'technical',
-    customerTier: 'premium',
-  }}
 >
-  <FixedMessenger />
+  {/* Context object for the AI Agent, sent once when a new conversation starts */}
+  <FixedMessenger
+    initialContext={{
+      userPreference: 'technical',
+      customerTier: 'premium',
+    }}
+  />
 </AIAgentProviderContainer>
 ```
 

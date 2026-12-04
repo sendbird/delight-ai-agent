@@ -55,7 +55,7 @@ The AI agent can look up booking details, or suggest upgrades.
 
 You can set the context object:
 
-* **At initialization**: To pass initial user or environment information.
+* **At initialization**: To pass initial user or environment information. The initial context is sent once, when a new conversation starts.
 * **After initialization (at runtime)**: To update or add information after the messenger is running, or mid-conversation.
 
 ---

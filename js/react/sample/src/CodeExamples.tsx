@@ -39,7 +39,7 @@ export function CodeExamples() {
         <h4 className="text-sm font-semibold text-yellow-900 mb-2">Quick Tips</h4>
         <ul className="space-y-1 text-xs text-yellow-800">
           <li>
-            • Install: <code className="bg-yellow-100 px-1 rounded">npm i @sendbird/ai-agent-messenger-react</code>
+            • Install: <code className="bg-yellow-100 px-1 rounded">npm i @sendbird/ai-agent-messenger-react@beta</code>
           </li>
           <li>• Import CSS in your main file</li>
           <li>• Get credentials from Delight AI Dashboard</li>

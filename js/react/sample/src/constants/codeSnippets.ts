@@ -34,7 +34,7 @@ export const generateCode = (params: CodeGenerationParams): string => {
 
   const contextSection = context
     ? `
-      context={${JSON.stringify(context, null, 8).replace(/\n/g, '\n      ')}}`
+      initialContext={${JSON.stringify(context, null, 8).replace(/\n/g, '\n      ')}}`
     : '';
 
   const languageSection =
@@ -131,7 +131,7 @@ function App() {
       appId="${APP_CONFIG.appId}"
       aiAgentId="${APP_CONFIG.aiAgentId}"
       userSessionInfo={new AnonymousSessionInfo()}
-      context={context}
+      initialContext={context}
     />
   );
 }`,
@@ -207,7 +207,7 @@ function App() {
 };
 
 export const SETUP_SNIPPETS = {
-  install: `npm install @sendbird/ai-agent-messenger-react`,
+  install: `npm install @sendbird/ai-agent-messenger-react@beta`,
   import: `import { FixedMessenger } from '@sendbird/ai-agent-messenger-react';
 import '@sendbird/ai-agent-messenger-react/index.css';`,
   basic: generateCode({ hasSession: false, language: 'en-US', context: null }),

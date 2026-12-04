@@ -102,7 +102,7 @@ const CustomSentTime = (props: { createdAt: number }) => {
 const CustomSuggestedReplies = (props: IncomingMessageProps) => {
   const [replied, setReplied] = useState(false);
 
-  const suggestedReplies = props.extendedMessagePayload?.suggested_replies ?? [];
+  const suggestedReplies = props.messageAttributes?.suggestedReplies ?? [];
   if (suggestedReplies.length === 0 || replied) {
     return null;
   }
@@ -115,6 +115,7 @@ const CustomSuggestedReplies = (props: IncomingMessageProps) => {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-end',
+        alignSelf: 'stretch',
         gap: '8px',
       }}
     >

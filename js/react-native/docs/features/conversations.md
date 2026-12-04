@@ -25,7 +25,7 @@ This guide explains:
     - [With direct presentation](#with-direct-presentation)
   - [Advanced configuration](#advanced-configuration)
     - [Context object for personalized conversation](#context-object-for-personalized-conversation)
-    - [Opening a specific conversation with channel URL](#opening-a-specific-conversation-with-channel-url)
+    - [Opening a specific conversation with channel ID](#opening-a-specific-conversation-with-channel-id)
     - [Start a conversation in multiple conversation mode](#start-a-conversation-in-multiple-conversation-mode)
   - [API Reference](#api-reference)
 
@@ -41,16 +41,16 @@ Install the following packages using your package manager:
 
 ```bash
 # Using npm
-npm install react-native-mmkv expo-image-picker expo-document-picker
+npm install react-native-mmkv expo-network expo-image-picker expo-document-picker
 
 # Using yarn
-yarn add react-native-mmkv expo-image-picker expo-document-picker
+yarn add react-native-mmkv expo-network expo-image-picker expo-document-picker
 
 # Using pnpm
-pnpm add react-native-mmkv expo-image-picker expo-document-picker
+pnpm add react-native-mmkv expo-network expo-image-picker expo-document-picker
 ```
 
->__Note__: If you're using bare React Native instead of Expo, use `react-native-image-picker` and `@react-native-documents/picker` instead of the Expo packages. Make sure to follow the installation instructions for each package.
+>__Note__: If you're using bare React Native instead of Expo, use `@react-native-community/netinfo`, `react-native-image-picker` and `@react-native-documents/picker` instead of the Expo packages. Make sure to follow the installation instructions for each package.
 
 ### Configure native modules
 
@@ -59,20 +59,23 @@ Initialize the required native modules before using the messenger. The following
 | Module | Purpose |
 |--------|----------|
 | `MMKV` | Local storage for caching and session management |
+| `Network` | Network state (`expo-network` or `@react-native-community/netinfo`) |
 | `ImagePicker` | Selecting images from the gallery or camera |
 | `DocumentPicker` | Selecting files for sharing in conversations |
 
 ```tsx
 import { createMMKV } from 'react-native-mmkv';
+import * as Network from 'expo-network';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 
-// Create MMKV instance for local storage
-const mmkv = createMMKV();
+// Open MMKV instances for local storage; the SDK keeps its data in several instances
+const mmkv = (id: string) => createMMKV({ id });
 
 // Native modules configuration
 const nativeModules = {
   mmkv,
+  netInfo: Network,
   imagePicker: ImagePicker,
   documentPicker: DocumentPicker
 };
@@ -104,10 +107,11 @@ import {
   AnonymousSessionInfo
 } from '@sendbird/ai-agent-messenger-react-native';
 import { createMMKV } from 'react-native-mmkv';
+import * as Network from 'expo-network';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 
-const mmkv = createMMKV();
+const mmkv = (id: string) => createMMKV({ id });
 
 // Basic launcher setup - automatically starts conversation when clicked
 const App = () => {
@@ -116,7 +120,7 @@ const App = () => {
       appId={'YOUR_APP_ID'}
       aiAgentId={'YOUR_AI_AGENT_ID'}
       userSessionInfo={new AnonymousSessionInfo()}
-      nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+      nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
     >
       <YourAppContent />
       <FixedMessenger />
@@ -134,7 +138,7 @@ By default, the launcher opens a conversation when clicked. You can explicitly c
   appId={'YOUR_APP_ID'}
   aiAgentId={'YOUR_AI_AGENT_ID'}
   userSessionInfo={new AnonymousSessionInfo()}
-  nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+  nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
 >
   <YourAppContent />
   {/* Configure messenger to open conversation directly (default behavior) */}
@@ -142,23 +146,25 @@ By default, the launcher opens a conversation when clicked. You can explicitly c
 </AIAgentProviderContainer>
 ```
 
-You can also provide additional context, language, and country settings at the provider level:
+You can also provide language and country settings at the provider level, and an initial context on `FixedMessenger`. The initial context is sent once, when a new conversation starts:
 
 ```tsx
 <AIAgentProviderContainer
   appId={'YOUR_APP_ID'}
   aiAgentId={'YOUR_AI_AGENT_ID'}
   userSessionInfo={new AnonymousSessionInfo()}
-  nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+  nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
   language={'en-US'}
   countryCode={'US'}
-  context={{
-    user_type: 'premium',
-    session_id: 'session_123'
-  }}
 >
   <YourAppContent />
-  <FixedMessenger entryPoint={'Conversation'} />
+  <FixedMessenger
+    entryPoint={'Conversation'}
+    initialContext={{
+      user_type: 'premium',
+      session_id: 'session_123'
+    }}
+  />
 </AIAgentProviderContainer>
 ```
 
@@ -171,7 +177,7 @@ You can configure the messenger to show the conversation list first. Simply set 
   appId={'YOUR_APP_ID'}
   aiAgentId={'YOUR_AI_AGENT_ID'}
   userSessionInfo={new AnonymousSessionInfo()}
-  nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+  nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
 >
   <YourAppContent />
   {/* Configure messenger to open conversation list */}
@@ -188,7 +194,7 @@ React Native allows you to control how the messenger window is displayed using t
   appId={'YOUR_APP_ID'}
   aiAgentId={'YOUR_AI_AGENT_ID'}
   userSessionInfo={new AnonymousSessionInfo()}
-  nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+  nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
 >
   <YourAppContent />
   {/* Floating window mode (default) - appears as a floating window */}
@@ -201,7 +207,7 @@ React Native allows you to control how the messenger window is displayed using t
   appId={'YOUR_APP_ID'}
   aiAgentId={'YOUR_AI_AGENT_ID'}
   userSessionInfo={new AnonymousSessionInfo()}
-  nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+  nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
 >
   <YourAppContent />
   {/* Full-screen mode - takes up the entire screen */}
@@ -216,7 +222,7 @@ You can also configure full-screen insets for safe area handling:
   appId={'YOUR_APP_ID'}
   aiAgentId={'YOUR_AI_AGENT_ID'}
   userSessionInfo={new AnonymousSessionInfo()}
-  nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+  nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
 >
   <YourAppContent />
   {/* Fullscreen with custom insets */}
@@ -242,10 +248,11 @@ import {
   AnonymousSessionInfo
 } from '@sendbird/ai-agent-messenger-react-native';
 import { createMMKV } from 'react-native-mmkv';
+import * as Network from 'expo-network';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 
-const mmkv = createMMKV();
+const mmkv = (id: string) => createMMKV({ id });
 
 const App = () => {
   return (
@@ -253,14 +260,14 @@ const App = () => {
       appId={'YOUR_APP_ID'}
       aiAgentId={'YOUR_AI_AGENT_ID'}
       userSessionInfo={new AnonymousSessionInfo()}
-      nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+      nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
       language={'en-US'}
-      context={{ user_type: 'premium' }}
     >
       <YourAppContent />
       <FixedMessenger
         entryPoint={'Conversation'}
         windowMode={'floating'}
+        initialContext={{ user_type: 'premium' }}
       >
         <FixedMessenger.Style
           position={'start-bottom'}
@@ -323,7 +330,7 @@ This approach is recommended when:
 - You want to embed the conversation in a specific part of your UI.
 - You need custom navigation or layout control.
 - You want to build a full-page conversation experience.
-- You need to open a specific conversation programmatically with its `channelUrl`.
+- You need to open a specific conversation programmatically with its `channelId`.
 
 ```tsx
 import { useState } from 'react';
@@ -333,26 +340,27 @@ import {
   AnonymousSessionInfo
 } from '@sendbird/ai-agent-messenger-react-native';
 import { createMMKV } from 'react-native-mmkv';
+import * as Network from 'expo-network';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 
-const mmkv = createMMKV();
+const mmkv = (id: string) => createMMKV({ id });
 
 function DirectConversationView() {
-  const [channelUrl, setChannelUrl] = useState<string | undefined>();
+  const [channelId, setChannelId] = useState<string | undefined>();
 
   return (
     <AIAgentProviderContainer
       appId={'YOUR_APP_ID'}
       aiAgentId={'YOUR_AI_AGENT_ID'}
       userSessionInfo={new AnonymousSessionInfo()}
-      nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+      nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
       language={'en-US'}
-      context={{ launch_source: 'direct_view' }}
     >
       <Conversation
-        channelUrl={channelUrl}
-        onClearChannelUrl={() => setChannelUrl(undefined)}
+        channelId={channelId}
+        onClearChannelId={() => setChannelId(undefined)}
+        initialContext={{ launch_source: 'direct_view' }}
         onClose={() => {/* Handle close */}}
       />
     </AIAgentProviderContainer>
@@ -366,13 +374,13 @@ function DirectConversationView() {
 
 Beside the conversation mode, you can further configure how the conversation channels are created and built.
 
-When a new conversation begins, you can pass over user information to the channel so that AI agent can provide more personalized assistance to the user. This information is contained in a `context` object, which can be set at the creation of the conversation.
+When a new conversation begins, you can pass over user information to the channel so that AI agent can provide more personalized assistance to the user. This information is contained in a `context` object, which is sent once when a new conversation starts.
 
-Also, you can open a specific conversation channel by passing its URL, or manually create a new one while in multiple conversation mode.
+Also, you can open a specific conversation channel by passing its ID, or manually create a new one while in multiple conversation mode.
 
 ### Context object for personalized conversation
 
-The `context` object allows you to provide user's information to AI agents for more personalized service, such as their country code and language preference. This context can be set when creating conversations to enhance the user experience. You can configure these settings at the provider level using the `AIAgentProviderContainer` component props.
+The `context` object allows you to provide user's information to AI agents for more personalized service, such as their country code and language preference. This context is sent once, when a new conversation starts, to enhance the user experience. Set it with the `initialContext` prop of `FixedMessenger`; set language and country at the provider level using the `AIAgentProviderContainer` component props. To change the context later, use `patchContext` or `updateContext` of `useMessengerSessionContext()`.
 
 ```tsx
 import {
@@ -381,37 +389,39 @@ import {
   AnonymousSessionInfo
 } from '@sendbird/ai-agent-messenger-react-native';
 import { createMMKV } from 'react-native-mmkv';
+import * as Network from 'expo-network';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 
-const mmkv = createMMKV();
+const mmkv = (id: string) => createMMKV({ id });
 
-// Setting context through AIAgentProviderContainer props
+// Setting context through FixedMessenger props
 const App = () => {
   return (
     <AIAgentProviderContainer
       appId={'YOUR_APP_ID'}
       aiAgentId={'YOUR_AI_AGENT_ID'}
       userSessionInfo={new AnonymousSessionInfo()}
-      nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+      nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
       language={'en-US'}  // IETF BCP 47 format
       countryCode={'US'}  // ISO 3166 format
-      context={{
-        customer_tier: 'premium',
-        previous_interaction: 'support_ticket_123',
-        user_preferences: 'technical_support'
-      }}
     >
       <YourAppContent />
-      <FixedMessenger />
+      <FixedMessenger
+        initialContext={{
+          customer_tier: 'premium',
+          previous_interaction: 'support_ticket_123',
+          user_preferences: 'technical_support'
+        }}
+      />
     </AIAgentProviderContainer>
   );
 };
 ```
 
-### Opening a specific conversation with channel URL
+### Opening a specific conversation with channel ID
 
-You can open a specific conversation by passing its channel URL to the `Conversation` component. This is useful when you want to display a specific conversation directly without using the launcher.
+You can open a specific conversation by passing its channel ID to the `Conversation` component. This is useful when you want to display a specific conversation directly without using the launcher.
 
 ```tsx
 import {
@@ -420,25 +430,26 @@ import {
   AnonymousSessionInfo
 } from '@sendbird/ai-agent-messenger-react-native';
 import { createMMKV } from 'react-native-mmkv';
+import * as Network from 'expo-network';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 
-const mmkv = createMMKV();
+const mmkv = (id: string) => createMMKV({ id });
 
 // Using Conversation component directly to open specific conversation
 function CustomMessengerView() {
-  const channelUrl = 'sendbird_group_channel_12345';
+  const channelId = 'YOUR_CHANNEL_ID';
 
   return (
     <AIAgentProviderContainer
       appId={'YOUR_APP_ID'}
       aiAgentId={'YOUR_AI_AGENT_ID'}
       userSessionInfo={new AnonymousSessionInfo()}
-      nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+      nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
     >
       <Conversation
-        channelUrl={channelUrl}
-        onClearChannelUrl={() => {/* Handle clear */}}
+        channelId={channelId}
+        onClearChannelId={() => {/* Handle clear */}}
         onClose={() => {/* Handle close */}}
       />
     </AIAgentProviderContainer>
@@ -461,7 +472,7 @@ function CreateConversationButton() {
 
   const handleCreateConversation = async () => {
     try {
-      const channelUrl = await createConversation({
+      const channelId = await createConversation({
         aiAgentId: 'YOUR_AI_AGENT_ID',
         language: 'en-US',
         country: 'US',
@@ -471,9 +482,9 @@ function CreateConversationButton() {
         }
       });
 
-      console.log('Successfully created conversation:', channelUrl);
+      console.log('Successfully created conversation:', channelId);
 
-      // You can now use this channelUrl to open the specific conversation
+      // You can now use this channelId to open the specific conversation
       // See "With direct presentation" section for details
 
     } catch (error) {
@@ -495,7 +506,7 @@ function CreateConversationButton() {
   appId={'YOUR_APP_ID'}
   aiAgentId={'YOUR_AI_AGENT_ID'}
   userSessionInfo={new AnonymousSessionInfo()}
-  nativeModules={{ mmkv, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
+  nativeModules={{ mmkv, netInfo: Network, imagePicker: ImagePicker, documentPicker: DocumentPicker }}
 >
   <CreateConversationButton />
   <FixedMessenger />
@@ -515,14 +526,13 @@ Configuration options for the `AIAgentProviderContainer` component. This compone
 | `appId` | string | Required | Your application ID |
 | `aiAgentId` | string | Required | AI agent identifier for conversation target |
 | `userSessionInfo` | ManualSessionInfo \| AnonymousSessionInfo | Required | User session information for authentication |
-| `nativeModules` | NativeAdapterConfig | Required | Native modules configuration (mmkv, imagePicker, documentPicker) |
-| `chatParams` | Partial<SendbirdChatParams<[GroupChannelModule, AIAgentModule]>> | - | Custom parameters for initializing the chat SDK |
+| `nativeModules` | NativeAdapterConfig | Required | Native modules configuration (mmkv, netInfo, imagePicker, documentPicker) |
+| `customApiHost` | string | - | Custom API host |
 | `theme` | object | - | Theme customization including mode, palette and typography |
 | `logLevel` | LogLevel | LogLevel.WARN | Log level for the AI agent client |
 | `language` | string | 'en' | Language setting following IETF BCP 47 format (e.g., "en-US", "ko-KR") |
 | `strings` | PartialDeep<StringSet> | - | Localization strings for the messenger |
 | `countryCode` | string | - | Country code following ISO 3166 format (e.g., "US", "KR") |
-| `context` | Record<string, string> | - | Context object for personalized AI agent responses |
 | `queryParams` | AIAgentQueryParams | - | Global default query parameters for AI agent |
 | `config` | DeepPartial<AIAgentConfig> | - | Global default configuration for AI agent |
 | `handlers` | AgentClientHandlers | - | Event handlers for the AI agent client |
@@ -535,7 +545,8 @@ Configuration options for the `FixedMessenger` component. Must be used within `A
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `entryPoint` | 'Conversation' \| 'ConversationList' | 'Conversation' | Which screen to show when the messenger is first loaded |
-| `initialChannelUrl` | string | - | The URL of the channel to open initially when the messenger is first loaded |
+| `initialChannelId` | string | - | The ID of the channel to open initially when the messenger is first loaded |
+| `initialContext` | Record<string, string> | - | Context object for personalized AI agent responses. Sent once, when a new conversation starts |
 | `windowMode` | 'floating' \| 'fullscreen' | 'floating' | Display mode for the messenger window |
 | `fullscreenInsets` | Partial<{ top: number; left: number; right: number; bottom: number }> | - | Insets for fullscreen mode to handle safe areas |
 | `edgeToEdgeEnabled` | boolean | true | (Android only) Enable edge-to-edge display |
@@ -559,7 +570,8 @@ Native modules configuration.
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
-| `mmkv` | MMKVModule | Required | MMKV instance for local storage |
+| `mmkv` | (id: string) => MMKVModule | Required | Opens the MMKV instance with the given ID for local storage (react-native-mmkv v4: `(id) => createMMKV({ id })`, v3: `(id) => new MMKV({ id })`) |
+| `netInfo` | typeof Network \| typeof NetInfo | Required | Network state module (expo-network or @react-native-community/netinfo) |
 | `imagePicker` | typeof ImagePicker | Optional | Image picker module (expo-image-picker or react-native-image-picker). Can be omitted if attachment features are not used. |
 | `documentPicker` | typeof DocumentPicker | Optional | Document picker module (expo-document-picker or @react-native-documents/picker). Can be omitted if attachment features are not used. |
 | `permissions` | typeof RNPermissions | Optional | react-native-permissions module. Only required when using react-native-image-picker. |
@@ -570,8 +582,9 @@ Configuration options for the `Conversation` component.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `channelUrl` | string | - | Channel URL to open. If not provided, uses active channel from context |
-| `onClearChannelUrl` | () => void | - | Callback when channel URL should be cleared |
+| `channelId` | string | - | Channel ID to open. If not provided, uses active channel from context |
+| `onClearChannelId` | () => void | - | Callback when channel ID should be cleared |
+| `initialContext` | Record<string, string> | - | Context to give the conversation when it starts. Sent once, only when the channel has no conversation yet |
 | `onNavigateToConversationList` | () => void | - | Callback to navigate to conversation list |
 | `onClose` | () => void | - | Callback when conversation should be closed |
 | `shouldMarkAsRead` | boolean | `true` | Whether to automatically mark messages as read |
@@ -584,15 +597,15 @@ Access to messenger session context and conversation management functions.
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `sdkUser` | User \| null | Sendbird Chat SDK user object |
+| `currentUser` | User \| null | The signed-in user |
 
 - Methods
 
 | Method | Parameters | Return Type | Description |
 |--------|------------|-------------|-------------|
-| `createConversation` | params: ConversationCreateParams | Promise<string> | Creates a new conversation and returns the channel URL |
-| `refreshActiveChannel` | - | Promise<string> | Refreshes the active channel and returns URL |
-| `authenticate` | - | Promise<MessengerSettingsResponse> | Authenticates the user session |
+| `createConversation` | params: ConversationCreateParams | Promise<string> | Creates a new conversation and returns its channel ID |
+| `refreshActiveChannel` | - | Promise<string> | Refreshes the active channel and returns its ID |
+| `authenticate` | - | Promise<void> | Authenticates the user session |
 | `deauthenticate` | - | Promise<void> | Deauthenticates the user session |
 
 ### ConversationCreateParams

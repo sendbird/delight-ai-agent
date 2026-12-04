@@ -82,8 +82,8 @@ export const AdvancedFeatures = () => {
               <div className="w-[400px] h-[600px] border border-gray-300 rounded-lg overflow-hidden">
                 <MessengerContainer keyPrefix="conversation-list">
                   <ConversationList
-                    onOpenConversationView={(channelUrl, status) => {
-                      console.log('Open conversation:', channelUrl, status);
+                    onOpenConversationView={(channelId, status) => {
+                      console.log('Open conversation:', channelId, status);
                     }}
                   />
                 </MessengerContainer>
@@ -179,7 +179,7 @@ export const AdvancedFeatures = () => {
 
         <Section
           title="Context Object"
-          description="Enhance AI responses by providing additional context data like user preferences and customer tiers. Send a message to see how the AI agent adapts its responses based on your context settings."
+          description="Enhance AI responses by providing additional context data like user preferences and customer tiers. The context is sent once when a new conversation starts, so after toggling it, start a new conversation and send a message to see how the AI agent adapts its responses."
         >
           <CodeEditor value={REACT_CODE_SAMPLES.contextObject} language="tsx" />
           <Button

@@ -72,8 +72,8 @@ importers:
         specifier: ^6.2.1
         version: 6.2.5
       '@sendbird/ai-agent-messenger-react':
-        specifier: ^1.3.0
-        version: 1.21.0(@sendbird/chat@4.22.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(styled-components@6.3.12(react-dom@19.2.4(react@19.2.4))(react@19.2.4))
+        specifier: 2.0.0-beta.1
+        version: 2.0.0-beta.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(styled-components@6.3.12(react-dom@19.2.4(react@19.2.4))(react@19.2.4))
       '@tailwindcss/vite':
         specifier: ^4.0.15
         version: 4.2.2(vite@6.4.3(@types/node@22.19.15)(jiti@2.6.1)(lightningcss@1.32.0))
@@ -124,8 +124,8 @@ importers:
   react/sample:
     dependencies:
       '@sendbird/ai-agent-messenger-react':
-        specifier: ^1.3.0
-        version: 1.21.0(@sendbird/chat@4.22.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.3.12(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+        specifier: 2.0.0-beta.1
+        version: 2.0.0-beta.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.3.12(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       react:
         specifier: ^18.2.0
         version: 18.3.1
@@ -864,24 +864,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@sendbird/ai-agent-messenger-react@1.21.0':
-    resolution: {integrity: sha512-X96jYvhNLBYpIZ/0HpwH7ZMmHsNSIq4zbzER81y1KrNNZtpeepUhRTpAu0Fv+HkHpuOTAlwut51scwp+Anf0ng==}
+  '@sendbird/ai-agent-messenger-react@2.0.0-beta.1':
+    resolution: {integrity: sha512-rOTbaqY9Wjr3nxnITpbMxH3NZHQjquFYDB+c97VzLhtC+0yIdJ023LRJxajZLuiNejoWIhD1GJHCPunnz+rDPQ==}
     peerDependencies:
-      '@sendbird/chat': ^4.22.0
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
       styled-components: '>=5.0.0'
-
-  '@sendbird/chat@4.22.0':
-    resolution: {integrity: sha512-W9UGsS8XszA6iIW/ulylomrFGGLimgVIZdq3m4OIWh238b4LcpK+bfT+oMzGKP9fYgh14Dy/GKGZCkEF5lNw8A==}
-    peerDependencies:
-      '@react-native-async-storage/async-storage': ^1.17.6
-      react-native-mmkv: '>=2.0.0'
-    peerDependenciesMeta:
-      '@react-native-async-storage/async-storage':
-        optional: true
-      react-native-mmkv:
-        optional: true
 
   '@sendbird/react-uikit-message-template-view@0.1.1':
     resolution: {integrity: sha512-sb1hP6ueuv9yvAkjdlGN5S+fWMwSmQDcgCj36WYWzIIiRTWWv9ArZ22OoxzQrFFsmdcYKgr0OLMe1RUUh/yE0A==}
@@ -892,12 +880,6 @@ packages:
   '@sendbird/uikit-message-template@0.1.1':
     resolution: {integrity: sha512-FjY8EeBJi2M9FXR6BF8oDccZuLsrnwRiajGywmTC4gXwsq1phD6IcPl/y0Gat4LeyCwZHu8bjQkU8sTSzivG6g==}
     peerDependencies:
-      react: '>=16.8.6'
-
-  '@sendbird/uikit-tools@0.1.1':
-    resolution: {integrity: sha512-jX6saB6wfaeo8kEGWDEyeGM3WW00hmCxd0QBVJMgC9cvWVIE1Td/MpaTSO82I1yKjexxgXEVe7Y09i4SxVRbgg==}
-    peerDependencies:
-      '@sendbird/chat': '>=4.10.5 <5'
       react: '>=16.8.6'
 
   '@standard-schema/spec@1.1.0':
@@ -1087,9 +1069,6 @@ packages:
 
   '@types/stylis@4.2.7':
     resolution: {integrity: sha512-VgDNokpBoKF+wrdvhAAfS55OMQpL6QRglwTwNC3kIgBrzZxA4WsFj+2eLfEA/uMUDzBcEhYmjSbwQakn/i3ajA==}
-
-  '@types/trusted-types@2.0.7':
-    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
 
   '@types/unist@2.0.11':
     resolution: {integrity: sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA==}
@@ -1521,10 +1500,6 @@ packages:
 
   dom-accessibility-api@0.6.3:
     resolution: {integrity: sha512-7ZgogeTnjuHbo+ct10G9Ffp0mif17idi0IyWNVA/wcwcm7NPOD/WEHVP3n7n3MhXqxoIYm8d6MuZohYWIZ4T3w==}
-
-  dompurify@3.3.2:
-    resolution: {integrity: sha512-6obghkliLdmKa56xdbLOpUZ43pAR6xFy1uOrxBaIDjT+yaRuuybLjGS9eVBoSR/UPU5fq3OXClEHLJNGvbxKpQ==}
-    engines: {node: '>=20'}
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -3612,37 +3587,27 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.60.0':
     optional: true
 
-  '@sendbird/ai-agent-messenger-react@1.21.0(@sendbird/chat@4.22.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.3.12(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
+  '@sendbird/ai-agent-messenger-react@2.0.0-beta.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.3.12(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@emotion/is-prop-valid': 1.4.0
-      '@sendbird/chat': 4.22.0
       '@sendbird/react-uikit-message-template-view': 0.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@sendbird/uikit-message-template': 0.1.1(react@18.3.1)
-      '@sendbird/uikit-tools': 0.1.1(@sendbird/chat@4.22.0)(react@18.3.1)
       date-fns: 4.1.0
-      dompurify: 3.3.2
       markdown-to-jsx: 7.7.17(react@18.3.1)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       react-syntax-highlighter: 15.6.6(react@18.3.1)
       styled-components: 6.3.12(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
-  '@sendbird/ai-agent-messenger-react@1.21.0(@sendbird/chat@4.22.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(styled-components@6.3.12(react-dom@19.2.4(react@19.2.4))(react@19.2.4))':
+  '@sendbird/ai-agent-messenger-react@2.0.0-beta.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(styled-components@6.3.12(react-dom@19.2.4(react@19.2.4))(react@19.2.4))':
     dependencies:
-      '@emotion/is-prop-valid': 1.4.0
-      '@sendbird/chat': 4.22.0
       '@sendbird/react-uikit-message-template-view': 0.1.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@sendbird/uikit-message-template': 0.1.1(react@19.2.4)
-      '@sendbird/uikit-tools': 0.1.1(@sendbird/chat@4.22.0)(react@19.2.4)
       date-fns: 4.1.0
-      dompurify: 3.3.2
       markdown-to-jsx: 7.7.17(react@19.2.4)
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
       react-syntax-highlighter: 15.6.6(react@19.2.4)
       styled-components: 6.3.12(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-
-  '@sendbird/chat@4.22.0': {}
 
   '@sendbird/react-uikit-message-template-view@0.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
@@ -3662,16 +3627,6 @@ snapshots:
 
   '@sendbird/uikit-message-template@0.1.1(react@19.2.4)':
     dependencies:
-      react: 19.2.4
-
-  '@sendbird/uikit-tools@0.1.1(@sendbird/chat@4.22.0)(react@18.3.1)':
-    dependencies:
-      '@sendbird/chat': 4.22.0
-      react: 18.3.1
-
-  '@sendbird/uikit-tools@0.1.1(@sendbird/chat@4.22.0)(react@19.2.4)':
-    dependencies:
-      '@sendbird/chat': 4.22.0
       react: 19.2.4
 
   '@standard-schema/spec@1.1.0': {}
@@ -3860,9 +3815,6 @@ snapshots:
   '@types/semver@7.7.1': {}
 
   '@types/stylis@4.2.7': {}
-
-  '@types/trusted-types@2.0.7':
-    optional: true
 
   '@types/unist@2.0.11': {}
 
@@ -4390,10 +4342,6 @@ snapshots:
   dom-accessibility-api@0.5.16: {}
 
   dom-accessibility-api@0.6.3: {}
-
-  dompurify@3.3.2:
-    optionalDependencies:
-      '@types/trusted-types': 2.0.7
 
   dunder-proto@1.0.1:
     dependencies:

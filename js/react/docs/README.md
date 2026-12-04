@@ -32,7 +32,6 @@ You can find it under the **Channels** > **Messenger** menu on the Delight AI da
 
 * React >=18.0.0
 * React DOM >=18.0.0
-* @sendbird/chat ^4.22.13
 * styled-components >=5.0.0
 
 > **Note:** React 17 is not officially supported. For a proof-of-concept workaround only, see [Using the messenger on React 17 (unsupported)](react-17-support.md).
@@ -48,9 +47,9 @@ Quickly install and initialize the AI agent SDK by following the steps below.
 Install the package with its peer dependencies using npm or yarn:
 
 ```bash
-npm install @sendbird/ai-agent-messenger-react @sendbird/chat styled-components
+npm install @sendbird/ai-agent-messenger-react@beta styled-components
 # or
-yarn add @sendbird/ai-agent-messenger-react @sendbird/chat styled-components
+yarn add @sendbird/ai-agent-messenger-react@beta styled-components
 ```
 
 > **Note:** Modern npm versions automatically install peer dependencies, but explicitly installing them ensures compatibility and avoids potential version conflicts.
@@ -93,14 +92,13 @@ function App() {
 
 **Custom host configuration**
 
-If needed, you can specify custom API and WebSocket hosts:
+If needed, you can specify a custom API host:
 
 ```tsx
 <FixedMessenger
   appId="YOUR_APP_ID"
   aiAgentId="YOUR_AI_AGENT_ID"
   customApiHost="https://your-proxy-api.example.com"
-  customWebSocketHost="wss://your-proxy-websocket.example.com"
 />
 ```
 
@@ -111,13 +109,12 @@ Similarly, when using `AgentProviderContainer`:
   appId="YOUR_APP_ID"
   aiAgentId="YOUR_AI_AGENT_ID"
   customApiHost="https://your-proxy-api.example.com"
-  customWebSocketHost="wss://your-proxy-websocket.example.com"
 >
   <Conversation />
 </AgentProviderContainer>
 ```
 
-Both properties are optional and only need to be configured if required.
+This property is optional and only needs to be configured if required.
 
 ---
 
@@ -226,9 +223,9 @@ import { AnonymousSessionInfo } from '@sendbird/ai-agent-messenger-react';
 
 **Session expiry:** When an anonymous user's session can no longer be refreshed, the messenger shows a "Session timed out" alert. Pressing OK signs out the expired user, closes the messenger window (calling `state.setOpened(false)` if the host controls `state`), and creates a new anonymous user in place without reloading the page. If the host requests a signed-in user through `userSessionInfo` before OK is pressed, the alert is dropped and that user is signed in instead.
 
-**Switching users:** A conversation the user opened from the conversation list, a proactive conversation they were added to, or one started from a nudge belongs to that user. When the session user changes (the host signs in a different user, or a new anonymous user replaces an expired one), the conversation view uses `initialChannelUrl` as given at mount, or the new user's own active conversation if none was given, and a nudge conversation the previous user started is not continued. Switching back to the previous user does not restore their earlier selection; the same user signing in again keeps it, and keeps the current screen unless they were signed out in between. A different user starts again from `entryPoint`, whichever screen the previous user left open, unless they were added to a proactive conversation while signing in: that conversation opens instead.
+**Switching users:** A conversation the user opened from the conversation list, a proactive conversation they were added to, or one started from a nudge belongs to that user. When the session user changes (the host signs in a different user, or a new anonymous user replaces an expired one), the conversation view uses `initialChannelId` as given at mount, or the new user's own active conversation if none was given, and a nudge conversation the previous user started is not continued. Switching back to the previous user does not restore their earlier selection; the same user signing in again keeps it, and keeps the current screen unless they were signed out in between. A different user starts again from `entryPoint`, whichever screen the previous user left open, unless they were added to a proactive conversation while signing in: that conversation opens instead.
 
-To open a specific conversation for the new user instead, remount the messenger with that conversation's `initialChannelUrl` by changing its `key` together with `userSessionInfo`, once the current sign-in has completed (an instance unmounted mid-sign-in keeps its resources until the page unloads). Remounting re-initializes the messenger: its screen state resets, focus inside it is lost, and its open state resets unless the host controls `state`.
+To open a specific conversation for the new user instead, remount the messenger with that conversation's `initialChannelId` by changing its `key` together with `userSessionInfo`, once the current sign-in has completed (an instance unmounted mid-sign-in keeps its resources until the page unloads). Remounting re-initializes the messenger: its screen state resets, focus inside it is lost, and its open state resets unless the host controls `state`.
 
 **Auto-open:** When the launcher's auto-open is enabled in the dashboard, the messenger opens on desktop shortly after it signs in the `userSessionInfo` user, on mount or when `appId`, `aiAgentId` or the `userSessionInfo` user changes. Calling `authenticate()` yourself does not auto-open, and neither does a new anonymous user that replaces an expired one. A pending auto-open is skipped if the messenger unmounts or one of those values changes again first. The earlier sign-in itself is not cancelled.
 
@@ -285,8 +282,8 @@ This allows for a more personalized and context-aware interaction experience.
   language="en-US"
   // Country code setting (ISO 3166 format)
   countryCode="US"
-  // Context object for the AI agent
-  context={{
+  // Context object for the AI agent, sent once when a new conversation starts
+  initialContext={{
     userPreference: 'technical',
     customerTier: 'premium',
   }}

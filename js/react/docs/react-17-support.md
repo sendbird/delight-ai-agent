@@ -52,7 +52,7 @@ If you later upgrade to React 18, remove the install flag, the polyfill packages
 Install the same packages as the [quickstart](./#step-1-install-ai-agent-sdk), plus the two shims, and pass `--legacy-peer-deps` so npm accepts `react@17`:
 
 ```bash
-npm install @sendbird/ai-agent-messenger-react @sendbird/chat styled-components useid-polyfill use-sync-external-store --legacy-peer-deps
+npm install @sendbird/ai-agent-messenger-react@beta styled-components useid-polyfill use-sync-external-store --legacy-peer-deps
 ```
 
 You only need the shims on React 17.
