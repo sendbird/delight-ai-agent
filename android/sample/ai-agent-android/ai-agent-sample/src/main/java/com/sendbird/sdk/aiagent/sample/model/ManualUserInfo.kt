@@ -23,8 +23,8 @@ internal data class ManualUserInfo(
 }
 // region public user info
 internal val userUs3 = ManualUserInfo(
-    userId = "client_user2",
-    authToken = "4e257a7d92d70eae46c016cdef4ab224e3e48f30",
+    userId = "",
+    authToken = "",
 )
 // endregion
 
@@ -59,6 +59,11 @@ internal val userCoD = ManualUserInfo(
 )
 
 internal val userCoE = ManualUserInfo(
+    userId = "",
+    authToken = "",
+)
+
+internal val userNo1 = ManualUserInfo(
     userId = "",
     authToken = "",
 )

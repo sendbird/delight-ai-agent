@@ -20,7 +20,6 @@
     <string name="sample_text_main_title">Il tuo concierge\nAI personalizzato</string>
     <string name="sample_text_main_contents">Un concierge AI di cui puoi fidarti per prendersi cura dei tuoi clienti durante l\'intero ciclo di vita.</string>
     <string name="sample_text_view_demo">Apri Messenger</string>
-    <string name="sample_text_pinned_channels">Canali fissati</string>
     <string name="sample_text_powered_by">Powered by Delight.ai</string>
     <string name="sample_region_production">PRODUCTION</string>
     <string name="sample_region_preprod">PREPROD</string>

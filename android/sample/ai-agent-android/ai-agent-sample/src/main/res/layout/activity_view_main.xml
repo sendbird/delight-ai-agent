@@ -114,41 +114,18 @@
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
-                <LinearLayout
+                <Button
+                    android:id="@+id/btnLogout"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="44dp"
                     android:layout_marginTop="12dp"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btnSetPinnedChannels"
-                        android:layout_width="0dp"
-                        android:layout_height="44dp"
-                        android:layout_weight="1"
-                        android:layout_marginEnd="6dp"
-                        android:background="@drawable/bg_button_secondary"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:text="@string/sample_text_pinned_channels"
-                        android:textAllCaps="false"
-                        android:textColor="@color/white"
-                        android:textSize="14sp" />
-
-                    <Button
-                        android:id="@+id/btnLogout"
-                        android:layout_width="0dp"
-                        android:layout_height="44dp"
-                        android:layout_weight="1"
-                        android:layout_marginStart="6dp"
-                        android:background="@drawable/bg_button_secondary"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:text="@string/sample_text_logout"
-                        android:textAllCaps="false"
-                        android:textColor="@color/white"
-                        android:textSize="14sp" />
-
-                </LinearLayout>
+                    android:background="@drawable/bg_button_secondary"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="@string/sample_text_logout"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
 
             </LinearLayout>
         </ScrollView>

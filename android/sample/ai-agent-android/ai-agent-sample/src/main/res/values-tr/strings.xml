@@ -20,7 +20,6 @@
     <string name="sample_text_main_title">Markanıza özel\nAI concierge</string>
     <string name="sample_text_main_contents">Müşterilerinize tüm yaşam döngüsü boyunca güvenle hizmet verebileceğiniz bir AI concierge.</string>
     <string name="sample_text_view_demo">Messenger\'ı aç</string>
-    <string name="sample_text_pinned_channels">Sabitlenmiş kanallar</string>
     <string name="sample_text_powered_by">Powered by Delight.ai</string>
     <string name="sample_region_production">PRODUCTION</string>
     <string name="sample_region_preprod">PREPROD</string>

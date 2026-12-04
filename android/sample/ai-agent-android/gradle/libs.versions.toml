@@ -1,7 +1,10 @@
 [versions]
 agp = "8.5.2"
 glide = "4.16.0"
-kotlin = "2.1.21"
+okhttp = "5.3.2"
+kotlin = "2.2.21"
+ksp = "2.2.21-2.0.5" # keep the "2.2.21-" prefix in sync with kotlin above
+room = "2.7.2"
 coreKtx = "1.9.0"
 annotationExperimental = "1.5.1"
 junit = "4.13.2"
@@ -20,10 +23,7 @@ sdkBinaryCompatibilityValidator = "0.16.0"
 googleService = "4.4.2"
 firebaseMessagingKtx = "24.1.1"
 
-sdkSendbirdKtx = "4.36.0"
-sdkSendbirdChat = "4.36.6"
-sdkSendbirdAuth = "1.0.27"
-sdkSendbirdMessageTemplate = "1.2.1"
+sdkSendbirdMessageTemplate = "1.3.0"
 kotlinSerializationJson = "1.8.1"
 activity = "1.6.1"
 constraintlayout = "2.2.0"
@@ -32,13 +32,15 @@ viewpager2 = "1.0.0"
 markwon = "4.6.2"
 kotlinBom = "2.1.21"
 sdkUikit = "3.23.0"
-sdkAiAgentMessenger = "1.20.1"
+sdkAiAgentMessenger = "2.0.0-beta.1"
 sdkDesk = "1.1.6"
 sdkMockk = "1.13.4"
 sdkMockkAndroid = "1.13.3"
 sdkDexmaker = "2.28.5"
 sdkKotest ="5.6.0"
 sdkKotlinxCoroutines = "1.9.0"
+wire = "5.5.1"          # codegen plugin: 6.x fails configuration on AGP 8.5.2
+wireRuntime = "6.4.7"   # runtime: 5.x is unpatched for GHSA-7xpr-hc2w-34m9 (fixed 6.3.0)
 androidxRules = "1.5.0"
 sdkJunit4 = "4.13.2"
 sdkRobolectric = "4.13"
@@ -50,9 +52,11 @@ paparazzi = "1.3.5"
 
 [libraries]
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
-sdk-sendbird-ktx = { group = "com.sendbird.sdk", name = "sendbird-chat-ktx", version.ref = "sdkSendbirdKtx" }
-sdk-sendbird-chat = { group = "com.sendbird.sdk", name = "sendbird-chat", version.ref = "sdkSendbirdChat" }
-sdk-sendbird-auth = { group = "com.sendbird.sdk", name = "sendbird-auth", version.ref = "sdkSendbirdAuth" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+okhttp-mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver3", version.ref = "okhttp" }
+okhttp-tls = { group = "com.squareup.okhttp3", name = "okhttp-tls", version.ref = "okhttp" }
+okhttp-dnsoverhttps = { group = "com.squareup.okhttp3", name = "okhttp-dnsoverhttps", version.ref = "okhttp" }
+wire-runtime = { group = "com.squareup.wire", name = "wire-runtime", version.ref = "wireRuntime" }
 sdk-sendbird-message-template = { group = "com.sendbird.sdk", name = "message-template", version.ref = "sdkSendbirdMessageTemplate" }
 sdk-sendbird-uikit = { group = "com.sendbird.sdk", name = "uikit", version.ref = "sdkUikit" }
 sdk-sendbird-aiagent-messenger = { group = "com.sendbird.sdk", name = "ai-agent-messenger", version.ref = "sdkAiAgentMessenger" }
@@ -95,6 +99,9 @@ sdk-kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx
 androidx-test-rules = { group = "androidx.test", name = "rules", version.ref = "androidxRules" }
 sdk-robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "sdkRobolectric" }
 androidx-test-core = { group = "androidx.test", name = "core", version.ref = "testCoreKtx" }
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 # Paparazzi runtime. Kept as an always-on testImplementation so snapshot sources
 # compile in every build; the Gradle plugin itself is applied only under
 # -PwithSnapshotTest (see ai-agent-messenger/build.gradle.kts).
@@ -108,4 +115,6 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 sdk-dokka = { id = "org.jetbrains.dokka", version.ref = "sdkDokkaVersion" }
 sdk-binary-compatibility-validator = { id = 'org.jetbrains.kotlinx.binary-compatibility-validator', version.ref = "sdkBinaryCompatibilityValidator" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleService" }
+google-devtools-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 paparazzi = { id = "app.cash.paparazzi", version.ref = "paparazzi" }
+square-wire = { id = "com.squareup.wire", version.ref = "wire" }

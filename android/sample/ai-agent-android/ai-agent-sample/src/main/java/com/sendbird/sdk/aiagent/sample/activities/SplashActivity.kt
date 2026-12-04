@@ -17,6 +17,7 @@ import com.sendbird.sdk.aiagent.messenger.ui.widget.WaitingDialog
 import com.sendbird.sdk.aiagent.sample.AgentApplication
 import com.sendbird.sdk.aiagent.sample.consts.InitState
 import com.sendbird.sdk.aiagent.sample.databinding.SampleLayoutSplashBinding
+import com.sendbird.sdk.aiagent.sample.model.SampleContextOptions
 import com.sendbird.sdk.aiagent.sample.utils.PreferenceUtils
 import kotlinx.coroutines.launch
 
@@ -84,7 +85,12 @@ class SplashActivity : BaseSampleActivity() {
             notifiedChannelUrl != null -> startActivities(
                 arrayOf(
                     ViewMainActivity.newIntent(this, aiAgentId = appInfo.aiAgentId),
-                    MessengerActivity.newIntentForConversation(this, appInfo.aiAgentId, conversationChannelUrl = notifiedChannelUrl),
+                    MessengerActivity.newIntentForConversation(
+                        this,
+                        appInfo.aiAgentId,
+                        conversationChannelId = notifiedChannelUrl,
+                        conversationSettingsParams = (PreferenceUtils.contextOptions ?: SampleContextOptions()).toConversationSettingsParams(),
+                    ),
                 )
             )
             else -> startActivity(ViewMainActivity.newIntent(this, aiAgentId = appInfo.aiAgentId))

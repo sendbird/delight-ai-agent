@@ -3,8 +3,8 @@ package com.sendbird.sdk.aiagent.sample.activities
 import android.os.Bundle
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
-import com.sendbird.android.SendbirdChat
 import com.sendbird.sdk.aiagent.messenger.AIAgentMessenger
+import com.sendbird.sdk.aiagent.messenger.interfaces.SessionTokenProvider
 import com.sendbird.sdk.aiagent.messenger.model.SessionInfo
 import com.sendbird.sdk.aiagent.sample.R
 import com.sendbird.sdk.aiagent.sample.consts.Region
@@ -19,13 +19,12 @@ import com.sendbird.sdk.aiagent.sample.model.userCoB
 import com.sendbird.sdk.aiagent.sample.model.userCoC
 import com.sendbird.sdk.aiagent.sample.model.userCoD
 import com.sendbird.sdk.aiagent.sample.model.userCoE
+import com.sendbird.sdk.aiagent.sample.model.userNo1
 import com.sendbird.sdk.aiagent.sample.model.userUs3
-import com.sendbird.sdk.aiagent.sample.push.SamplePushHandler
+import com.sendbird.sdk.aiagent.sample.push.SamplePushService
 import com.sendbird.sdk.aiagent.sample.push.unregisterPushToken
 import com.sendbird.sdk.aiagent.sample.utils.AbstractSessionHandler
 import com.sendbird.sdk.aiagent.sample.utils.PreferenceUtils
-import com.sendbird.sdk.aiagent.sample.utils.apiHost
-import com.sendbird.sdk.aiagent.sample.utils.wsHost
 import kotlinx.coroutines.launch
 
 
@@ -49,17 +48,23 @@ class LoginActivity : BaseSampleActivity() {
                 // waits.
                 btnSignIn.isEnabled = false
                 lifecycleScope.launch {
-                    // No confirmation: the user replaced is mostly the anonymous one, who may never have
-                    // registered here, or, with an agent in Copilot mode, cannot be authenticated to
-                    // unregister at all; asking would stop most first sign-ins for nothing.
-                    unregisterPushToken(appInfo.aiAgentId, confirmOnFailure = false)
+                    // A manual user signed in here registered this device, so a failed unregister asks: going
+                    // on would leave their pushes coming to the next user. The anonymous one goes without
+                    // asking: they may never have registered here or, with an agent in Copilot mode, cannot
+                    // be authenticated to unregister at all, and asking would stop most first sign-ins.
+                    val signedInManually = PreferenceUtils.manualUserInfo != null
+                    val leaveAnyway = R.string.sample_text_sign_in_anyway.takeIf { signedInManually }
+                    if (!unregisterPushToken(appInfo.aiAgentId, leaveAnyway)) {
+                        btnSignIn.isEnabled = true
+                        return@launch
+                    }
                     runCatching {
                         authenticate(userId, authToken)
                     }.onFailure {
-                        // The previous user is still the one signed in, and unregistering took the handler down:
-                        // register it again, and the helper holds it until that user connects.
-                        SamplePushHandler.register()
-                        binding.btnSignIn.isEnabled = true
+                        // The previous user is still the one declared, and unregistering took their token
+                        // off: register it for them again.
+                        SamplePushService.registerCurrentToken()
+                        btnSignIn.isEnabled = true
                         Toast.makeText(context, "Error: ${it.message}", Toast.LENGTH_SHORT).show()
                     }
                 }
@@ -68,30 +73,17 @@ class LoginActivity : BaseSampleActivity() {
     }
 
     private fun authenticate(userId: String, authToken: String) {
-        val userInfo = PreferenceUtils.sampleAppInfo ?: us3
-        val apiHost = userInfo.region.apiHost()
-        val wsHost = userInfo.region.wsHost()
-        SendbirdChat.connect(userId, authToken, apiHost, wsHost) { _, e ->
-            if (e != null) {
-                SamplePushHandler.register()
-                binding.btnSignIn.isEnabled = true
-                Toast.makeText(this@LoginActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
-                return@connect
-            } else {
-                PreferenceUtils.manualUserInfo = ManualUserInfo(
-                    userId = userId,
-                    authToken = authToken
-                )
-                AIAgentMessenger.updateSessionInfo(SessionInfo.ManualSessionInfo(
-                    userId = userId,
-                    sessionToken = authToken,
-                    sessionHandler = AbstractSessionHandler()
-                ))
-                // Unregistering took the handler down with the previous user's token.
-                SamplePushHandler.register()
-                finish()
-            }
-        }
+        AIAgentMessenger.updateSessionInfo(SessionInfo.Manual(
+            userId = userId,
+            sessionToken = authToken,
+            sessionHandler = AbstractSessionHandler(),
+            sessionTokenProvider = SessionTokenProvider { PreferenceUtils.manualUserInfo?.authToken }
+        ))
+        PreferenceUtils.manualUserInfo = ManualUserInfo(userId = userId, authToken = authToken)
+        // A new user starts with nothing registered, so the device's token is registered for them.
+        SamplePushService.registerCurrentToken()
+        // The Messenger authenticates the declared session when opening an agent.
+        finish()
     }
 
     private fun setDefaultInformation(binding: SampleLayoutLoginBinding, manualUserInfo: ManualUserInfo) {
@@ -113,6 +105,7 @@ class LoginActivity : BaseSampleActivity() {
             Region.CO_C -> userCoC
             Region.CO_D -> userCoD
             Region.CO_E -> userCoE
+            Region.NO1 -> userNo1
         }
     }
 }

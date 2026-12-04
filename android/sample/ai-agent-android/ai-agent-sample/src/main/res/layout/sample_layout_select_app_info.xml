@@ -10,142 +10,733 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="40dp"
-        android:fillViewport="true">
+        android:clipToPadding="false"
+        android:paddingBottom="96dp">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/clAppInfo"
+        <LinearLayout
+            android:id="@+id/llSettings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="24dp">
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <!-- Logo -->
             <ImageView
                 android:id="@+id/ivLogo"
                 android:layout_width="wrap_content"
                 android:layout_height="24dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
                 android:adjustViewBounds="true"
-                android:layout_marginTop="8dp"
-                android:src="@drawable/logo_dark"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                android:src="@drawable/logo_dark" />
 
-            <!-- Region -->
+            <LinearLayout
+                android:id="@+id/llAppInfoPanel"
+                style="@style/SampleSettingsPanel">
+
+                <include
+                    android:id="@+id/appInfoPanelHeader"
+                    layout="@layout/sample_view_settings_panel_header" />
+
+                <LinearLayout
+                    android:id="@+id/llAppInfoPanelBody"
+                    style="@style/SampleSettingsPanelBody">
+
+                <TextView
+                    android:id="@+id/tvRegion"
+                    style="@style/SampleSettingsLabel"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/sample_text_region" />
+
+                <Spinner
+                    android:id="@+id/sRegion"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_spinner_dark"
+                    android:entries="@array/sb_regions"
+                    android:popupBackground="@color/dark_input"
+                    android:spinnerMode="dropdown" />
+
+                <TextView
+                    android:id="@+id/tvAppId"
+                    style="@style/SampleSettingsLabel"
+                    android:text="@string/sample_text_app_id" />
+
+                <EditText
+                    android:id="@+id/etAppId"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_input_field_dark"
+                    android:inputType="text"
+                    android:padding="14dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_hint"
+                    android:textSize="14sp"
+                    tool:text="5B306480-5E40-40BA-A702-EA0935B4898D" />
+
+                <TextView
+                    android:id="@+id/tvAIAgentId"
+                    style="@style/SampleSettingsLabel"
+                    android:text="@string/sample_text_ai_agent_id" />
+
+                <EditText
+                    android:id="@+id/etAIAgentId"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_input_field_dark"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
+                    android:padding="14dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_hint"
+                    android:textSize="14sp"
+                    tool:text="4131e150-1845-417a-976f-15d262c66ad1" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llContextPanel"
+                style="@style/SampleSettingsPanel">
+
+                <include
+                    android:id="@+id/contextPanelHeader"
+                    layout="@layout/sample_view_settings_panel_header" />
+
+                <LinearLayout
+                    android:id="@+id/llContextPanelBody"
+                    style="@style/SampleSettingsPanelBody">
+
+                <TextView
+                    android:id="@+id/tvContextLanguage"
+                    style="@style/SampleSettingsLabel"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/sample_text_settings_context_language" />
+
+                <EditText
+                    android:id="@+id/etContextLanguage"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_input_field_dark"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:padding="14dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_hint"
+                    android:textSize="14sp"
+                    tool:hint="en-US" />
+
+                <TextView
+                    android:id="@+id/tvContextCountry"
+                    style="@style/SampleSettingsLabel"
+                    android:text="@string/sample_text_settings_context_country" />
+
+                <EditText
+                    android:id="@+id/etContextCountry"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_input_field_dark"
+                    android:hint="@string/sample_text_settings_context_country_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapCharacters"
+                    android:padding="14dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_hint"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvContextData"
+                    style="@style/SampleSettingsLabel"
+                    android:text="@string/sample_text_settings_context_data" />
+
+                <EditText
+                    android:id="@+id/etContextData"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_input_field_dark"
+                    android:gravity="top|start"
+                    android:hint="@string/sample_text_settings_context_data_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine"
+                    android:minLines="3"
+                    android:padding="14dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_hint"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvContextNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/sample_text_settings_context_note"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnContextPanelReset"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end"
+                    android:minWidth="0dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/sample_text_settings_reset_to_sdk_default"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_lime"
+                    android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llLauncherPanel"
+                style="@style/SampleSettingsPanel">
+
+                <include
+                    android:id="@+id/launcherPanelHeader"
+                    layout="@layout/sample_view_settings_panel_header" />
+
+                <LinearLayout
+                    android:id="@+id/llLauncherPanelBody"
+                    style="@style/SampleSettingsPanelBody">
+
+                <TextView
+                    android:id="@+id/tvLauncherLocation"
+                    style="@style/SampleSettingsLabel"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/sample_text_launcher_location" />
+
+                <LinearLayout
+                    android:id="@+id/llLauncherLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_option_group"
+                    android:orientation="vertical"
+                    android:padding="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                        android:id="@+id/rbLocationTopStart"
+                        style="@style/SampleOptionChoice"
+                        android:text="@string/sample_text_launcher_location_top_start" />
+
+                        <RadioButton
+                        android:id="@+id/rbLocationTopEnd"
+                        style="@style/SampleOptionChoice"
+                        android:text="@string/sample_text_launcher_location_top_end"
+                        android:layout_marginStart="4dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                        android:id="@+id/rbLocationBottomStart"
+                        style="@style/SampleOptionChoice"
+                        android:text="@string/sample_text_launcher_location_bottom_start" />
+
+                        <RadioButton
+                        android:id="@+id/rbLocationBottomEnd"
+                        style="@style/SampleOptionChoice"
+                        android:text="@string/sample_text_launcher_location_bottom_end"
+                        android:layout_marginStart="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvLauncherLaunchMode"
+                    style="@style/SampleSettingsLabel"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/sample_text_launcher_launch_mode" />
+
+                <RadioGroup
+                    android:id="@+id/rgLauncherLaunchMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_option_group"
+                    android:orientation="horizontal"
+                    android:padding="4dp">
+
+                    <RadioButton
+                        android:id="@+id/rbLaunchModeAnchored"
+                        style="@style/SampleOptionChoice"
+                        android:text="@string/sample_text_launcher_launch_mode_anchored" />
+
+                    <RadioButton
+                        android:id="@+id/rbLaunchModeExpanded"
+                        style="@style/SampleOptionChoice"
+                        android:text="@string/sample_text_launcher_launch_mode_expanded"
+                        android:layout_marginStart="4dp" />
+                </RadioGroup>
+
+                <TextView
+                    android:id="@+id/tvLauncherMargin"
+                    style="@style/SampleSettingsLabel"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/sample_text_launcher_margin" />
+
+                <LinearLayout
+                    android:id="@+id/llLauncherMargins"
+                    android:layout_width="match_parent"
+                    android:baselineAligned="false"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                    android:id="@+id/llLauncherMarginStart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvLauncherMarginStart"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/sample_text_launcher_margin_start"
+                        android:textColor="@color/text_tertiary"
+                        android:textSize="11sp" />
+
+                    <EditText
+                        android:id="@+id/etLauncherMarginStart"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input_field_small"
+                        android:gravity="center"
+                        android:importantForAutofill="no"
+                        android:inputType="number"
+                        android:maxLength="3"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        tool:text="12" />
+                </LinearLayout>
+
+                    <LinearLayout
+                    android:id="@+id/llLauncherMarginTop"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvLauncherMarginTop"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/sample_text_launcher_margin_top"
+                        android:textColor="@color/text_tertiary"
+                        android:textSize="11sp" />
+
+                    <EditText
+                        android:id="@+id/etLauncherMarginTop"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input_field_small"
+                        android:gravity="center"
+                        android:importantForAutofill="no"
+                        android:inputType="number"
+                        android:maxLength="3"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        tool:text="12" />
+                </LinearLayout>
+
+                    <LinearLayout
+                    android:id="@+id/llLauncherMarginEnd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvLauncherMarginEnd"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/sample_text_launcher_margin_end"
+                        android:textColor="@color/text_tertiary"
+                        android:textSize="11sp" />
+
+                    <EditText
+                        android:id="@+id/etLauncherMarginEnd"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input_field_small"
+                        android:gravity="center"
+                        android:importantForAutofill="no"
+                        android:inputType="number"
+                        android:maxLength="3"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        tool:text="12" />
+                </LinearLayout>
+
+                    <LinearLayout
+                    android:id="@+id/llLauncherMarginBottom"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvLauncherMarginBottom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/sample_text_launcher_margin_bottom"
+                        android:textColor="@color/text_tertiary"
+                        android:textSize="11sp" />
+
+                    <EditText
+                        android:id="@+id/etLauncherMarginBottom"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_input_field_small"
+                        android:gravity="center"
+                        android:importantForAutofill="no"
+                        android:inputType="number"
+                        android:maxLength="3"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        tool:text="12" />
+                </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swLauncherMarginLinked"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:switchPadding="8dp"
+                        android:text="@string/sample_text_launcher_margin_linked"
+                        android:textColor="@color/text_tertiary"
+                        android:textSize="12sp"
+                        app:thumbTint="@color/switch_thumb"
+                        app:trackTint="@color/switch_track" />
+
+                    <Button
+                        android:id="@+id/btnLauncherMarginReset"
+                        style="?attr/borderlessButtonStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="12dp"
+                        android:minWidth="0dp"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:text="@string/sample_text_launcher_margin_reset"
+                        android:textAllCaps="false"
+                        android:textColor="@color/accent_lime"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvLauncherMarginNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sample_text_launcher_margin_note"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    style="@style/SampleSettingsCard">
+
+                    <include
+                    android:id="@+id/rowLauncherUnreadBadge"
+                    layout="@layout/sample_view_settings_switch_row" />
+                </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llHeaderPanel"
+                style="@style/SampleSettingsPanel">
+
+                <include
+                    android:id="@+id/headerPanelHeader"
+                    layout="@layout/sample_view_settings_panel_header" />
+
+                <LinearLayout
+                    android:id="@+id/llHeaderPanelBody"
+                    style="@style/SampleSettingsPanelBody">
+
+                <LinearLayout style="@style/SampleSettingsCard">
+
+                    <include
+                    android:id="@+id/rowHeaderProfile"
+                    layout="@layout/sample_view_settings_switch_row" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnHeaderPanelReset"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end"
+                    android:minWidth="0dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/sample_text_settings_reset_to_sdk_default"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_lime"
+                    android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llListPanel"
+                style="@style/SampleSettingsPanel">
+
+                <include
+                    android:id="@+id/listPanelHeader"
+                    layout="@layout/sample_view_settings_panel_header" />
+
+                <LinearLayout
+                    android:id="@+id/llListPanelBody"
+                    style="@style/SampleSettingsPanelBody">
+
+                <LinearLayout style="@style/SampleSettingsCard">
+
+                    <include
+                    android:id="@+id/rowMessageReceiptState"
+                    layout="@layout/sample_view_settings_switch_row" />
+
+                    <include
+                    android:id="@+id/rowSenderProfile"
+                    layout="@layout/sample_view_settings_switch_row" />
+
+                    <include
+                    android:id="@+id/rowMessageFooter"
+                    layout="@layout/sample_view_settings_switch_row" />
+
+                    <include
+                    android:id="@+id/rowNewMessageIndicator"
+                    layout="@layout/sample_view_settings_switch_row" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:minHeight="60dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="6dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvScrollModeTitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="6dp"
+                                android:text="@string/sample_text_settings_scroll_mode"
+                                android:textColor="@color/white"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/sample_text_settings_property_scroll_mode"
+                                android:textColor="@color/text_tertiary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <RadioGroup
+                            android:id="@+id/rgScrollMode"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <RadioButton
+                        android:id="@+id/rbScrollModeAuto"
+                        style="@style/SampleOptionChoice.Compact"
+                        android:text="@string/sample_text_settings_scroll_mode_auto" />
+
+                            <RadioButton
+                        android:id="@+id/rbScrollModeFix"
+                        style="@style/SampleOptionChoice.Compact"
+                        android:text="@string/sample_text_settings_scroll_mode_fix" />
+                        </RadioGroup>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:minHeight="60dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="6dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvDeferredMarkdownTitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawablePadding="6dp"
+                                android:text="@string/sample_text_settings_deferred_markdown"
+                                android:textColor="@color/white"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/sample_text_settings_property_deferred_markdown"
+                                android:textColor="@color/text_tertiary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <CheckBox
+                            android:id="@+id/cbDeferredImage"
+                            style="@style/SampleOptionChoice.Compact"
+                            android:text="@string/sample_text_settings_deferred_image" />
+
+                            <CheckBox
+                            android:id="@+id/cbDeferredLink"
+                            style="@style/SampleOptionChoice.Compact"
+                            android:text="@string/sample_text_settings_deferred_link" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnListPanelReset"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end"
+                    android:minWidth="0dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/sample_text_settings_reset_to_sdk_default"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_lime"
+                    android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llInputPanel"
+                style="@style/SampleSettingsPanel">
+
+                <include
+                    android:id="@+id/inputPanelHeader"
+                    layout="@layout/sample_view_settings_panel_header" />
+
+                <LinearLayout
+                    android:id="@+id/llInputPanelBody"
+                    style="@style/SampleSettingsPanelBody">
+
+                <LinearLayout style="@style/SampleSettingsCard">
+
+                    <include
+                    android:id="@+id/rowCameraPhoto"
+                    layout="@layout/sample_view_settings_switch_row" />
+
+                    <include
+                    android:id="@+id/rowGalleryPhoto"
+                    layout="@layout/sample_view_settings_switch_row" />
+
+                    <include
+                    android:id="@+id/rowFile"
+                    layout="@layout/sample_view_settings_switch_row" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnInputPanelReset"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end"
+                    android:minWidth="0dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/sample_text_settings_reset_to_sdk_default"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_lime"
+                    android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
             <TextView
-                android:id="@+id/tvRegion"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
-                android:text="@string/sample_text_region"
-                android:textColor="@color/text_tertiary"
-                android:textSize="13sp"
-                android:letterSpacing="0.05"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/ivLogo" />
-
-            <Spinner
-                android:id="@+id/sRegion"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_spinner_dark"
-                android:entries="@array/sb_regions"
-                android:spinnerMode="dropdown"
-                android:popupBackground="@color/dark_input"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvRegion" />
-
-            <!-- App ID -->
-            <TextView
-                android:id="@+id/tvAppId"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
                 android:layout_marginTop="20dp"
-                android:text="@string/sample_text_app_id"
-                android:textColor="@color/text_tertiary"
-                android:textSize="13sp"
-                android:letterSpacing="0.05"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/sRegion" />
-
-            <EditText
-                android:id="@+id/etAppId"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_input_field_dark"
-                android:inputType="text"
-                android:padding="14dp"
-                android:textColor="@color/white"
-                android:textColorHint="@color/text_hint"
-                android:textSize="15sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvAppId"
-                tool:text="5B306480-5E40-40BA-A702-EA0935B4898D" />
-
-            <!-- AI Agent ID -->
-            <TextView
-                android:id="@+id/tvAIAgentId"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/sample_text_ai_agent_id"
-                android:textColor="@color/text_tertiary"
-                android:textSize="13sp"
-                android:letterSpacing="0.05"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/etAppId" />
-
-            <EditText
-                android:id="@+id/etAIAgentId"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_input_field_dark"
-                android:imeOptions="actionDone"
-                android:inputType="text"
-                android:padding="14dp"
-                android:textColor="@color/white"
-                android:textColorHint="@color/text_hint"
-                android:textSize="15sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvAIAgentId"
-                tool:text="4131e150-1845-417a-976f-15d262c66ad1" />
-
-            <!-- Save Button -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnSave"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginTop="40dp"
-                android:background="@drawable/bg_button_primary"
-                android:text="@string/sample_text_save"
-                android:textAllCaps="false"
-                android:textColor="@color/dark_bg"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/etAIAgentId" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                android:letterSpacing="0.02"
+                android:text="@string/sample_text_powered_by"
+                android:textColor="@color/text_muted"
+                android:textSize="11sp" />
+        </LinearLayout>
     </ScrollView>
 
-    <!-- Powered by - pinned to bottom -->
-    <TextView
-        android:layout_width="wrap_content"
+    <FrameLayout
+        android:id="@+id/flSaveBar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal|bottom"
-        android:paddingBottom="16dp"
-        android:text="@string/sample_text_powered_by"
-        android:textColor="@color/text_muted"
-        android:textSize="11sp"
-        android:letterSpacing="0.02" />
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_save_bar"
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_button_primary"
+            android:text="@string/sample_text_save"
+            android:textAllCaps="false"
+            android:textColor="@color/dark_bg"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </FrameLayout>
 
 </FrameLayout>

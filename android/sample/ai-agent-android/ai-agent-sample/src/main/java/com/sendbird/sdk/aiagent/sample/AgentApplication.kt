@@ -2,22 +2,29 @@ package com.sendbird.sdk.aiagent.sample
 
 import android.app.Application
 import android.content.res.Configuration
-import com.sendbird.android.exception.SendbirdException
+import com.sendbird.sdk.aiagent.exception.AIAgentException
 import com.sendbird.sdk.aiagent.common.utils.LoggerLevel
 import com.sendbird.sdk.aiagent.messenger.AIAgentMessenger
 import com.sendbird.sdk.aiagent.messenger.consts.MessengerThemeMode
 import com.sendbird.sdk.aiagent.messenger.interfaces.MessengerInitResultHandler
+import com.sendbird.sdk.aiagent.messenger.interfaces.SessionTokenProvider
 import com.sendbird.sdk.aiagent.messenger.model.MessengerInitParams
 import com.sendbird.sdk.aiagent.messenger.model.SessionInfo
+import com.sendbird.sdk.aiagent.messenger.providers.AIAgentAdapterProviders
+import com.sendbird.sdk.aiagent.messenger.providers.AIAgentFragmentProviders
+import com.sendbird.sdk.aiagent.messenger.providers.ConversationFragmentProvider
+import com.sendbird.sdk.aiagent.messenger.providers.ConversationListAdapterProvider
 import com.sendbird.sdk.aiagent.sample.consts.InitState
 import com.sendbird.sdk.aiagent.sample.model.SampleAppInfo
 import com.sendbird.sdk.aiagent.sample.model.us3
-import com.sendbird.sdk.aiagent.sample.push.SamplePushHandler
+import com.sendbird.sdk.aiagent.sample.push.SamplePushService
+import com.sendbird.sdk.aiagent.sample.sendbird.CustomConversationListAdapter
+import com.sendbird.sdk.aiagent.sample.sendbird.SampleConversationFragment
 import com.sendbird.sdk.aiagent.sample.utils.AbstractSessionHandler
 import com.sendbird.sdk.aiagent.sample.utils.PreferenceUtils
 import com.sendbird.sdk.aiagent.sample.utils.apiHost
+import com.sendbird.sdk.aiagent.sample.utils.applySavedSdkConfig
 import com.sendbird.sdk.aiagent.sample.utils.getCurrentTheme
-import com.sendbird.sdk.aiagent.sample.utils.wsHost
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class AgentApplication : Application(), MessengerInitResultHandler {
@@ -33,10 +40,20 @@ class AgentApplication : Application(), MessengerInitResultHandler {
             theme = applicationContext.getCurrentTheme(),
             initResultHandler = this,
             apiHost = appInfo.region.apiHost(),
-            wsHost = appInfo.region.wsHost(),
             loggerLevel = LoggerLevel.VERBOSE
         ))
-        AIAgentMessenger.config.launcher.unreadBadgeEnabled = true
+        registerProviders()
+    }
+
+    // Here rather than in an activity: a process restored onto MessengerActivity never creates ViewMainActivity.
+    private fun registerProviders() {
+        AIAgentAdapterProviders.conversationList =
+            ConversationListAdapterProvider { uiParams, onItemClickListener ->
+                CustomConversationListAdapter(uiParams, onItemClickListener)
+            }
+        AIAgentFragmentProviders.conversation = ConversationFragmentProvider { _, args ->
+            SampleConversationFragment().apply { arguments = args }
+        }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -51,17 +68,26 @@ class AgentApplication : Application(), MessengerInitResultHandler {
 
     override fun onInitSuccess() {
         val sessionInfo = PreferenceUtils.manualUserInfo?.let {
-            SessionInfo.ManualSessionInfo(it.userId, it.authToken, AbstractSessionHandler())
+            SessionInfo.Manual(
+                userId = it.userId,
+                sessionToken = it.authToken,
+                sessionHandler = AbstractSessionHandler(),
+                sessionTokenProvider = SessionTokenProvider {
+                    // Real apps fetch a fresh token from their auth server here; returning null ends the session.
+                    PreferenceUtils.manualUserInfo?.authToken
+                }
+            )
         } ?: run {
-            SessionInfo.AnonymousSessionInfo()
+            SessionInfo.Anonymous()
         }
         AIAgentMessenger.updateSessionInfo(sessionInfo)
-        // The handler does not outlive the process, so every start registers it again.
-        SamplePushHandler.register()
+        // A token FCM issued before this run never reaches onNewToken again, so every start registers it.
+        SamplePushService.registerCurrentToken()
+        applySavedSdkConfig()
         initState.value = InitState.SUCCEED
     }
 
-    override fun onInitFailure(e: SendbirdException) {
+    override fun onInitFailure(e: AIAgentException) {
         initState.value = InitState.FAILED
     }
 

@@ -20,7 +20,6 @@
     <string name="sample_text_main_title">브랜드에 맞는\nAI 컨시어지</string>
     <string name="sample_text_main_contents">전체 고객 여정을 통해 고객을 케어할 수 있는 신뢰할 수 있는 AI 컨시어지.</string>
     <string name="sample_text_view_demo">메신저 열기</string>
-    <string name="sample_text_pinned_channels">고정된 채널</string>
     <string name="sample_text_powered_by">Powered by Delight.ai</string>
     <string name="sample_region_production">PRODUCTION</string>
     <string name="sample_region_preprod">PREPROD</string>

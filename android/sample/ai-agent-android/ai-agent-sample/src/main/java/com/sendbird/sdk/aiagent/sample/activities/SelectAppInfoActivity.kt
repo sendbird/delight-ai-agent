@@ -12,19 +12,23 @@ import com.sendbird.sdk.aiagent.sample.R
 import com.sendbird.sdk.aiagent.sample.consts.Region
 import com.sendbird.sdk.aiagent.sample.databinding.SampleLayoutSelectAppInfoBinding
 import com.sendbird.sdk.aiagent.sample.model.SampleAppInfo
-import com.sendbird.sdk.aiagent.sample.model.preprod
+import com.sendbird.sdk.aiagent.sample.model.SampleContextOptions
+import com.sendbird.sdk.aiagent.sample.model.SampleConversationOptions
+import com.sendbird.sdk.aiagent.sample.model.SampleLauncherOptions
 import com.sendbird.sdk.aiagent.sample.model.a11y
 import com.sendbird.sdk.aiagent.sample.model.coA
 import com.sendbird.sdk.aiagent.sample.model.coB
 import com.sendbird.sdk.aiagent.sample.model.coC
 import com.sendbird.sdk.aiagent.sample.model.coD
 import com.sendbird.sdk.aiagent.sample.model.coE
+import com.sendbird.sdk.aiagent.sample.model.no1
+import com.sendbird.sdk.aiagent.sample.model.preprod
 import com.sendbird.sdk.aiagent.sample.model.us3
 import com.sendbird.sdk.aiagent.sample.utils.PreferenceUtils
 import com.sendbird.sdk.aiagent.sample.utils.apiHost
-import com.sendbird.sdk.aiagent.sample.utils.awaitInitializeMessenger
+import com.sendbird.sdk.aiagent.sample.utils.initializeMessenger
 import com.sendbird.sdk.aiagent.sample.utils.toRegion
-import com.sendbird.sdk.aiagent.sample.utils.wsHost
+import com.sendbird.sdk.aiagent.sample.views.AppInfoSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -32,6 +36,8 @@ import kotlinx.coroutines.withContext
 class SelectAppInfoActivity : BaseSampleActivity() {
     private lateinit var appInfo: SampleAppInfo
     override val binding by lazy { SampleLayoutSelectAppInfoBinding.inflate(layoutInflater) }
+    private val settings by lazy { AppInfoSettings(binding) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -51,18 +57,31 @@ class SelectAppInfoActivity : BaseSampleActivity() {
 
                 override fun onNothingSelected(parent: AdapterView<*>) {}
             }
+            settings.initialize(
+                savedInstanceState,
+                PreferenceUtils.launcherOptions ?: SampleLauncherOptions(),
+                PreferenceUtils.conversationOptions ?: SampleConversationOptions(),
+                PreferenceUtils.contextOptions ?: SampleContextOptions(),
+            )
+
             btnSave.setOnClickListener {
                 // A second tap before this screen finishes would open the main screen twice.
                 btnSave.isEnabled = false
+                val launcherOptions = settings.readLauncherOptions()
+                val conversationOptions = settings.readConversationOptions()
+                val contextOptions = settings.readContextOptions()
                 val aiAgentId = etAIAgentId.text.toString()
                 val appId = etAppId.text.toString()
                 val context = this@SelectAppInfoActivity
-                val apiHost = appInfo.region.apiHost() ?: "https://api-$appId.app.delight.ai"
-                val wsHost = appInfo.region.wsHost() ?: "wss://ws-$appId.app.delight.ai"
+                val apiHost = appInfo.region.apiHost()
 
                 lifecycleScope.launch(Dispatchers.Default) {
                     runCatching {
-                        context.awaitInitializeMessenger(appId, apiHost, wsHost)
+                        // Saved before init because AgentApplication.onInitSuccess applies them to the SDK.
+                        PreferenceUtils.launcherOptions = launcherOptions
+                        PreferenceUtils.conversationOptions = conversationOptions
+                        PreferenceUtils.contextOptions = contextOptions
+                        context.initializeMessenger(appId, apiHost)
 
                         // save local storage
                         PreferenceUtils.sampleAppInfo = appInfo.copy(
@@ -84,6 +103,11 @@ class SelectAppInfoActivity : BaseSampleActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        settings.saveInstanceState(outState)
+    }
+
     private fun setDefaultInformation(binding: SampleLayoutSelectAppInfoBinding, appInfo: SampleAppInfo) {
         with(binding) {
             with(appInfo) {
@@ -103,6 +127,7 @@ class SelectAppInfoActivity : BaseSampleActivity() {
             Region.CO_C -> coC
             Region.CO_D -> coD
             Region.CO_E -> coE
+            Region.NO1 -> no1
         }
     }
 }
