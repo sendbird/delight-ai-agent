@@ -7,7 +7,6 @@
 
 import UIKit
 import SendbirdAIAgentMessenger
-import SendbirdChatSDK
 
 // MARK: - Type Aliases
 
@@ -42,7 +41,7 @@ extension AIAgentStarterKit {
         var sessionToken: String?
 
         /// The delegate handling session-related events.
-        var sessionHandler: SessionDelegate?
+        var sessionHandler: AIAgentSessionDelegate?
     }
 
     /// Shared session data for the SDK.
@@ -103,5 +102,5 @@ extension AIAgentStarterKit {
 extension AIAgentStarterKit {
     /// Default launcher button options used when presenting the launcher.
     /// You can modify this before calling `attachLauncher()` to customize the launcher behavior.
-    static var defaultLauncherOptions = SBALauncherOptions()
+    static var defaultLauncherOptions = LauncherOptions()
 }

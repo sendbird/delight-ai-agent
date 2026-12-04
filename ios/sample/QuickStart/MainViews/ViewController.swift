@@ -4,7 +4,6 @@
 //
 
 import UIKit
-import SendbirdChatSDK
 import SendbirdAIAgentMessenger
 
 /// Main view controller demonstrating AIAgentStarterKit integration.
@@ -69,23 +68,9 @@ class ViewController: UIViewController {
     private func login() {
         self.updateSessionInfo()
 
-        if ExtendedSDKBridge.hasUIKit() || ExtendedSDKBridge.hasDeskSDK() {
-            AIAgentStarterKit.connect { [weak self] error in
-                guard let self = self else { return }
-
-                if let error = error {
-                    debugPrint("[ViewController] Connect failed - \(error.localizedDescription)")
-                    return
-                }
-
-                self.attachLauncherIfNeeded()
-                self.updateAllButtonStates()
-            }
-        } else {
-            AIAgentStarterKit.isConnected = true
-            self.attachLauncherIfNeeded()
-            self.updateAllButtonStates()
-        }
+        AIAgentStarterKit.isConnected = true
+        self.attachLauncherIfNeeded()
+        self.updateAllButtonStates()
     }
 
     private func logout() {

@@ -6,7 +6,7 @@
 //
 //  The one view the SDK knows about, and the router for the two sample templates.
 //
-//  `SBAConversationModule.List.Cell.CustomMessageTemplateView` is a single slot, so an
+//  `ConversationModule.List.Cell.CustomMessageTemplateView` is a single slot, so an
 //  app that uses more than one custom template registers one class and dispatches on
 //  the template id inside it. That is what this file does.
 //
@@ -21,7 +21,7 @@
 import SendbirdAIAgentMessenger
 import UIKit
 
-final class SampleASTemplateView: SBACustomMessageTemplateView {
+final class SampleASTemplateView: CustomMessageTemplateView {
 
     // MARK: - Constants
 
@@ -89,14 +89,14 @@ final class SampleASTemplateView: SBACustomMessageTemplateView {
 
     // MARK: - Configuration
 
-    override func configure(with customMessageTemplates: [SBACustomMessageTemplateData]?) {
+    override func configure(with customMessageTemplates: [CustomMessageTemplateData]?) {
         // Installs the body and re-runs the setup methods.
         super.configure(with: customMessageTemplates)
 
         self.buildCards(from: customMessageTemplates)
     }
 
-    private func buildCards(from templates: [SBACustomMessageTemplateData]?) {
+    private func buildCards(from templates: [CustomMessageTemplateData]?) {
         self.cardStackView.arrangedSubviews.forEach {
             self.cardStackView.removeArrangedSubview($0)
             $0.removeFromSuperview()
@@ -116,9 +116,9 @@ final class SampleASTemplateView: SBACustomMessageTemplateView {
         }
     }
 
-    /// Builds the card for one template entry, or `nil` when the id is unknown or the
-    /// JSON does not parse.
-    private func makeCard(for template: SBACustomMessageTemplateData) -> UIView? {
+    /// Builds the card for one template entry. A known id whose JSON does not parse returns
+    /// `nil`; an unknown id gets the diagnostic card.
+    private func makeCard(for template: CustomMessageTemplateData) -> UIView? {
         switch template.templateId {
         case Self.selectorTemplateId:
             let card = SampleASSelectorCardView()
@@ -140,8 +140,19 @@ final class SampleASTemplateView: SBACustomMessageTemplateView {
             guard card.configure(withContent: template.response.content) else { return nil }
             return card
 
+        case SampleReseatCustomCardView.templateId:
+            // The smoke test app's working template. A body that does not parse falls through
+            // to the diagnostic card so the failure stays visible.
+            if let card = SampleReseatCustomCardView(content: template.response.content) {
+                card.onSend = { [weak self] text in self?.sendUserMessage(text) }
+                return card
+            }
+            return SampleDiagnosticTemplateCardView(template: template)
+
         default:
-            return nil
+            // Templates without a sample card (the smoke test app's own ids) still show what
+            // arrived, so a broken payload does not look the same as a good one.
+            return SampleDiagnosticTemplateCardView(template: template)
         }
     }
 

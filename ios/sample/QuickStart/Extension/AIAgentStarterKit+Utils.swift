@@ -66,7 +66,7 @@ extension Date {
             formatter.timeStyle = .short
             return formatter.string(from: date)
         } else if calendar.isDateInYesterday(date) {
-            return SBALocalization.common.dateFormat.yesterday
+            return Localization.common.dateFormat.yesterday
         } else {
             let formatter = DateFormatter()
             formatter.dateStyle = .short

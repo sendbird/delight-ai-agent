@@ -9,9 +9,9 @@
 import UIKit
 import SendbirdAIAgentMessenger
 
-/// Sample subclass of `SBAChallengeView` for verifying Challenge AMT end-to-end wiring.
+/// Sample subclass of `ChallengeView` for verifying Challenge AMT end-to-end wiring.
 ///
-/// Demonstrates the recommended lifecycle pattern for a `SBAChallengeView` subclass:
+/// Demonstrates the recommended lifecycle pattern for a `ChallengeView` subclass:
 ///
 /// 1. **`setupViews()`** — instantiate subviews, build the view hierarchy, register actions.
 ///    The base class already calls this once at init; override to wire up your form structure.
@@ -25,7 +25,7 @@ import SendbirdAIAgentMessenger
 /// The base class calls `setupViews → setupLayouts → setupStyles` from `configure(...)`, so a
 /// host subclass only has to override these four hooks and never has to manage view-add ordering
 /// directly.
-final class SampleChallengeView: SBAChallengeView {
+final class SampleChallengeView: ChallengeView {
 
     // MARK: - Constants
 
@@ -52,7 +52,7 @@ final class SampleChallengeView: SBAChallengeView {
     private lazy var containerView = UIView()
 
     override func layoutBody() -> UIView {
-        let inner = SBALinearLayout.vStack(
+        let inner = LinearLayout.vStack(
             spacing: Constants.stackSpacing,
             alignment: .left
         ) {
@@ -61,12 +61,12 @@ final class SampleChallengeView: SBAChallengeView {
             self.requestIdLabel
             self.statusLabel
             
-            SBALinearLayout.hStack {
+            LinearLayout.hStack {
                 self.submitButton
             }
         }
         
-        return SBALinearLayout.zStack { container in
+        return LinearLayout.zStack { container in
             container.add(self.containerView)
             container.add(inner, offset: .init(
                 top: Constants.padding,
@@ -132,7 +132,7 @@ final class SampleChallengeView: SBAChallengeView {
 
     // MARK: - Configuration
 
-    override func configure(with challenge: SBAChallenge?, channelUrl: String?) {
+    override func configure(with challenge: Challenge?, channelUrl: String?) {
         super.configure(with: challenge, channelUrl: channelUrl)
 
         // Push payload into subviews. Lifecycle hooks above (setupViews/Layouts/Styles) have

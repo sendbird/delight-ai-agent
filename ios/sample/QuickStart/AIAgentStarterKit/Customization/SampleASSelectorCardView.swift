@@ -235,7 +235,7 @@ final class SampleASSelectorCardView: UIView {
 
         guard let payload = self.payload else {
             self.contentStackView.addArrangedSubview(
-                self.makeLabel("지금은 이 안내를 표시할 수 없어요.", font: SBAFontSet.body3, color: .secondaryLabel)
+                self.makeLabel("지금은 이 안내를 표시할 수 없어요.", font: FontSet.body3, color: .secondaryLabel)
             )
             self.finishRebuild()
             return
@@ -243,11 +243,11 @@ final class SampleASSelectorCardView: UIView {
 
         let title = payload.title ?? self.catalog?.title
         if let title {
-            self.contentStackView.addArrangedSubview(self.makeLabel(title, font: SBAFontSet.h2, color: .label))
+            self.contentStackView.addArrangedSubview(self.makeLabel(title, font: FontSet.h2, color: .label))
         }
         if let description = payload.description ?? self.catalog?.description {
             self.contentStackView.addArrangedSubview(
-                self.makeLabel(description, font: SBAFontSet.body3, color: .secondaryLabel)
+                self.makeLabel(description, font: FontSet.body3, color: .secondaryLabel)
             )
         }
 
@@ -259,7 +259,7 @@ final class SampleASSelectorCardView: UIView {
             self.contentStackView.addArrangedSubview(
                 self.makeLabel(
                     payload.fallbackText ?? "항목을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
-                    font: SBAFontSet.body3,
+                    font: FontSet.body3,
                     color: .secondaryLabel
                 )
             )
@@ -330,7 +330,7 @@ final class SampleASSelectorCardView: UIView {
         let text = isPicked ? self.picked[level] : SampleASCatalog.levelPlaceholders[level]
 
         let textColor: UIColor = isLocked ? .secondaryLabel : (isPicked ? .label : .tertiaryLabel)
-        let label = self.makeLabel(text, font: SBAFontSet.body3, color: textColor)
+        let label = self.makeLabel(text, font: FontSet.body3, color: textColor)
         label.numberOfLines = 2
 
         let chevronView = UIImageView(
@@ -387,7 +387,7 @@ final class SampleASSelectorCardView: UIView {
         for option in options {
             let row = self.makeTappableRow(
                 text: option,
-                font: SBAFontSet.body3,
+                font: FontSet.body3,
                 color: .label,
                 insets: Constants.optionInsets
             ) { [weak self] in
@@ -442,7 +442,7 @@ final class SampleASSelectorCardView: UIView {
     }
 
     private func makeCaseIdLabel(_ caseId: String) -> UILabel {
-        let label = self.makeLabel("접수 코드 \(caseId)", font: SBAFontSet.caption4, color: .secondaryLabel)
+        let label = self.makeLabel("접수 코드 \(caseId)", font: FontSet.caption4, color: .secondaryLabel)
         label.textAlignment = .right
         return label
     }
@@ -452,7 +452,7 @@ final class SampleASSelectorCardView: UIView {
         let isEnabled = matchedCase != nil && isSubmitted == false
         let text = isSubmitted ? "접수했어요" : title
 
-        let label = self.makeLabel(text, font: SBAFontSet.button1, color: isEnabled ? .white : .tertiaryLabel)
+        let label = self.makeLabel(text, font: FontSet.button1, color: isEnabled ? .white : .tertiaryLabel)
         label.textAlignment = .center
 
         let control = UIControl()
@@ -496,14 +496,14 @@ final class SampleASSelectorCardView: UIView {
     private func makeRetryButton() -> UIView {
         let button = UIButton(type: .system)
         button.setTitle("다시 시도", for: .normal)
-        button.titleLabel?.font = SBAFontSet.body3
+        button.titleLabel?.font = FontSet.body3
         button.contentHorizontalAlignment = .leading
         button.addAction(UIAction { [weak self] _ in self?.retry() }, for: .touchUpInside)
         return button
     }
 
     /// Uses the SDK font set so the card matches the rest of the conversation and picks
-    /// up a host app's `SBAFontSet.fontFamily` override. These fonts are already Dynamic
+    /// up a host app's `FontSet.fontFamily` override. These fonts are already Dynamic
     /// Type scaled, so `adjustsFontForContentSizeCategory` is left off to avoid scaling
     /// twice; the card restyles on the next reconfigure.
     private func makeLabel(_ text: String, font: UIFont, color: UIColor) -> UILabel {

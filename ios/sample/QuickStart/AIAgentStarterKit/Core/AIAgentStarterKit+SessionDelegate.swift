@@ -7,7 +7,6 @@
 
 import UIKit
 import SendbirdAIAgentMessenger
-import SendbirdChatSDK
 
 // MARK: - Session Delegate
 
@@ -24,31 +23,23 @@ extension AIAgentStarterKit: AIAgentSessionDelegate {
 
 extension AIAgentStarterKit {
     /// Called when a session token is required for authentication.
-    /// - Parameters:
-    ///   - successCompletion: Closure to call with the session token on success.
-    ///   - failCompletion: Closure to call on failure.
-    func sessionTokenDidRequire(
-        successCompletion success: @escaping (String?) -> Void,
-        failCompletion fail: @escaping () -> Void
-    ) {
-        // Call the your server to refresh the session token and forward the result.
+    /// - Returns: The new session token, or `nil` to end the session.
+    func sessionTokenDidRequire() async -> String? {
+        // Call the your server to refresh the session token and return the result.
         // MockServer is simulating a backend API that refreshes a session token.
         #warning("Replace this with your backend API call to refresh the session token.")
-        MockServer.refreshSessionToken(
-            for: AIAgentStarterKit.sessionData.userId
-        ) { result in
-            switch result {
-            case .success(let token):
-                // Persist the refreshed token and notify the SDK via successCompletion
-                // When success completion is called, updateSessionInfo is called internally, which causes the SDK to update the token.
-                AIAgentStarterKit.sessionData.sessionToken = token
-                Thread.executeOnMain {
-                    success(token)
-                }
-            case .failure(let error):
-                debugPrint("[SessionDelegate] ❌ Token refresh failed - \(error.localizedDescription)")
-                Thread.executeOnMain {
-                    fail()
+        await withCheckedContinuation { continuation in
+            MockServer.refreshSessionToken(
+                for: AIAgentStarterKit.sessionData.userId
+            ) { result in
+                switch result {
+                case .success(let token):
+                    // Persist the refreshed token. The SDK continues the session with it.
+                    AIAgentStarterKit.sessionData.sessionToken = token
+                    continuation.resume(returning: token)
+                case .failure(let error):
+                    debugPrint("[SessionDelegate] ❌ Token refresh failed - \(error.localizedDescription)")
+                    continuation.resume(returning: nil)
                 }
             }
         }
@@ -70,9 +61,9 @@ extension AIAgentStarterKit {
         debugPrint("[SessionDelegate] ❌ Session error - \(error.localizedDescription)")
     }
 
-    /// Called when the session encounters an SBError.
-    /// - Parameter error: The SBError encountered.
-    func sessionDidHaveError(_ error: SBError) {
+    /// Called when the session fails for a reason other than its token.
+    /// - Parameter error: The error encountered.
+    func sessionDidHaveError(_ error: Error) {
         self.commonErrorHandle(error)
     }
 }

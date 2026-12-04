@@ -22,7 +22,7 @@ extension AIAgentStarterKit {
     /// - Delight AI Agent SDK
     /// - Sendbird UIKit SDK (if integrated)
     ///
-    /// - Returns: The newly applied `SBAColorScheme` after the toggle
+    /// - Returns: The newly applied `AppearanceMode` after the toggle
     ///
     /// # Example Usage
     /// ```swift
@@ -30,7 +30,7 @@ extension AIAgentStarterKit {
     /// print("Current scheme: \(newScheme)")  // .light or .dark
     /// ```
     @discardableResult
-    public static func toggleColorScheme() -> SBAColorScheme {
+    public static func toggleColorScheme() -> AppearanceMode {
         switch AIAgentMessenger.currentColorScheme {
         case .light:
             self.applyColorScheme(.dark)
@@ -47,15 +47,14 @@ extension AIAgentStarterKit {
     ///
     /// Use this method when you want to explicitly set a color scheme rather than toggling.
     ///
-    /// - Parameter scheme: The `SBAColorScheme` to apply (`.light` or `.dark`)
+    /// - Parameter scheme: The `AppearanceMode` to apply (`.light` or `.dark`)
     ///
     /// # Example Usage
     /// ```swift
     /// // Always use dark mode
     /// AIAgentStarterKit.applyColorScheme(.dark)
     /// ```
-    public static func applyColorScheme(_ scheme: SBAColorScheme) {
+    public static func applyColorScheme(_ scheme: AppearanceMode) {
         self.updateAIAgentTheme(scheme)
-        self.updateUIKitTheme(scheme)
     }
 }

@@ -6,27 +6,13 @@
 //
 
 import Foundation
-import SendbirdChatSDK
-#if canImport(SendBirdDesk)
-import SendBirdDesk
-#endif
-#if canImport(SendbirdUIKit)
-import SendbirdUIKit
-#endif
+import SendbirdAIAgentMessenger
 
 /// Provides sample configuration data for testing Delight AI Agent SDK.
 /// This configuration is designed for QuickStart sample apps and can be customized as needed.
 struct SampleConfiguration {
 
     // MARK: - Types
-
-    /// Represents the supported Sendbird SDKs integrated in the project.
-    enum ExtendedSDKType {
-        /// SendbirdUIKit integration
-        case uiKit
-        /// SendBirdDesk SDK integration
-        case deskSDK
-    }
 
     /// Session authentication type for the AI Agent SDK.
     enum SessionInfoType {
@@ -51,56 +37,27 @@ struct SampleConfiguration {
 
     /// Your Sendbird application ID.
     /// Get this from your Sendbird Dashboard: https://dashboard.sendbird.com
-    static var appId = "10306808-B7F3-436F-9F5C-29F431B47B73"
+    static var appId = "YOUR_APP_ID"
 
     /// The AI agent ID to use for AI-driven conversations.
     /// Create and manage AI agents in your Sendbird Dashboard.
-    static var aiAgentId = "e4c57465-4773-432e-9740-f0284a951494"
+    static var aiAgentId = "YOUR_AI_AGENT_ID"
 
     // MARK: - User Authentication
 
     /// The user ID for manual session mode.
     /// This should be obtained from your service server API.
-    static var userId = "client_user"
+    static var userId = "YOUR_USER_ID"
 
     /// The session token paired with the user ID.
     /// This should be obtained from your service server API when using manual session mode.
-    static var sessionToken = "deb776838a0dca710fffd9c38b06ed133e2d088f"
+    static var sessionToken = "YOUR_SESSION_TOKEN"
     
-    /// The log level for all Sendbird products used by the quickstart app.
+    /// The log level of the AI Agent SDK used by the quickstart app.
+    /// `.debug` follows a flow and shows each HTTP request. `.verbose` adds per-event view logs.
     #if INTERNAL_TEST
-    static var logLevel: SendbirdLogger.Level = .verbose
+    static var logLevel: LogType = .debug
     #else
-    static var logLevel: SendbirdLogger.Level = .error
+    static var logLevel: LogType = .error
     #endif
-
-    // MARK: - Extended SDK Integration
-
-    /// Returns the list of integrated extended SDKs based on the current imports.
-    /// This is automatically detected based on which SDKs are linked to your project.
-    ///
-    /// - Note: This property is automatically managed. Do not modify manually.
-    /// - Returns: An array of `ExtendedSDKType` representing available SDKs
-    static var extendedSDKs: [ExtendedSDKType] {
-        var sdkTypes: [ExtendedSDKType] = []
-        #if canImport(SendBirdDesk)
-        sdkTypes.append(.deskSDK)
-        #endif
-        #if canImport(SendbirdUIKit)
-        sdkTypes.append(.uiKit)
-        #endif
-        return sdkTypes
-    }
-
-    // MARK: - Helper Methods
-
-    /// Checks if SendbirdUIKit is integrated.
-    static var hasUIKit: Bool {
-        extendedSDKs.contains(.uiKit)
-    }
-
-    /// Checks if SendBirdDesk SDK is integrated.
-    static var hasDeskSDK: Bool {
-        extendedSDKs.contains(.deskSDK)
-    }
 }

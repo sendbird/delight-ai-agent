@@ -161,11 +161,11 @@ final class SampleASGuideCardView: UIView {
         }
 
         self.contentStackView.addArrangedSubview(
-            self.makeLabel(payload.title, font: SBAFontSet.h2, color: .label)
+            self.makeLabel(payload.title, font: FontSet.h2, color: .label)
         )
         if let summary = payload.summary {
             self.contentStackView.addArrangedSubview(
-                self.makeLabel(summary, font: SBAFontSet.body3, color: .secondaryLabel)
+                self.makeLabel(summary, font: FontSet.body3, color: .secondaryLabel)
             )
         }
 
@@ -206,7 +206,7 @@ final class SampleASGuideCardView: UIView {
     }
 
     private func makeStepView(number: Int, step: Payload.Step) -> UIView {
-        let numberLabel = self.makeLabel("\(number)", font: SBAFontSet.caption3, color: .white)
+        let numberLabel = self.makeLabel("\(number)", font: FontSet.caption3, color: .white)
         numberLabel.textAlignment = .center
         numberLabel.backgroundColor = .tertiaryLabel
         numberLabel.layer.cornerRadius = Constants.stepNumberSize / 2
@@ -217,7 +217,7 @@ final class SampleASGuideCardView: UIView {
             numberLabel.heightAnchor.constraint(equalToConstant: Constants.stepNumberSize)
         ])
 
-        let textLabel = self.makeLabel(step.text, font: SBAFontSet.body3, color: .label)
+        let textLabel = self.makeLabel(step.text, font: FontSet.body3, color: .label)
 
         let headerStackView = UIStackView(arrangedSubviews: [numberLabel, textLabel])
         headerStackView.axis = .horizontal
@@ -261,7 +261,7 @@ final class SampleASGuideCardView: UIView {
     }
 
     private func makeNoticeView(_ text: String) -> UIView {
-        let label = self.makeLabel(text, font: SBAFontSet.caption2, color: .secondaryLabel)
+        let label = self.makeLabel(text, font: FontSet.caption2, color: .secondaryLabel)
 
         let container = UIView()
         container.backgroundColor = .tertiarySystemFill
@@ -283,7 +283,7 @@ final class SampleASGuideCardView: UIView {
     /// iOS 14. The older content inset properties are deprecated, so the padding comes
     /// from constraints instead.
     private func makeActionButton(_ action: Payload.Action) -> UIView {
-        let label = self.makeLabel(action.label, font: SBAFontSet.button1, color: AIAgentMessenger.currentColorSet.primary.main)
+        let label = self.makeLabel(action.label, font: FontSet.button1, color: AIAgentMessenger.currentColorSet.primary.main)
         label.textAlignment = .center
 
         let control = UIControl()
@@ -309,7 +309,7 @@ final class SampleASGuideCardView: UIView {
     }
 
     private func makeCaseIdLabel(_ caseId: String) -> UILabel {
-        let label = self.makeLabel("접수 코드 \(caseId)", font: SBAFontSet.caption4, color: .tertiaryLabel)
+        let label = self.makeLabel("접수 코드 \(caseId)", font: FontSet.caption4, color: .tertiaryLabel)
         label.textAlignment = .right
         return label
     }

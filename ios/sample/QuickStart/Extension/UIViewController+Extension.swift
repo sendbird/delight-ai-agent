@@ -6,12 +6,12 @@
 //
 
 import UIKit
-import SendbirdChatSDK
 import SendbirdAIAgentMessenger
 
 extension UIViewController {
     func versionString() -> String  {
-        let coreVersion: String = SendbirdChat.getSDKVersion()
+        // v2 runs on DelightCore, which has no version string of its own yet.
+        let coreVersion: String = "DelightCore"
         var aiagentVersion: String {
             switch AIAgentMessenger.shortVersion {
             case "1.6.0":
