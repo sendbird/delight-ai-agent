@@ -1,0 +1,11 @@
+// Filters the gated live suites out of `testDebugUnitTest`, the test task the coverage report runs,
+// and no other test task. A machine WITH the zerosoda Api-Keys configured runs them for real, and a
+// development-server failure then fails `testDebugUnitTest`, which stops the coverage-report task
+// from running at all. See rules/platform/android/verification.md.
+gradle.projectsEvaluated {
+    gradle.rootProject.project(':ai-agent-messenger').tasks.named('testDebugUnitTest') {
+        filter {
+            excludeTestsMatching 'com.sendbird.sdk.aiagent.apitest.*'
+        }
+    }
+}

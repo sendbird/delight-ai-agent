@@ -9,5 +9,6 @@
         <item>@string/sample_region_co_c</item>
         <item>@string/sample_region_co_d</item>
         <item>@string/sample_region_co_e</item>
+        <item>@string/sample_region_no1</item>
     </string-array>
 </resources>

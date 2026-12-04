@@ -54,6 +54,9 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            // okhttp-dnsoverhttps and jspecify both publish this OSGi descriptor. The duplicate
+            // remains after Chat/auth removal; Android does not use OSGi bundle metadata.
+            excludes += "/META-INF/versions/9/OSGI-INF/MANIFEST.MF"
         }
     }
 }
@@ -77,6 +80,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     implementation(platform("com.google.firebase:firebase-bom:33.8.0"))
-    // FCM: the Chat SDK's push helper takes the token from it and hands the pushes to the sample.
+    // FCM: the sample receives the token and the pushes the messenger registers for.
     implementation(libs.firebase.messaging.ktx)
 }

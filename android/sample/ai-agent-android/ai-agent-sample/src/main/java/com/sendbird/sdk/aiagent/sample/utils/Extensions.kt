@@ -2,7 +2,7 @@ package com.sendbird.sdk.aiagent.sample.utils
 
 import android.content.Context
 import android.content.res.Configuration
-import com.sendbird.android.exception.SendbirdException
+import com.sendbird.sdk.aiagent.exception.AIAgentException
 import com.sendbird.sdk.aiagent.common.utils.LoggerLevel
 import com.sendbird.sdk.aiagent.messenger.AIAgentMessenger
 import com.sendbird.sdk.aiagent.messenger.consts.MessengerThemeMode
@@ -27,7 +27,10 @@ fun Context.getCurrentTheme(): MessengerThemeMode {
     }
 }
 
-suspend fun Context.awaitInitializeMessenger(appId: String, apiHost: String?, wsHost: String?) = suspendCoroutine { cont ->
+suspend fun Context.initializeMessenger(
+    appId: String,
+    apiHost: String?,
+) = suspendCoroutine { cont ->
     AIAgentMessenger.initialize(
         MessengerInitParams(
             context = this,
@@ -39,7 +42,7 @@ suspend fun Context.awaitInitializeMessenger(appId: String, apiHost: String?, ws
                     cont.resume(Unit)
                 }
 
-                override fun onInitFailure(e: SendbirdException) {
+                override fun onInitFailure(e: AIAgentException) {
                     AgentApplication.initHandler?.onInitFailure(e)
                     cont.resumeWithException(e)
                 }
@@ -48,7 +51,6 @@ suspend fun Context.awaitInitializeMessenger(appId: String, apiHost: String?, ws
                 }
             },
             apiHost = apiHost,
-            wsHost = wsHost,
             loggerLevel = LoggerLevel.VERBOSE
         )
     )

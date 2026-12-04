@@ -34,8 +34,8 @@ internal data class SampleAppInfo(
 // region public app info
 internal val us3 = SampleAppInfo(
     region = Region.PRODUCTION,
-    appId = "10306808-B7F3-436F-9F5C-29F431B47B73",
-    aiAgentId = "e4c57465-4773-432e-9740-f0284a951494"
+    appId = "",
+    aiAgentId = ""
 )
 // endregion
 
@@ -77,6 +77,12 @@ internal val coD = SampleAppInfo(
 
 internal val coE = SampleAppInfo(
     region = Region.CO_E,
+    appId = "",
+    aiAgentId = ""
+)
+
+internal val no1 = SampleAppInfo(
+    region = Region.NO1,
     appId = "",
     aiAgentId = ""
 )
