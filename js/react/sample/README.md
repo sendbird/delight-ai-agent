@@ -63,6 +63,8 @@ Create a `.env` file for your own credentials:
 ```
 VITE_APP_ID=your_app_id
 VITE_AI_AGENT_ID=your_ai_agent_id
+# Optional: custom API host (e.g. a non-production environment)
+VITE_CUSTOM_API_HOST=https://your-api-host.example.com
 ```
 
 ## Testing

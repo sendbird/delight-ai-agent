@@ -74,8 +74,9 @@ export function PlaygroundConfig() {
         ref={messengerRef}
         appId={APP_CONFIG.appId}
         aiAgentId={APP_CONFIG.aiAgentId}
+        customApiHost={APP_CONFIG.customApiHost}
         userSessionInfo={userSessionInfo}
-        context={playgroundConfig.context || undefined}
+        initialContext={playgroundConfig.context || undefined}
         language={playgroundConfig.language.split('-')[0]}
         countryCode={playgroundConfig.language.split('-')[1]}
       />

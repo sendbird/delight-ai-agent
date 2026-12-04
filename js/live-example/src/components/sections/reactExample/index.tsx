@@ -1,5 +1,5 @@
 import { ReactMessengerProvider, useReactMessengerState } from '@/hooks/useReactMessengerState.tsx';
-import { createCommonMessengerProps } from '@/utils/messengerProps';
+import { createCommonMessengerProps, createInitialContext } from '@/utils/messengerProps';
 
 import { FixedMessenger } from '@sendbird/ai-agent-messenger-react';
 import '@sendbird/ai-agent-messenger-react/index.css';
@@ -28,6 +28,7 @@ const ReactExampleContent = () => {
       <FixedMessenger
         key={`messenger-${appConfig.messengerKey}`}
         {...commonProps}
+        initialContext={createInitialContext(appConfig)}
         state={{
           opened: appConfig.opened,
           setOpened: (opened: boolean) => updateAppConfig({ opened }),

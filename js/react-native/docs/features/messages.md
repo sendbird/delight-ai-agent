@@ -130,13 +130,13 @@ Custom message templates enable Delight AI agent server to send structured data 
 
 **Raw response delivery**
 
-* Templates are delivered as raw responses in `custom_message_templates`.
+* Templates are delivered as raw responses in the `customMessageTemplates` message attribute.
 * Client app is responsible for rendering the UI.
 * Provides flexibility for business-specific interfaces.
 
 **Multiple templates support**
 
-* `custom_message_templates` is an **array**. A single message can include multiple templates.
+* `customMessageTemplates` is an **array**. A single message can include multiple templates.
 * Each template can represent different UI components.
 
 **Backward compatibility**
@@ -147,20 +147,20 @@ Custom message templates enable Delight AI agent server to send structured data 
 
 ##### Data structure
 
-The interface for `custom_message_templates` is defined as `CustomMessageTemplateData`.
+The interface for `customMessageTemplates` is defined as `CustomMessageTemplateData`.
 
 ```typescript
 interface CustomMessageTemplateData {
-  id: string;
-  response: {
-    status: number;
-    content: string | null;
+  id?: string;
+  response?: {
+    status?: number;
+    content?: string;
   };
-  error: string | null;
+  error?: string;
 }
-interface ExtendedMessagePayload {
+interface MessageAttributes {
   // ... other fields
-  custom_message_templates: CustomMessageTemplateData[];
+  customMessageTemplates: CustomMessageTemplateData[];
 }
 ```
 
@@ -168,29 +168,27 @@ interface ExtendedMessagePayload {
 |----------|------|-------------|
 | id | string | Specifies the unique ID of the custom message template. Make sure it is an exact match with the ID you've set in Delight AI agent dashboard. |
 | response.status | number | Indicates the HTTP request status. |
-| response.content | string \| null | Specifies the content of the message. |
-| error | string \| null | Specifies the reason why the request failed if it failed. |
+| response.content | string | Specifies the content of the message. |
+| error | string | Specifies the reason why the request failed if it failed. |
 
-**Sample JSON payload**
+**Sample data**
 
-The client app will receive a JSON payload of `custom_message_templates` like below:
+The client app will receive `customMessageTemplates` like below:
 
 ```json
 {
-  "custom_message_templates": [
+  "customMessageTemplates": [
     {
       "id": "coupon",
       "response": {
         "status": 200,
         "content": "{\"title\": \"20% Off\", \"code\": \"SAVE20\"}"
-      },
-      "error": null
+      }
     },
     {
       "id": "product-list",
       "response": {
-        "status": 404,
-        "content": null
+        "status": 404
       },
       "error": "Failed to fetch products"
     }
@@ -245,7 +243,7 @@ import {
 
 **3) Render with `CustomMessageTemplateData`**
 
-Your custom component receives `extendedMessagePayload` which contains the `custom_message_templates` array. You can retrieve the data to render the message. Here's how to access and render it:
+Your custom component receives `messageAttributes` which contains the `customMessageTemplates` array. You can retrieve the data to render the message. Here's how to access and render it:
 
 ```typescript
 import { Text, View } from 'react-native';
@@ -253,17 +251,17 @@ import { Text, View } from 'react-native';
 import type { CustomMessageTemplateData } from '@sendbird/ai-agent-messenger-react-native';
 
 type Props = {
-  extendedMessagePayload?: {
-    custom_message_templates?: CustomMessageTemplateData[];
+  messageAttributes?: {
+    customMessageTemplates?: CustomMessageTemplateData[];
   };
 };
 
-const MyCustomMessageTemplate = ({ extendedMessagePayload }: Props) => {
-  const template = extendedMessagePayload?.custom_message_templates?.[0];
+const MyCustomMessageTemplate = ({ messageAttributes }: Props) => {
+  const template = messageAttributes?.customMessageTemplates?.[0];
 
   if (!template) return null;
 
-  const data = JSON.parse(template.response.content ?? '{}') as { title?: string };
+  const data = JSON.parse(template.response?.content ?? '{}') as { title?: string };
 
   return (
     <View>
@@ -288,14 +286,14 @@ The following snippet demonstrates how to render a fallback UI when an unregiste
 ```typescript
 import { Text, View } from 'react-native';
 
-const MyCustomMessageTemplate = ({ extendedMessagePayload }) => {
-  const template = extendedMessagePayload?.custom_message_templates?.[0];
+const MyCustomMessageTemplate = ({ messageAttributes }) => {
+  const template = messageAttributes?.customMessageTemplates?.[0];
 
   if (!template) return null;
 
   switch (template.id) {
     case 'coupon_template':
-      return <CouponCards data={JSON.parse(template.response.content ?? '{}')} />;
+      return <CouponCards data={JSON.parse(template.response?.content ?? '{}')} />;
     default:
       return <FallbackUI />;
   }
@@ -315,8 +313,8 @@ The following snippet demonstrates how to handle when an API request for a custo
 ```typescript
 import { Text, View } from 'react-native';
 
-const MyCustomMessageTemplate = ({ extendedMessagePayload }) => {
-  const template = extendedMessagePayload?.custom_message_templates?.[0];
+const MyCustomMessageTemplate = ({ messageAttributes }) => {
+  const template = messageAttributes?.customMessageTemplates?.[0];
 
   if (!template) return null;
 
@@ -324,7 +322,7 @@ const MyCustomMessageTemplate = ({ extendedMessagePayload }) => {
     return <RequestErrorUI />;
   }
 
-  return <CouponCards data={JSON.parse(template.response.content ?? '{}')} />;
+  return <CouponCards data={JSON.parse(template.response?.content ?? '{}')} />;
 };
 
 const RequestErrorUI = () => (
@@ -346,7 +344,7 @@ Challenge enables in-chat secure form flows such as identity verification. When 
 
 **Data delivery**
 
-* Challenge data is delivered as a `challenge` object in `extendedMessagePayload`.
+* Challenge data is delivered as a `challenge` object in `messageAttributes`.
 * Client app is responsible for rendering the UI.
 * The SDK renders the registered `IncomingMessageLayout.Challenge` component only when the message has challenge data.
 
@@ -368,8 +366,8 @@ The interface for `challenge` is defined as `ChallengeInfo`. The action handler 
 
 ```typescript
 interface ChallengeInfo {
-  key: string;
-  request_id: string;
+  key?: string;
+  requestId?: string;
   status: 'pending' | 'succeeded' | 'failed' | 'canceled' | (string & {});
 }
 
@@ -380,7 +378,7 @@ type ChallengeActionParams = {
   data?: Record<string, unknown>;
 };
 
-interface ExtendedMessagePayload {
+interface MessageAttributes {
   // ... other fields
   challenge?: ChallengeInfo;
 }
@@ -389,18 +387,18 @@ interface ExtendedMessagePayload {
 | Property | Type | Description |
 |----------|------|-------------|
 | key | string | Specifies the challenge identifier configured by the customer. Use this value to decide which form to render. |
-| request_id | string | Specifies the server-side request identifier. Pass this value as `requestId` when reporting an action. |
+| requestId | string | Specifies the server-side request identifier. Pass this value as `requestId` when reporting an action. |
 | status | 'pending' \| 'succeeded' \| 'failed' \| 'canceled' \| string | Indicates the current status of the challenge. Unrecognized values are preserved as strings. |
 
-**Sample JSON payload**
+**Sample data**
 
-The client app will receive a JSON payload of `challenge` like below:
+The client app will receive `challenge` like below:
 
 ```json
 {
   "challenge": {
     "key": "identity_verification",
-    "request_id": "req-123456",
+    "requestId": "req-123456",
     "status": "pending"
   }
 }
@@ -450,7 +448,7 @@ import {
 
 **3) Render with `ChallengeInfo` and send actions**
 
-Your challenge component receives `extendedMessagePayload.challenge` and `onSendChallengeAction`. Return `null` for challenge keys your app doesn't handle.
+Your challenge component receives `messageAttributes.challenge` and `onSendChallengeAction`. Return `null` for challenge keys your app doesn't handle.
 
 ```typescript
 import { useState } from 'react';
@@ -458,11 +456,12 @@ import { Button, Text, TextInput, View } from 'react-native';
 
 import type { ChallengeActionParams, IncomingMessageProps } from '@sendbird/ai-agent-messenger-react-native';
 
-const MyChallenge = ({ extendedMessagePayload, onSendChallengeAction }: IncomingMessageProps) => {
-  const challenge = extendedMessagePayload?.challenge;
+const MyChallenge = ({ messageAttributes, onSendChallengeAction }: IncomingMessageProps) => {
+  const challenge = messageAttributes?.challenge;
   const [authorizationCode, setAuthorizationCode] = useState('');
 
-  if (!challenge) return null;
+  if (!challenge?.key || !challenge.requestId) return null;
+  const { key, requestId } = challenge;
 
   const sendChallengeAction = async (params: ChallengeActionParams) => {
     try {
@@ -472,7 +471,7 @@ const MyChallenge = ({ extendedMessagePayload, onSendChallengeAction }: Incoming
     }
   };
 
-  if (challenge.key !== 'identity_verification') {
+  if (key !== 'identity_verification') {
     return null;
   }
 
@@ -495,8 +494,8 @@ const MyChallenge = ({ extendedMessagePayload, onSendChallengeAction }: Incoming
         title={'Submit'}
         onPress={() => {
           void sendChallengeAction({
-            key: challenge.key,
-            requestId: challenge.request_id,
+            key,
+            requestId,
             action: 'submit',
             data: { authorization_code: authorizationCode },
           });
@@ -506,8 +505,8 @@ const MyChallenge = ({ extendedMessagePayload, onSendChallengeAction }: Incoming
         title={'Cancel'}
         onPress={() => {
           void sendChallengeAction({
-            key: challenge.key,
-            requestId: challenge.request_id,
+            key,
+            requestId,
             action: 'cancel',
           });
         }}

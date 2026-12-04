@@ -541,7 +541,7 @@ export const MyCustomMessenger = () => {
       </ConversationHeaderLayout.Template>
 
       {/* Conversation component renders the actual chat UI */}
-      <Conversation channelUrl={'your-channel-url'} />
+      <Conversation channelId={'your-channel-id'} />
     </AgentProviderContainer>
   );
 };

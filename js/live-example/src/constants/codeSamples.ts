@@ -153,9 +153,9 @@ messenger.initialize({
 };
 
 export const REACT_CODE_SAMPLES = {
-  installation: `npm install @sendbird/ai-agent-messenger-react @sendbird/chat styled-components
+  installation: `npm install @sendbird/ai-agent-messenger-react@beta styled-components
 # or
-yarn add @sendbird/ai-agent-messenger-react @sendbird/chat styled-components
+yarn add @sendbird/ai-agent-messenger-react@beta styled-components
 
 # Note: Modern npm versions automatically install peer dependencies,
 # but explicitly installing them ensures compatibility and avoids potential version conflicts.`,
@@ -185,7 +185,6 @@ function App() {
   appId="YOUR_APP_ID"
   aiAgentId="YOUR_AI_AGENT_ID"
   customApiHost="https://your-proxy-api.example.com"
-  customWebSocketHost="wss://your-proxy-websocket.example.com"
 />
 
 // Or with AgentProviderContainer
@@ -193,7 +192,6 @@ function App() {
   appId="YOUR_APP_ID"
   aiAgentId="YOUR_AI_AGENT_ID"
   customApiHost="https://your-proxy-api.example.com"
-  customWebSocketHost="wss://your-proxy-websocket.example.com"
 >
   <Conversation />
 </AgentProviderContainer>`,
@@ -254,8 +252,8 @@ function App() {
           aiAgentId="YOUR_AI_AGENT_ID"
         >
           <ConversationList
-            onOpenConversationView={(channelUrl, status) => {
-              console.log('Open conversation:', channelUrl, status);
+            onOpenConversationView={(channelId, status) => {
+              console.log('Open conversation:', channelId, status);
             }}
           />
         </AgentProviderContainer>
@@ -316,7 +314,7 @@ function App() {
   contextObject: `<FixedMessenger
   appId="YOUR_APP_ID"
   aiAgentId="YOUR_AI_AGENT_ID"
-  context={{
+  initialContext={{
     userPreference: 'technical',
     customerTier: 'premium'
   }}
@@ -432,7 +430,7 @@ const CustomMessageComponents = {
   SuggestedReplies: (props) => {
     const [replied, setReplied] = useState(false);
 
-    const suggestedReplies = props.extendedMessagePayload?.suggested_replies ?? [];
+    const suggestedReplies = props.messageAttributes?.suggestedReplies ?? [];
     if (suggestedReplies.length === 0 || replied) {
       return null;
     }
@@ -445,6 +443,7 @@ const CustomMessageComponents = {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-end',
+          alignSelf: 'stretch',
           gap: '8px',
         }}
       >

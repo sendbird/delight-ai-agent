@@ -22,13 +22,6 @@ export function createCommonMessengerProps(
     countryCode: getCountryCodeFromLanguage(appConfig.currentLanguage),
     stringSet: getStringSet(),
     customApiHost: import.meta.env.VITE_CUSTOM_API_HOST,
-    customWebSocketHost: import.meta.env.VITE_CUSTOM_WS_HOST,
-    context: appConfig.hasContext
-      ? {
-          userPreference: 'technical',
-          customerTier: 'premium',
-        }
-      : undefined,
     userSessionInfo: appConfig.hasSession
       ? {
           userId: import.meta.env.VITE_NEW_USER_ID,
@@ -50,6 +43,15 @@ export function createCommonMessengerProps(
         }
       : undefined,
   };
+}
+
+export function createInitialContext(appConfig: AppConfig): Record<string, string> | undefined {
+  return appConfig.hasContext
+    ? {
+        userPreference: 'technical',
+        customerTier: 'premium',
+      }
+    : undefined;
 }
 
 function getCountryCodeFromLanguage(language: string): string {
