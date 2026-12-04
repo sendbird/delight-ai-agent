@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.0.0-beta.1 (Dec 04, 2026)
+
+This is the first beta of the v2 SDK.
+
 ## v1.24.4 (Nov 20, 2026) with Chat SDK v4.39.15
 
 ### Improvements

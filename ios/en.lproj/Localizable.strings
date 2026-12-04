@@ -65,6 +65,7 @@
 
 // MARK: - CONVERSATION USER MEMORY
 "SBA_Conversation_UserMemory_alertTitleState" = "Memory";
+"SBA_Conversation_UserMemory_alertTitleStatus" = "User memory usage status";
 "SBA_Conversation_UserMemory_descriptionOn" = "Memory is **turned on**.\nIt remembers your conversation history to provide personalized responses tailored to your previous questions and preferences.";
 "SBA_Conversation_UserMemory_descriptionOff" = "Memory is **turned off**.\nIf turned on, it will remember your conversation history to provide personalized responses tailored to your previous questions and preferences.";
 "SBA_Conversation_UserMemory_use" = "Use";
@@ -74,7 +75,7 @@
 "SBA_Conversation_UserMemory_disable" = "Disable";
 "SBA_Conversation_UserMemory_keepOff" = "Keep off";
 "SBA_Conversation_UserMemory_enable" = "Enable memory";
-"SBA_Conversation_UserMemory_cancel" = "Cancel";
+"SBA_Conversation_UserMemory_close" = "Close";
 "SBA_Conversation_UserMemory_errorToast" = "Failed to update memory state. Please try again.";
 
 // MARK: - CONVERSATION LIST
@@ -126,6 +127,9 @@
 "SBA_Conversation_List_FailedMessage_delete" = "Delete";
 "SBA_Conversation_List_AttachmentIndicator_fileAttachedFormat" = "%d file attached";
 "SBA_Conversation_List_AttachmentIndicator_filesAttachedFormat" = "%d files attached";
+"SBA_Conversation_List_DeskTicketClosure_confirm" = "Yes, it's resolved";
+"SBA_Conversation_List_DeskTicketClosure_decline" = "No, I still need help";
+"SBA_Conversation_List_DeskTicketClosure_errorMessage" = "Failed to update the resolution status. Please try again.";
 
 // MARK: - CONVERSATION LIST
 "SBA_ConversationList_Header_headerTitle" = "Conversations";
@@ -179,6 +183,7 @@
 "SBA_Accessibility_Message_audioFile" = "Audio file";
 "SBA_Accessibility_Message_imagesFormat" = "%d images";
 "SBA_Accessibility_Message_filesFormat" = "%d files";
+"SBA_Accessibility_Message_codeBlock" = "code block";
 
 // MARK: - ACCESSIBILITY - CSAT
 "SBA_Accessibility_CSAT_good" = "Good";
@@ -237,6 +242,7 @@
 "SBA_Accessibility_Announce_inputDisabled" = "Chat is unavailable in this channel";
 "SBA_Accessibility_Announce_surveySubmitted" = "Satisfaction survey submitted";
 "SBA_Accessibility_Announce_surveyExpired" = "Survey period ended";
+"SBA_Accessibility_Announce_feedbackSubmitted" = "Feedback has been submitted";
 
 // MARK: - ACCESSIBILITY - STATE
 "SBA_Accessibility_State_selected" = "Selected";
