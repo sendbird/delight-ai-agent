@@ -7,9 +7,6 @@
 
 import SendbirdAIAgentMessenger
 import UIKit
-#if canImport(SendbirdUIKit)
-import SendbirdUIKit
-#endif
 
 // MARK: - CustomSet
 extension AIAgentStarterKit {
@@ -65,12 +62,12 @@ extension AIAgentStarterKit {
     /// this branch.
     private static func applySampleModules() {
         #if INTERNAL_SAMPLE_CHALLENGE
-        SBAConversationModule.List.Cell.ChallengeView = SampleChallengeView.self
+        ConversationModule.List.Cell.ChallengeView = SampleChallengeView.self
         #endif
 
         #if INTERNAL_SAMPLE_SUGGESTED_REPLY
         if Self.usesSuggestedReplyMenuSample {
-            SBAConversationModule.List.Cell.SuggestedReplyView = MenuSuggestedReplyView.self
+            ConversationModule.List.Cell.SuggestedReplyView = MenuSuggestedReplyView.self
         }
         #endif
 
@@ -79,7 +76,7 @@ extension AIAgentStarterKit {
             // One slot, two templates. The view dispatches on the template id, and it sends
             // the picked path itself through `sendUserMessage(_:)`, so no conversation view
             // controller subclass is needed.
-            SBAConversationModule.List.Cell.CustomMessageTemplateView = SampleASTemplateView.self
+            ConversationModule.List.Cell.CustomMessageTemplateView = SampleASTemplateView.self
 
             if Self.usesASSelectorTaxonomyStub {
                 SampleASCatalogLoader.stubJSON = SampleASCatalogLoader.debugStubJSON
@@ -94,9 +91,9 @@ extension AIAgentStarterKit {
     /// ## Usage
     /// ```swift
     /// // Replace individual icons with custom images
-    /// SBAIconSet.iconClose = UIImage(systemName: "xmark")!
-    /// SBAIconSet.iconSend = UIImage(systemName: "paperplane.fill")!
-    /// SBAIconSet.iconAdd = UIImage(systemName: "plus")!
+    /// IconSet.iconClose = UIImage(systemName: "xmark")!
+    /// IconSet.iconSend = UIImage(systemName: "paperplane.fill")!
+    /// IconSet.iconAdd = UIImage(systemName: "plus")!
     /// ```
     private static func applyIconCustomizations() {
         // NOTE: Uncomment the lines below to test icon customization
@@ -105,23 +102,7 @@ extension AIAgentStarterKit {
     // MARK: - Theme
     /// Updates the theme of the Delight AI Agent Messenger with the specified color scheme.
     /// - Parameter colorScheme: The color scheme to apply to the AI Agent Messenger.
-    static func updateAIAgentTheme(_ colorScheme: SBAColorScheme) {
+    static func updateAIAgentTheme(_ colorScheme: AppearanceMode) {
         AIAgentMessenger.update(colorScheme: colorScheme)
-    }
-    
-    /// Updates the theme of the Sendbird UIKit components with the specified color scheme.
-    /// This method only applies if SendbirdUIKit is available.
-    /// - Parameter colorScheme: The color scheme to apply to the UIKit components. Defaults to `.light`.
-    static func updateUIKitTheme(_ colorScheme: SBAColorScheme = .light) {
-        #if canImport(SendbirdUIKit)
-        switch colorScheme {
-        case .light: SBUTheme.set(colorScheme: .light)
-        case .dark: SBUTheme.set(colorScheme: .dark)
-        @unknown default:
-            break
-        }
-    
-        SBUTheme.channelTheme.leftBarButtonTintColor = colorScheme == .light ? .black : .white
-        #endif
     }
 }

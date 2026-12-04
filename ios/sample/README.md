@@ -1,363 +1,285 @@
 # Delight AI agent iOS Sample (QuickStart)
 
-This is a quick start guide for using the Delight AI agent iOS SDK. This sample project demonstrates how to integrate AI Agent functionality into iOS applications.
+This sample shows how to integrate the Delight AI agent iOS SDK v2 into an iOS app.
 
-## Development Approach Options
+## Requirements
 
-There are two ways to integrate AI Agent functionality into your iOS app:
+- iOS 15.0 or later
+- Xcode 26 or later
+- `SendbirdAIAgentMessenger` 2.0.0-beta.1 or later, added with Swift Package Manager from `https://github.com/sendbird/delight-ai-agent-messenger-ios`
 
-### 1. Direct Use of SendbirdAIAgentMessenger
-- Implement using the `SendbirdAIAgentMessenger` SDK directly
-- More granular control and customization capabilities
-- Direct access to all SDK features
+The project already references the package. Open `QuickStart.xcodeproj`, and Xcode resolves it.
+
+v2 does not depend on Sendbird Chat SDK. The sample does not use it.
+
+## Run the sample
+
+1. Open `QuickStart/AIAgentStarterKit/SampleConfiguration.swift`.
+2. Replace the placeholder values with your own.
+   - `appId`: your application ID from the Delight AI dashboard
+   - `aiAgentId`: your AI agent ID
+   - `userId` and `sessionToken`: a user and a session token issued by your server
+3. To try the SDK without a user account, set `sessionInfoType` to `.anonymous`. `userId` and `sessionToken` are not used then.
+4. Select your development team in **Signing & Capabilities**, then build and run the `QuickStart` scheme.
+
+## Development approach options
+
+There are two ways to integrate AI Agent functionality into your iOS app.
+
+### 1. Direct use of SendbirdAIAgentMessenger
+- Call the `SendbirdAIAgentMessenger` SDK directly.
+- Gives you full control and access to every SDK feature.
 
 ### 2. Using AIAgentStarterKit
-- Helper class that wraps `SendbirdAIAgentMessenger` for easier use
-- Pre-implemented common usage patterns and convenience features
-- Suitable for rapid prototyping and development
+- A helper in this sample that wraps `SendbirdAIAgentMessenger`.
+- Has common usage patterns ready, which suits prototyping.
 
-**💡 Recommendation**: We recommend studying the implementation code of AIAgentStarterKit to learn how `SendbirdAIAgentMessenger` is actually called and used, then choose the approach that best fits your project requirements.
+**💡 Recommendation**: Read the AIAgentStarterKit code to see how `SendbirdAIAgentMessenger` is called, then choose the approach that fits your project.
 
-## Project Structure
+## Project structure
 
 ```
-Sample/
+sample/
 ├── QuickStart/
-│   ├── AIAgentStarterKit/           # Core AI Agent functionality
-│   │   ├── AIAgentStarterKit.swift          # Main controller
-│   │   ├── AIAgentStarterKit+Concurrency.swift  # Async handling
-│   │   ├── AIAgentStarterKit+Customize.swift    # Customization
-│   │   ├── AIAgentStarterKit+OptionalFeatures.swift  # Optional features
-│   │   ├── ExtendedSDK/                     # Extended SDK support
-│   │   └── SampleTestInfo.swift             # Test information
-│   ├── AppDelegate.swift                    # App initialization
-│   ├── MainViews/                           # Main UI
-│   │   ├── ViewController.swift             # Main view
-│   │   └── ViewController.xib
-│   ├── Customization/                       # UI customization
-│   ├── Extension/                           # Extension features
-│   └── Resources/                           # Resource files
-└── NotificationService/                     # Push notification service
+│   ├── AIAgentStarterKit/
+│   │   ├── Core/                    # Initialization, session, connection, launcher
+│   │   ├── Customization/           # Theme, module set, and custom template samples
+│   │   ├── Features/                # Context objects, push notifications, theme
+│   │   ├── Development/             # MockServer that simulates your token server
+│   │   ├── Utilities/
+│   │   └── SampleConfiguration.swift  # App ID, AI agent ID, user, and session token
+│   ├── AppDelegate.swift            # SDK initialization and push token registration
+│   ├── SceneDelegate.swift
+│   ├── MainViews/                   # Main screen
+│   ├── Extension/, Extensions/
+│   └── Resources/
+└── NotificationService/             # Notification service extension
 ```
 
-## AIAgentStarterKit Overview
+## Quick start
 
-`AIAgentStarterKit` is a helper class that provides feature-specific implementations to make `SendbirdAIAgentMessenger` easier to use.
+Each example shows the AIAgentStarterKit call first, then the `SendbirdAIAgentMessenger` call it makes.
 
-### Purpose
-- **Learning**: Reference material for understanding actual usage patterns of `SendbirdAIAgentMessenger`
-- **Prototyping**: Convenience features for rapid development and testing
-- **Implementation Guide**: Provides actual SDK call patterns and best practices
-
-### Key Features
-
-1. **SDK Initialization and Session Management**
-2. **AI Agent Conversation Screen Display**
-3. **Launcher Button Management**
-4. **Theme and Customization**
-5. **Push Notification Support**
-
-## Quick Start
-
-This section explains implementation methods using AIAgentStarterKit. Check how `SendbirdAIAgentMessenger` is called in each example code, and choose to implement directly or use AIAgentStarterKit as needed.
-
-### 1. Project Setup
-
-#### Dependencies
-- `SendbirdAIAgentMessenger`
-- `SendbirdChatSDK`
-- `SendbirdUIKit` (optional)
-
-#### Required Information
-- App ID
-- User ID
-- Session Token
-- AI Agent ID
-
-### 2. App Initialization
+### 1. Initialize the SDK
 
 #### Using AIAgentStarterKit
 ```swift
 // AppDelegate.swift
-func application(_ application: UIApplication, 
-                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    // SDK initialization
-    AIAgentStarterKit.initialize(appId: "YOUR_APP_ID") { error in
-        if let error {
-            debugPrint("SDK initialization failed: \(error)")
-        }
+AIAgentStarterKit.initialize(applicationId: SampleConfiguration.appId) { error in
+    if let error {
+        debugPrint("SDK initialization failed: \(error)")
     }
-    
-    return true
 }
 ```
 
-#### Direct Use of SendbirdAIAgentMessenger
+#### Direct use of SendbirdAIAgentMessenger
 ```swift
 // Reference implementation in AIAgentStarterKit+Concurrency.swift
-func initializeSDK() {
-    let params = AIAgentMessenger.InitializeParams(
-        logLevel: .all,
-        startHandler: {
-            // UI update when initialization starts
-        },
-        migrationHandler: {
-            // UI update during migration
+do {
+    try AIAgentMessenger.initialize(
+        appId: "YOUR_APP_ID",
+        paramsBuilder: { params in
+            params.logLevel = .error
         }
     )
-    
-    AIAgentMessenger.initialize(
-        appId: "YOUR_APP_ID",
-        params: params
-    ) { result in
-        switch result {
-        case .success:
-            print("SDK initialization successful")
-        case .failure(let error):
-            print("SDK initialization failed: \(error)")
-        }
-    }
+} catch {
+    print("SDK initialization failed: \(error)")
 }
 ```
 
-### 3. User Session Setup
+### 2. Set the user session
 
 #### Using AIAgentStarterKit
 ```swift
-// When user logs in
+// Manual session for a signed-in user
 AIAgentStarterKit.updateSessionInfo(
     userId: "user_id",
     sessionToken: "session_token",
     sessionHandler: AIAgentStarterKit.shared
 )
 
-// Connect
-AIAgentStarterKit.connect { error in
-    if let error {
-        debugPrint("Connection failed: \(error)")
-        return
-    }
-    
-    // Connection successful
-    print("AI Agent connection successful")
-}
+// Anonymous session for a guest
+AIAgentStarterKit.updateAnonymousSessionInfo()
 ```
 
-#### Direct Use of SendbirdAIAgentMessenger
+#### Direct use of SendbirdAIAgentMessenger
 ```swift
 // Reference implementation in AIAgentStarterKit+Concurrency.swift
-func updateSessionInfo() {
-    let userSessionInfo = AIAgentMessenger.UserSessionInfo(
+AIAgentMessenger.updateSessionInfo(
+    with: .manual(
         userId: "user_id",
         sessionToken: "session_token",
-        sessionDelegate: self // AIAgentSessionDelegate implementation required
+        aiAgentSessionDelegate: self // The SDK holds it weakly.
     )
-    
-    AIAgentMessenger.updateSessionInfo(with: userSessionInfo)
-}
+)
 
-// AIAgentSessionDelegate implementation example
+// Or, for a guest
+AIAgentMessenger.updateSessionInfo(with: .anonymous())
+
+// Reference implementation in AIAgentStarterKit+SessionDelegate.swift
 extension YourClass: AIAgentSessionDelegate {
-    func sessionTokenDidRequire(
-        successCompletion success: @escaping (String?) -> Void,
-        failCompletion fail: @escaping () -> Void
-    ) {
-        // Provide session token
-        success("your_session_token")
+    func sessionTokenDidRequire() async throws -> String? {
+        // Get a new token from your server. Return nil to end the session.
+        try await yourServer.refreshSessionToken()
     }
-    
+
     func sessionWasClosed() {
-        // Handle session closure
+        // Guide the user to sign in again.
     }
-    
+
     func sessionWasRefreshed() {
-        // Handle session refresh
+        // Optional. Called when the SDK renewed the session.
     }
 }
 ```
 
-### 4. Display AI Agent Conversation Screen
+You don't need to connect by yourself. The SDK connects when a screen needs it.
 
-#### Method 1: Full Screen Display
+### 3. Show the conversation screen
+
+#### Method 1: Full screen
 
 **Using AIAgentStarterKit:**
 ```swift
 AIAgentStarterKit.present(parent: self)
 ```
 
-**Direct Use of SendbirdAIAgentMessenger:**
+**Direct use of SendbirdAIAgentMessenger:**
 ```swift
 // Reference implementation in AIAgentStarterKit.swift
-func presentConversation() {
-    let params = ConversationSettingsParams(
-        language: "en",
-        countryCode: "US",
-        context: nil,
-        parent: self
-    )
-    
-    AIAgentMessenger.presentConversation(
-        aiAgentId: "YOUR_AI_AGENT_ID",
-        params: params
-    )
+AIAgentMessenger.presentConversation(
+    aiAgentId: "YOUR_AI_AGENT_ID"
+) { params in
+    params.language = "en"
+    params.countryCode = "US"
+    params.parent = self
 }
 ```
 
-#### Method 2: Using Launcher Button
+#### Method 2: Launcher button
 
 **Using AIAgentStarterKit:**
 ```swift
-// Add launcher button
+// Add the launcher button
 AIAgentStarterKit.attachLauncher(view: self.view)
 
-// Remove launcher button
+// Remove the launcher button
 AIAgentStarterKit.detachLauncher()
 ```
 
-**Direct Use of SendbirdAIAgentMessenger:**
+**Direct use of SendbirdAIAgentMessenger:**
 ```swift
 // Reference implementation in AIAgentStarterKit.swift
-func attachLauncher() {
-    let params = LauncherSettingsParams(
-        language: "en",
-        countryCode: "US",
-        context: nil
-    )
-    
-    AIAgentMessenger.attachLauncher(
-        aiAgentId: "YOUR_AI_AGENT_ID",
-        params: params
-    )
+AIAgentMessenger.attachLauncher(
+    aiAgentId: "YOUR_AI_AGENT_ID"
+) { params in
+    params.language = "en"
+    params.countryCode = "US"
+    params.options = LauncherOptions(parentView: self.view)
 }
 
-func detachLauncher() {
-    AIAgentMessenger.detachLauncher(aiAgentId: "YOUR_AI_AGENT_ID")
-}
+AIAgentMessenger.detachLauncher(aiAgentId: "YOUR_AI_AGENT_ID")
 ```
 
-### 5. Disconnect
+### 4. Sign out
 
 **Using AIAgentStarterKit:**
 ```swift
 AIAgentStarterKit.disconnect { error in
     if let error {
-        debugPrint("Disconnection failed: \(error)")
+        debugPrint("Sign-out failed: \(error)")
     }
 }
 ```
 
-**Direct Use of SendbirdAIAgentMessenger:**
+**Direct use of SendbirdAIAgentMessenger:**
 ```swift
 // Reference implementation in AIAgentStarterKit+Concurrency.swift
-func disconnect() {
-    AIAgentMessenger.deauthenticate {
-        print("Disconnection complete")
-    }
+Task {
+    // Unregister this device's push token first. Signing out forgets the token the SDK held.
+    try? await AIAgentMessenger.unregisterPushToken(deviceToken)
+    try await AIAgentMessenger.deauthenticate()
 }
 ```
 
 ## Customization
 
-### Theme Change
+### Theme
 ```swift
-// Light/Dark theme change
 AIAgentStarterKit.updateAIAgentTheme(.light)
 AIAgentStarterKit.updateAIAgentTheme(.dark)
 
-// UIKit theme change (when using UIKit)
-AIAgentStarterKit.updateUIKitTheme(.light)
+// Same as
+AIAgentMessenger.update(colorScheme: .dark)
 ```
 
-### Customization Settings
+### Customization builders
 ```swift
-// Global configuration customization
+// Global configuration
 AIAgentStarterKit.globalConfigCustomizationBuilder = {
     // Global configuration code
 }
 
-// Module customization
+// Module set
 AIAgentStarterKit.moduleSetCustomizationBuilder = {
     // Module configuration code
 }
 
-// Context object customization
+// Context objects
 AIAgentStarterKit.contextObjectsBuilder = {
     // Context configuration code
 }
 ```
 
-## Push Notification Setup
+## Push notifications
 
-### 1. Device Token Registration
+### 1. Register the device token
 ```swift
-func application(_ application: UIApplication, 
+func application(_ application: UIApplication,
                  didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-    // Register device token
     AIAgentStarterKit.registerPush(deviceToken: deviceToken)
 }
 ```
 
-### 2. Push Notification Handling
+`registerPush(deviceToken:)` keeps the token and calls `AIAgentMessenger.registerPushToken(_:unique:)`. The SDK does not register the token again when the user changes, so the starter kit registers the kept token again after each session update.
+
+### 2. Handle a notification tap
 ```swift
-func userNotificationCenter(_ center: UNUserNotificationCenter, 
-                           didReceive response: UNNotificationResponse, 
-                           withCompletionHandler completionHandler: @escaping () -> Swift.Void) {
+func userNotificationCenter(_ center: UNUserNotificationCenter,
+                            didReceive response: UNNotificationResponse,
+                            withCompletionHandler completionHandler: @escaping () -> Void) {
     let userInfo = response.notification.request.content.userInfo
-    
-    // Check if it's a Sendbird push notification
-    guard AIAgentStarterKit.isValidSendbirdPush(userInfo: userInfo) else { return }
-    
-    // Display AI Agent conversation screen
+
+    // Check if it's a Delight AI push notification
+    guard AIAgentStarterKit.isValidSendbirdPush(userInfo: userInfo) else {
+        completionHandler()
+        return
+    }
+
+    // Show the AI agent conversation screen
     AIAgentStarterKit.presentFromNotification(
         userInfo: userInfo,
         topViewController: nil
     )
+    completionHandler()
 }
 ```
 
-## Key Classes and Methods
+## Key AIAgentStarterKit members
 
-### AIAgentStarterKit
-- `initialize(appId:completion:)` - SDK initialization
-- `updateSessionInfo(userId:sessionToken:sessionHandler:)` - Session information update
-- `connect(completion:)` - Connect to AI Agent service
-- `disconnect(completion:)` - Disconnect from AI Agent service
-- `present(parent:)` - Display full screen conversation
-- `attachLauncher(view:)` - Add launcher button
-- `detachLauncher()` - Remove launcher button
+- `initialize(applicationId:startHandler:completion:)` - SDK initialization
+- `updateSessionInfo(userId:sessionToken:sessionHandler:)` - Manual session
+- `updateAnonymousSessionInfo()` - Anonymous session
+- `disconnect(completion:)` - Unregister the push token and sign out
+- `present(parent:)` - Show the conversation in full screen
+- `attachLauncher(view:)` / `detachLauncher()` - Add or remove the launcher button
+- `registerPush(deviceToken:)` / `unregisterPush()` - Push token registration
+- `status` - `.uninitialized`, `.initialized`, or `.readyToUse`
 
-### Status Management
-- `Status.uninitialized` - Not initialized
-- `Status.initialized` - Initialized
-- `Status.readyToUse` - Ready to use
+## Debugging
 
-## Development Tips
-
-### 1. Implementation Method Selection Guide
-- **Prototyping**: Use AIAgentStarterKit for rapid development
-- **Customization**: Use SendbirdAIAgentMessenger directly for granular control
-- **Learning**: Learn SDK usage through AIAgentStarterKit source code
-
-### 2. AIAgentStarterKit Implementation Reference
-- `AIAgentStarterKit.swift`: Basic initialization and session management
-- `AIAgentStarterKit+Concurrency.swift`: Async processing patterns
-- `AIAgentStarterKit+Customize.swift`: Theme and customization
-- `AIAgentStarterKit+OptionalFeatures.swift`: Advanced features
-
-### 3. Practical Application Tips
-- **When using Extended SDK**: Integration through `ExtendedSDKBridge` when using UIKit, DeskSDK, etc.
-- **Session Management**: Proper session updates required during user login/logout
-- **Launcher Button**: Properly call `attachLauncher`/`detachLauncher` during screen transitions
-- **Theme**: Configure AI Agent theme to match your app's theme
-
-### Debugging
-```swift
-// Set log level
-AIAgentStarterKit.shared.initParamsBuilder = { params in
-    params?.logLevel = .debug
-}
-```
+Change `SampleConfiguration.logLevel` to see more logs. `.debug` follows the SDK flow and shows each HTTP request. `.verbose` adds view logs.
 
 ---
 
-This QuickStart guide helps you quickly integrate Delight AI agent into your iOS app. If you have additional questions or need help, please contact the Delight AI support team.
+This sample helps you integrate Delight AI agent into your iOS app quickly. If you have questions or need help, contact the Delight AI support team.

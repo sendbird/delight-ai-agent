@@ -12,7 +12,7 @@
 import SendbirdAIAgentMessenger
 import UIKit
 
-final class MenuSuggestedReplyView: SBASuggestedReplyView {
+final class MenuSuggestedReplyView: SuggestedReplyView {
 
     struct Constants {
         static let stackViewTop: CGFloat = 12

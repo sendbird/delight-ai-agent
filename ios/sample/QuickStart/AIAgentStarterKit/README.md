@@ -9,7 +9,6 @@ A simplified starter kit for integrating **Delight AI Agent SDK** into your iOS 
 - [File Structure](#-file-structure)
 - [Core Functionality](#-core-functionality)
 - [Optional Features](#-optional-features)
-- [Extended SDK Integration](#-extended-sdk-integration)
 - [Configuration](#-configuration)
 
 ---
@@ -28,11 +27,6 @@ A simplified starter kit for integrating **Delight AI Agent SDK** into your iOS 
 - **Context Objects**: Pass custom metadata (language, country, custom data) to AI conversations
 - **Push Notifications**: Complete push notification handling, deep linking, and validation
 - **Customization**: Advanced customization builders for global, module, and context-level theming
-
-### Extended SDK Support
-- **SendbirdUIKit Integration**: Optional UIKit SDK co-existence
-- **SendBirdDesk Integration**: Optional Desk SDK co-existence
-- **Lifecycle Orchestration**: Automatic initialization order management
 
 ---
 
@@ -58,7 +52,6 @@ struct SampleConfiguration {
 
 ```swift
 import UIKit
-import SendbirdChatSDK
 
 class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(
@@ -120,13 +113,6 @@ AIAgentStarterKit/
 ├── Customization/                           [Advanced - 1 file]
 │   └── AIAgentStarterKit+Customize.swift      # Global/module/context builders
 │
-├── ExtendedSDK/                             [Conditional - 5 files]
-│   ├── ExtendedSDKBridge.swift                # Base bridge abstraction
-│   ├── ExtendedSDKBridge+Common.swift         # Lifecycle orchestration
-│   ├── ExtendedSDKBridge+UIKit.swift          # SendbirdUIKit integration
-│   ├── ExtendedSDKBridge+DeskSDK.swift        # SendBirdDesk integration
-│   └── AsyncHelpers.swift                     # Async utilities
-│
 ├── Development/                             [Dev Only - 1 file]
 │   └── MockServer.swift                       # Token refresh simulation
 │
@@ -144,7 +130,6 @@ AIAgentStarterKit/
 | **Handle push notifications** | `Features/AIAgentStarterKit+Push.swift` |
 | **Pass custom metadata** | `Features/AIAgentStarterKit+ContextObjects.swift` |
 | **Customize UI deeply** | `Customization/AIAgentStarterKit+Customize.swift` |
-| **Integrate UIKit/Desk** | `ExtendedSDK/` folder |
 
 ---
 
@@ -343,9 +328,11 @@ func userNotificationCenter(
 
 #### Unregister Push
 ```swift
-// When user logs out
-AIAgentStarterKit.unregisterPush()
+// When user logs out. `AIAgentStarterKit.disconnect()` already does this before signing out.
+await AIAgentStarterKit.unregisterPush()
 ```
+
+Unregistering needs the signed-in session. Without one (for example, only the launcher was attached and no conversation opened a session), it fails and the token stays on the server; sign the same user in and unregister again.
 
 ---
 
@@ -369,61 +356,6 @@ AIAgentStarterKit.applyCustomizations()
 - Custom color schemes beyond light/dark
 - Module-specific UI changes
 - Advanced theming requirements
-
----
-
-## Extended SDK Integration
-
-### When to Use
-
-Only needed if you're using:
-- **SendbirdUIKit**: For UIKit chat components
-- **SendBirdDesk**: For customer support ticketing
-
-### How It Works
-
-The `ExtendedSDK/` folder manages initialization order:
-
-```
-Initialization Order:
-1. SendbirdUIKit  (if available)
-2. SendBirdDesk   (if available)
-3. AI Agent SDK   (always)
-```
-
-### ExtendedSDK/ExtendedSDKBridge.swift
-
-Base abstraction and protocol definitions for extended SDK integration.
-
-### ExtendedSDK/ExtendedSDKBridge+Common.swift
-
-**Orchestrates lifecycle for all extended SDKs:**
-
-```swift
-// Automatically called from AIAgentStarterKit.initialize()
-try await ExtendedSDKBridge.initializeIfNeeded(...)
-
-// Automatically called from AIAgentStarterKit.updateSessionInfo()
-try await ExtendedSDKBridge.updateSessionInfoIfNeeded()
-
-// Automatically called from AIAgentStarterKit.connect()
-try await ExtendedSDKBridge.connectIfNeeded()
-
-// Automatically called from AIAgentStarterKit.disconnect()
-try await ExtendedSDKBridge.disconnectIfNeeded()
-```
-
-### ExtendedSDK/ExtendedSDKBridge+UIKit.swift
-
-SendbirdUIKit integration (conditional compilation).
-
-### ExtendedSDK/ExtendedSDKBridge+DeskSDK.swift
-
-SendBirdDesk integration (conditional compilation).
-
-### ExtendedSDK/AsyncHelpers.swift
-
-Utility functions to convert callback-based APIs to async/await.
 
 ---
 
@@ -469,25 +401,17 @@ struct SampleConfiguration {
     static var sessionToken = "your_session_token"
 
     // MARK: - Logging
-    static var logLevel: SendbirdLogger.Level = .error
+    static var logLevel: LogType = .error
 
     // MARK: - Server (Optional)
     static var productionServer: String? = nil  // Uses default if nil
-
-    // MARK: - Extended SDK Detection (Automatic)
-    static var extendedSDKs: [ExtendedSDKType] {
-        // Auto-detects SendbirdUIKit and SendBirdDesk
-    }
-
-    static var hasUIKit: Bool { ... }    // True if UIKit linked
-    static var hasDeskSDK: Bool { ... }  // True if DeskSDK linked
 }
 ```
 
 ### Launcher Customization
 
 ```swift
-AIAgentStarterKit.defaultLauncherOptions = SBALauncherOptions(
+AIAgentStarterKit.defaultLauncherOptions = LauncherOptions(
     parentView: nil,  // nil = attach to window
     entryPoint: .conversation,  // or .conversationList
     layout: .init(

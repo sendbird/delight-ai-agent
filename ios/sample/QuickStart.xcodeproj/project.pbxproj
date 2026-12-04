@@ -9,12 +9,12 @@
 /* Begin PBXBuildFile section */
 		05EF3B883F179441278AD591 /* SendbirdAIAgentMessenger in Frameworks */ = {isa = PBXBuildFile; productRef = 691283789AB5ADF115CAE086 /* SendbirdAIAgentMessenger */; };
 		06577F4FB26C783EC7A64E9F /* AIAgentStarterKit+Concurrency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761048F31C03BD9BCCBCFE6A /* AIAgentStarterKit+Concurrency.swift */; };
+		10B3A16CB5D825B32EF4E89E /* SampleDiagnosticTemplateCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 350396AD5158AEBFED2EF60E /* SampleDiagnosticTemplateCardView.swift */; };
 		1F04F2DF6D87D1B0F8818CF5 /* UIViewController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE063DDC7D9B81FE0ABF9B62 /* UIViewController+Extension.swift */; };
 		23804AAB036F8F0D9A5A9FB9 /* ViewController+UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEE64D160C8A720C93AA40F /* ViewController+UI.swift */; };
 		2C480B8C3A3AF9409ED816A8 /* AIAgentStarterKit+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 719F51EBA1C512624FC93843 /* AIAgentStarterKit+Theme.swift */; };
 		2D26141E21A5C4269E7ECA09 /* SampleConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13EC501A4B33EC471FC66E9 /* SampleConfiguration.swift */; };
 		36512622F4CFDB05BCE29388 /* SampleASSelectorCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D55358F6C9668BA04CD904A /* SampleASSelectorCardView.swift */; };
-		3816E55E2430D6172FA671CB /* ExtendedSDKBridge+Common.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ED7ABA0DE26D4AE60EBB708 /* ExtendedSDKBridge+Common.swift */; };
 		3935460ED22DFA8F656B1E07 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AD4E20B9C1F1ED5A41FF3054 /* Assets.xcassets */; };
 		39EF0CD2F50947634B127732 /* AIAgentStarterKit+Customize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23798B2BC3AD576E8475EAE2 /* AIAgentStarterKit+Customize.swift */; };
 		48B8EC5BAB2F8F2E2C97A23D /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B6689974C44EA060F592DE /* NotificationService.swift */; };
@@ -22,7 +22,6 @@
 		4F9F59A911F25919484445F0 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1ABDBFF77FA98107DBBE08E /* Logger.swift */; };
 		53770D2014115671DDAE141A /* UIImage+TintColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A9391445918D2C1C6B273C4 /* UIImage+TintColor.swift */; };
 		55C96D076773E3FA90E89C53 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 448603A06B4A9154A0E9817A /* README.md */; };
-		6070A3E658A7A9FA041847B4 /* ExtendedSDKBridge+DeskSDK.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46F9619256C952A79374176D /* ExtendedSDKBridge+DeskSDK.swift */; };
 		6082560C0121FCEE275039A4 /* SampleASGuideCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 805D4F7FFA08B7BCEAE28B5D /* SampleASGuideCardView.swift */; };
 		65E10E247671B01F7A401155 /* AIAgentStarterKit+Push.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E0CCFF76ADE1E2034BAFF25 /* AIAgentStarterKit+Push.swift */; };
 		67EEFCB3685189CA91447B1F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 2C95882B9025D2EC6E3A6F68 /* Main.storyboard */; };
@@ -30,27 +29,23 @@
 		7C71E7DA9216F9F86D741BB4 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AA91801860324BF877C2336 /* AppDelegate.swift */; };
 		812695A5C4C90FF7E4A3AB9B /* AIAgentStarterKit+Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A7036E74B93599B2C6902A6 /* AIAgentStarterKit+Utils.swift */; };
 		81A63878399EDBC781AFBA7E /* SampleASTemplateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A6B35B3A4B625BDA78C86B /* SampleASTemplateView.swift */; };
-		86EC93CA51BEB68AF7312F70 /* ExtendedSDKBridge+UIKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4615C5A09D614DDB39BE743B /* ExtendedSDKBridge+UIKit.swift */; };
 		921633D7532773429A4DB727 /* SampleChallengeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7364AF3DC11DA83E37DA6077 /* SampleChallengeView.swift */; };
 		9331D74D58AAE3D87671E277 /* AIAgentStarterKit+ContextObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 400936DD2629BF7A9B19CDAF /* AIAgentStarterKit+ContextObjects.swift */; };
 		98C3A8A1B63E371298A14DE9 /* MockServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B61137371A0076FA6EA43F31 /* MockServer.swift */; };
 		A56F24D95EB506D8DA976349 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0519D00BBC80E0FA9B3EF09 /* SceneDelegate.swift */; };
-		A5B4456ED545348FC3E7A084 /* ExtendedSDKBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D8BFB011EB64C4DE076D77E /* ExtendedSDKBridge.swift */; };
 		A68B136953B2D88138DD66AC /* GradientBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 998EE27EB94A089093396237 /* GradientBackgroundView.swift */; };
-		A9C5AB9BFBD4689F43A508B6 /* Readme.snippets.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB9B528870525B52F7BE84E1 /* Readme.snippets.swift */; };
-		AC4538A44EA556845DBA06E5 /* AsyncHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A5B1DEDF93F3AC4A3618877 /* AsyncHelpers.swift */; };
 		AC622F585BBB6EBC5C4D9FD2 /* MenuSuggestedReplyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91B733EFF87A762166633DC7 /* MenuSuggestedReplyView.swift */; };
 		B67E41BAAE70306B488659AD /* SampleASCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7753AAA3034F968A380A8D2 /* SampleASCatalog.swift */; };
 		C1761DEEDB4CB13BBDA9D9F6 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD615656F26260F609F3E19B /* ViewController.swift */; };
 		C581975C7374E2A1BD0B1454 /* AIAgentStarterKit+Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1798A611AB211E8CA7BE732F /* AIAgentStarterKit+Configuration.swift */; };
 		D4B97F9327A71E13897506D3 /* AIAgentStarterKit+SessionDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FFDD842AD864B7F6DE5843E /* AIAgentStarterKit+SessionDelegate.swift */; };
+		D6C93866428FE5E47AB2C0D7 /* SampleReseatCustomCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3245A898868787D9A34D4EDA /* SampleReseatCustomCardView.swift */; };
 		E9134545B3A6C96D0326C579 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B18CA8B590809EF2D58F4937 /* UserNotifications.framework */; };
 		F8CCB53B58D2C4698EE7CD48 /* AIAgentStarterKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8474F89F1BACF8852E06A3F /* AIAgentStarterKit.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		07F01935FF9C6D0A891C857A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		0A5B1DEDF93F3AC4A3618877 /* AsyncHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AsyncHelpers.swift; sourceTree = "<group>"; };
 		1798A611AB211E8CA7BE732F /* AIAgentStarterKit+Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AIAgentStarterKit+Configuration.swift"; sourceTree = "<group>"; };
 		1A9391445918D2C1C6B273C4 /* UIImage+TintColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+TintColor.swift"; sourceTree = "<group>"; };
 		1D55358F6C9668BA04CD904A /* SampleASSelectorCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleASSelectorCardView.swift; sourceTree = "<group>"; };
@@ -59,16 +54,14 @@
 		2A7036E74B93599B2C6902A6 /* AIAgentStarterKit+Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AIAgentStarterKit+Utils.swift"; sourceTree = "<group>"; };
 		2AA92E0DCCB9C37FC6A894E9 /* SampleAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = SampleAssets.xcassets; sourceTree = "<group>"; };
 		306450A7F711E55CAAF1B6A6 /* NotificationService.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NotificationService.entitlements; sourceTree = "<group>"; };
+		3245A898868787D9A34D4EDA /* SampleReseatCustomCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleReseatCustomCardView.swift; sourceTree = "<group>"; };
+		350396AD5158AEBFED2EF60E /* SampleDiagnosticTemplateCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDiagnosticTemplateCardView.swift; sourceTree = "<group>"; };
 		3E0CCFF76ADE1E2034BAFF25 /* AIAgentStarterKit+Push.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AIAgentStarterKit+Push.swift"; sourceTree = "<group>"; };
 		400936DD2629BF7A9B19CDAF /* AIAgentStarterKit+ContextObjects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AIAgentStarterKit+ContextObjects.swift"; sourceTree = "<group>"; };
 		448603A06B4A9154A0E9817A /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		4615C5A09D614DDB39BE743B /* ExtendedSDKBridge+UIKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExtendedSDKBridge+UIKit.swift"; sourceTree = "<group>"; };
-		46F9619256C952A79374176D /* ExtendedSDKBridge+DeskSDK.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExtendedSDKBridge+DeskSDK.swift"; sourceTree = "<group>"; };
 		504F1132070E1B91DFDF8DBA /* AIAgent.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AIAgent.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		54738A17EFAA5A55C27FCBA3 /* QuickStart.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QuickStart.entitlements; sourceTree = "<group>"; };
-		5ED7ABA0DE26D4AE60EBB708 /* ExtendedSDKBridge+Common.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExtendedSDKBridge+Common.swift"; sourceTree = "<group>"; };
 		6AA91801860324BF877C2336 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		6D8BFB011EB64C4DE076D77E /* ExtendedSDKBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtendedSDKBridge.swift; sourceTree = "<group>"; };
 		6FFDD842AD864B7F6DE5843E /* AIAgentStarterKit+SessionDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AIAgentStarterKit+SessionDelegate.swift"; sourceTree = "<group>"; };
 		719F51EBA1C512624FC93843 /* AIAgentStarterKit+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AIAgentStarterKit+Theme.swift"; sourceTree = "<group>"; };
 		7364AF3DC11DA83E37DA6077 /* SampleChallengeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleChallengeView.swift; sourceTree = "<group>"; };
@@ -86,7 +79,6 @@
 		B61137371A0076FA6EA43F31 /* MockServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockServer.swift; sourceTree = "<group>"; };
 		B8474F89F1BACF8852E06A3F /* AIAgentStarterKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIAgentStarterKit.swift; sourceTree = "<group>"; };
 		C0519D00BBC80E0FA9B3EF09 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		CB9B528870525B52F7BE84E1 /* Readme.snippets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Readme.snippets.swift; sourceTree = "<group>"; };
 		CE063DDC7D9B81FE0ABF9B62 /* UIViewController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extension.swift"; sourceTree = "<group>"; };
 		D13EC501A4B33EC471FC66E9 /* SampleConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleConfiguration.swift; sourceTree = "<group>"; };
 		D4A6B35B3A4B625BDA78C86B /* SampleASTemplateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleASTemplateView.swift; sourceTree = "<group>"; };
@@ -152,14 +144,6 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		4E0BE7381A00D19B64ED6A6B /* PublicDocs */ = {
-			isa = PBXGroup;
-			children = (
-				CB9B528870525B52F7BE84E1 /* Readme.snippets.swift */,
-			);
-			path = PublicDocs;
-			sourceTree = "<group>";
-		};
 		6706FA635E64B8742A7073C9 /* MainViews */ = {
 			isa = PBXGroup;
 			children = (
@@ -201,7 +185,6 @@
 				2354F861590FE3C54C5ED30E /* Extension */,
 				B04FBF2FE419B3F56F291645 /* Extensions */,
 				6706FA635E64B8742A7073C9 /* MainViews */,
-				4E0BE7381A00D19B64ED6A6B /* PublicDocs */,
 				77A90A160A1B249C81152D9E /* Resources */,
 			);
 			path = QuickStart;
@@ -225,7 +208,6 @@
 				18EA6ADA440DEEC27EA0E698 /* Core */,
 				EA98E390FAB70DA6984670A7 /* Customization */,
 				1CCD84E682B7DAF9A9B84E32 /* Development */,
-				FA40607B986F7054B1A3D050 /* ExtendedSDK */,
 				ACDD48FBD901B56FFAFC484B /* Features */,
 				9B2D23403AC392A0D13B6793 /* Utilities */,
 			);
@@ -268,20 +250,10 @@
 				1D55358F6C9668BA04CD904A /* SampleASSelectorCardView.swift */,
 				D4A6B35B3A4B625BDA78C86B /* SampleASTemplateView.swift */,
 				7364AF3DC11DA83E37DA6077 /* SampleChallengeView.swift */,
+				350396AD5158AEBFED2EF60E /* SampleDiagnosticTemplateCardView.swift */,
+				3245A898868787D9A34D4EDA /* SampleReseatCustomCardView.swift */,
 			);
 			path = Customization;
-			sourceTree = "<group>";
-		};
-		FA40607B986F7054B1A3D050 /* ExtendedSDK */ = {
-			isa = PBXGroup;
-			children = (
-				0A5B1DEDF93F3AC4A3618877 /* AsyncHelpers.swift */,
-				6D8BFB011EB64C4DE076D77E /* ExtendedSDKBridge.swift */,
-				5ED7ABA0DE26D4AE60EBB708 /* ExtendedSDKBridge+Common.swift */,
-				46F9619256C952A79374176D /* ExtendedSDKBridge+DeskSDK.swift */,
-				4615C5A09D614DDB39BE743B /* ExtendedSDKBridge+UIKit.swift */,
-			);
-			path = ExtendedSDK;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -361,8 +333,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				8FC66CB764B9B97C95E00B1F /* QuickStart */,
 				B681577BB72BB55817BE43E6 /* NotificationService */,
+				8FC66CB764B9B97C95E00B1F /* QuickStart */,
 			);
 		};
 /* End PBXProject section */
@@ -405,22 +377,18 @@
 				812695A5C4C90FF7E4A3AB9B /* AIAgentStarterKit+Utils.swift in Sources */,
 				F8CCB53B58D2C4698EE7CD48 /* AIAgentStarterKit.swift in Sources */,
 				7C71E7DA9216F9F86D741BB4 /* AppDelegate.swift in Sources */,
-				AC4538A44EA556845DBA06E5 /* AsyncHelpers.swift in Sources */,
-				3816E55E2430D6172FA671CB /* ExtendedSDKBridge+Common.swift in Sources */,
-				6070A3E658A7A9FA041847B4 /* ExtendedSDKBridge+DeskSDK.swift in Sources */,
-				86EC93CA51BEB68AF7312F70 /* ExtendedSDKBridge+UIKit.swift in Sources */,
-				A5B4456ED545348FC3E7A084 /* ExtendedSDKBridge.swift in Sources */,
 				A68B136953B2D88138DD66AC /* GradientBackgroundView.swift in Sources */,
 				4F9F59A911F25919484445F0 /* Logger.swift in Sources */,
 				AC622F585BBB6EBC5C4D9FD2 /* MenuSuggestedReplyView.swift in Sources */,
 				98C3A8A1B63E371298A14DE9 /* MockServer.swift in Sources */,
-				A9C5AB9BFBD4689F43A508B6 /* Readme.snippets.swift in Sources */,
 				B67E41BAAE70306B488659AD /* SampleASCatalog.swift in Sources */,
 				6082560C0121FCEE275039A4 /* SampleASGuideCardView.swift in Sources */,
 				36512622F4CFDB05BCE29388 /* SampleASSelectorCardView.swift in Sources */,
 				81A63878399EDBC781AFBA7E /* SampleASTemplateView.swift in Sources */,
 				921633D7532773429A4DB727 /* SampleChallengeView.swift in Sources */,
 				2D26141E21A5C4269E7ECA09 /* SampleConfiguration.swift in Sources */,
+				10B3A16CB5D825B32EF4E89E /* SampleDiagnosticTemplateCardView.swift in Sources */,
+				D6C93866428FE5E47AB2C0D7 /* SampleReseatCustomCardView.swift in Sources */,
 				A56F24D95EB506D8DA976349 /* SceneDelegate.swift in Sources */,
 				53770D2014115671DDAE141A /* UIImage+TintColor.swift in Sources */,
 				1F04F2DF6D87D1B0F8818CF5 /* UIViewController+Extension.swift in Sources */,
@@ -473,7 +441,7 @@
 					"@loader_path/Frameworks",
 				);
 				LLVM_LTO = YES;
-				MARKETING_VERSION = 1.24.4;
+				MARKETING_VERSION = "2.0.0-beta.1";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "-Xfrontend -no-serialize-debugging-options";
@@ -513,14 +481,14 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.24.4;
+				MARKETING_VERSION = "2.0.0-beta.1";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				OTHER_SWIFT_FLAGS = "-DDEBUG -DINTERNAL_SAMPLE_CHALLENGE";
+				OTHER_SWIFT_FLAGS = "-DDEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.sendbird.aiagent.sample;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG INTERNAL_SAMPLE_CHALLENGE";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.10;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -668,7 +636,7 @@
 					"@loader_path/Frameworks",
 				);
 				LLVM_LTO = YES;
-				MARKETING_VERSION = 1.24.4;
+				MARKETING_VERSION = "2.0.0-beta.1";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "-Xfrontend -no-serialize-debugging-options";
@@ -709,14 +677,14 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.24.4;
+				MARKETING_VERSION = "2.0.0-beta.1";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				OTHER_SWIFT_FLAGS = "-DDEBUG -DINTERNAL_SAMPLE_CHALLENGE";
+				OTHER_SWIFT_FLAGS = "-DDEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.sendbird.aiagent.sample.NotificationService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG INTERNAL_SAMPLE_CHALLENGE";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.10;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -763,7 +731,7 @@
 			repositoryURL = "https://github.com/sendbird/delight-ai-agent-messenger-ios";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.24.4;
+				minimumVersion = "2.0.0-beta.1";
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

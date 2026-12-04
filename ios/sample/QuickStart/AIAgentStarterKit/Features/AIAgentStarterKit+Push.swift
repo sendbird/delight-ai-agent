@@ -7,7 +7,6 @@
 
 import UIKit
 import SendbirdAIAgentMessenger
-import SendbirdChatSDK
 
 // MARK: - Push Notification Handling
 
@@ -25,6 +24,18 @@ extension AIAgentStarterKit {
     /// This is used when a push notification is received but the app is not yet
     /// ready to present the conversation screen (e.g., during app launch).
     public static var pendingNotificationPayload: [AnyHashable: Any]?
+
+    /// The last APNs device token the app received, kept in `UserDefaults`.
+    ///
+    /// The SDK forgets the token on sign-out, and iOS gives no API to read it again; it only comes
+    /// through `didRegisterForRemoteNotificationsWithDeviceToken`. Keep it on disk so a sign-out
+    /// after a relaunch can still unregister it.
+    private static var deviceToken: Data? {
+        get { UserDefaults.standard.data(forKey: deviceTokenKey) }
+        set { UserDefaults.standard.set(newValue, forKey: deviceTokenKey) }
+    }
+
+    private static let deviceTokenKey = "AIAgentStarterKit.apnsDeviceToken"
 
     // MARK: - Push Token Management
 
@@ -46,12 +57,23 @@ extension AIAgentStarterKit {
     /// }
     /// ```
     public static func registerPush(deviceToken: Data) {
-        AIAgentMessenger.registerPush(
-            deviceToken: deviceToken
-        ) { success in
-            if !success {
-                debugPrint("[Push] ❌ Failed to register APNs device token")
-            }
+        self.deviceToken = deviceToken
+        Task {
+            await self.registerStoredPushToken()
+        }
+    }
+
+    /// Registers the kept APNs device token for the user the SDK is set up with.
+    ///
+    /// The SDK registers a token only for the user it was given to and does not carry it over when
+    /// the user changes. Call this after each ``AIAgentMessenger/updateSessionInfo(with:)`` so a new
+    /// user, including an anonymous one, gets pushes without relaunching the app.
+    static func registerStoredPushToken() async {
+        guard let deviceToken = self.deviceToken else { return }
+        do {
+            try await AIAgentMessenger.registerPushToken(deviceToken)
+        } catch {
+            debugPrint("[Push] ❌ Failed to register APNs device token: \(error)")
         }
     }
 
@@ -64,15 +86,18 @@ extension AIAgentStarterKit {
     ///
     /// # Example Usage
     /// ```swift
-    /// // During logout
-    /// AIAgentStarterKit.unregisterPush()
-    /// AIAgentStarterKit.disconnect()
+    /// // During logout. `disconnect()` already unregisters before signing out.
+    /// await AIAgentStarterKit.unregisterPush()
     /// ```
-    public static func unregisterPush() {
-        AIAgentMessenger.unregisterPushToken { success in
-            if !success {
-                debugPrint("[Push] ❌ Failed to unregister APNs token")
-            }
+    ///
+    /// - Note: Unregistering needs the signed-in session. Without one it fails and only logs; sign the
+    ///   same user in and call this again.
+    public static func unregisterPush() async {
+        guard let deviceToken = self.deviceToken else { return }
+        do {
+            try await AIAgentMessenger.unregisterPushToken(deviceToken)
+        } catch {
+            debugPrint("[Push] ❌ Failed to unregister APNs token: \(error)")
         }
     }
 
@@ -96,9 +121,8 @@ extension AIAgentStarterKit {
     /// }
     /// ```
     public static func markPushNotificationAsClicked(userInfo: [AnyHashable: Any]) {
-        SendbirdChat.markPushNotificationAsClicked(
-            remoteNotificationPayload: userInfo
-        )
+        // DelightCore has no push API yet, so the click is not reported.
+        _ = userInfo
     }
 
     // MARK: - Deep Linking from Push Notifications

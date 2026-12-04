@@ -6,35 +6,23 @@
 //
 
 import UIKit
-import SendbirdChatSDK
 import SendbirdAIAgentMessenger
 
 extension AIAgentStarterKit {
     /// Initializes the AIAgentMessenger.
     ///
-    /// Runs on the main actor because the SDK reads UIKit state while it sets up.
-    ///
     /// - Throws: An error if initialization fails.
-    @MainActor
-    static func initialize(
-        applicationId: String,
-        migrationHandler: VoidHandler? = nil
-    ) async throws {
-        return try await withCheckedThrowingContinuation { continuation in
-            AIAgentMessenger.initialize(
-                appId: applicationId,
-                paramsBuilder: { params in
-                    params.migrationHandler = migrationHandler
-                }
-            ) { result in
-                switch result {
-                case .success:
-                    continuation.resume()
-                case .failure(let error):
-                    continuation.resume(throwing: error)
-                }
+    static func initialize(applicationId: String) async throws {
+        try AIAgentMessenger.initialize(
+            appId: applicationId,
+            paramsBuilder: { params in
+                params.logLevel = SampleConfiguration.logLevel
+                #if INTERNAL_TEST
+                // The region picked in the settings screen.
+                params.apiHost = InternalTestManager.apiHost(appId: applicationId)
+                #endif
             }
-        }
+        )
     }
     
     /// Updates the session information for the AIAgentMessenger.
@@ -46,14 +34,14 @@ extension AIAgentStarterKit {
             let sessionToken = Self.sessionData.sessionToken,
             let sessionHandler = Self.sessionData.sessionHandler
         else {
-            throw ChatError.invalidParameter.asSBError
+            throw AIAgentError.Code.invalidParameter.asError
         }
         
         AIAgentMessenger.updateSessionInfo(
             with: .manual(
                 userId: userId,
                 sessionToken: sessionToken,
-                sessionDelegate: sessionHandler
+                aiAgentSessionDelegate: sessionHandler
             )
         )
     }
@@ -69,31 +57,24 @@ extension AIAgentStarterKit {
     /// This function is currently not needed as connection is handled internally.
     static func connect() async throws {
         // There is no need to use this function because connect is handled internally when necessary.
-        return try await withCheckedThrowingContinuation { continuation in
-            AIAgentMessenger.authenticate(
-                aiAgentId: SampleConfiguration.aiAgentId,
-                paramsBuilder: { params in
-                    params.context = self.contextObjects.context
-                    params.countryCode = self.contextObjects.countryCode
-                    params.language = self.contextObjects.language
-                }
-            ) { result in
-                switch result {
-                case .success:
-                    continuation.resume()
-                case .failure(let error):
-                    continuation.resume(throwing: error)
-                }
+        _ = try await AIAgentMessenger.authenticate(
+            aiAgentId: SampleConfiguration.aiAgentId,
+            paramsBuilder: { params in
+                params.context = self.contextObjects.context
+                params.countryCode = self.contextObjects.countryCode
+                params.language = self.contextObjects.language
             }
-        }
+        )
     }
     
     /// Disconnects the AIAgentMessenger.
     ///
+    /// Unregisters this device's push token first: unregistering needs the signed-in session, and
+    /// signing out forgets the token the SDK held.
+    ///
     /// - Throws: An error if disconnection fails.
     static func disconnect() async throws {
-        return try await withCheckedThrowingContinuation { continuation in
-            AIAgentMessenger.deauthenticate { continuation.resume() }
-        }
+        await self.unregisterPush()
+        try await AIAgentMessenger.deauthenticate()
     }
 }

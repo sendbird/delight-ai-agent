@@ -7,7 +7,6 @@
 
 import UIKit
 import SendbirdAIAgentMessenger
-import SendbirdChatSDK
 
 // MARK: - AIAgentStarterKit
 
@@ -40,7 +39,6 @@ extension AIAgentStarterKit {
     static func initialize(
         applicationId: String,
         startHandler: VoidHandler? = nil,
-        migrationHandler: VoidHandler? = nil,
         completion: ErrorHandler? = nil
     ) {
         Self.sessionData.appId = applicationId
@@ -50,25 +48,12 @@ extension AIAgentStarterKit {
                 // Call the start handler before initialization
                 startHandler?()
 
-                // Step 1: Extended SDK initialization
-                // initialize priority: UIKit, Desk, AIAgent
-                // INFO: This is only necessary when using extended SDKs(e,g,. UIKit, DeskSDK).
-                try await ExtendedSDKBridge.initializeIfNeeded(
-                    applicationId: applicationId,
-                    migrationHandler: migrationHandler
-                )
-
-                // Step 2: AI Agent SDK initialization
-                try await self.initialize(
-                    applicationId: applicationId,
-                    migrationHandler: migrationHandler
-                )
+                try await self.initialize(applicationId: applicationId)
 
                 AIAgentStarterKit.status = .initialized
                 AIAgentStarterKit.setupLiveMetricHandler()
 
                 #if INTERNAL_TEST
-                InternalTestManager.updateHost(SampleConfiguration.productionServer)
                 // 실행 인자로 켠 assertion 장애 연출 스위치를 SDK 에 반영한다.
                 // 앱 정보 설정 화면을 지나는 경로는 그 화면이 반영하지만(`AppInfoSettingViewController`),
                 // 저장된 앱 정보로 바로 시작하는 이 경로에는 반영할 자리가 여기뿐이다.
@@ -91,9 +76,11 @@ extension AIAgentStarterKit {
 // MARK: - Live Metric
 extension AIAgentStarterKit {
     static func setupLiveMetricHandler() {
-        // NOTE: To check live metrics, uncomment the handler below.
-        // AIAgentMessenger.onLiveMetricHandler = { metric in
-        //     debugPrint("[LiveMetric] [\(metric.category.rawValue)] \(metric.metricKey) — \(metric.data)")
+        // NOTE: To check live metrics, uncomment the task below.
+        // Task {
+        //     for await metric in AIAgentMessenger.liveMetrics() {
+        //         debugPrint("[LiveMetric] [\(metric.category.rawValue)] \(metric.metricKey) — \(metric.data)")
+        //     }
         // }
     }
 }
@@ -108,7 +95,7 @@ extension AIAgentStarterKit {
     static func updateSessionInfo(
         userId: String,
         sessionToken: String?,
-        sessionHandler: SessionDelegate?
+        sessionHandler: AIAgentSessionDelegate?
     ) {
         // Set the session data.
         AIAgentStarterKit.sessionData.userId = userId
@@ -117,12 +104,8 @@ extension AIAgentStarterKit {
         
         Task {
             do {
-                // Step 1: Extended SDK session info update
-                // INFO: This is only necessary when using extended SDKs(e,g,. UIKit, DeskSDK).
-                try await ExtendedSDKBridge.updateSessionInfoIfNeeded()
-
-                // Step 2: AI Agent session info update
                 try await self.updateManualSessionInfo()
+                await self.registerStoredPushToken()
 
                 AIAgentStarterKit.status = .readyToUse
             } catch {
@@ -136,6 +119,7 @@ extension AIAgentStarterKit {
         Task {
             do {
                 try await self.updateAnonymousSessionInfo()
+                await self.registerStoredPushToken()
 
                 AIAgentStarterKit.status = .readyToUse
             } catch {
@@ -154,13 +138,8 @@ extension AIAgentStarterKit {
             do {
                 self.isConnected = true
 
-                // Connection priority: AIAgent, UIKit
-                
-                // Note: If you only use AIAgent, there is no need to use this function because connect is handled internally when necessary.
+                // Note: There is no need to use this function because connect is handled internally when necessary.
                 try await self.connect()
-
-                // INFO: This is only necessary when using extended SDKs(e,g,. UIKit, DeskSDK).
-                try await ExtendedSDKBridge.connectIfNeeded()
 
                 Thread.executeOnMain {
                     completion?(nil)
@@ -180,9 +159,6 @@ extension AIAgentStarterKit {
         Task {
             do {
                 self.isConnected = false
-
-                // INFO: This is only necessary when using extended SDKs(e,g,. UIKit, DeskSDK).
-                try await ExtendedSDKBridge.disconnectIfNeeded()
 
                 try await self.disconnect()
 
@@ -206,6 +182,11 @@ extension AIAgentStarterKit {
     static func present(parent: UIViewController) {
         AIAgentStarterKit.applyCustomizations()
 
+        if Self.searchesConversationByContext {
+            Self.presentConversationSearchingByContext(parent: parent)
+            return
+        }
+
         AIAgentMessenger.presentConversation(
             aiAgentId: SampleConfiguration.aiAgentId
         ) { params in
@@ -226,6 +207,48 @@ extension AIAgentStarterKit {
 //        }
 }
     
+    /// When `true`, `present(parent:)` first searches for an open conversation with the same context
+    /// and reopens it; it creates a new conversation only when none matches. Set from the app info settings.
+    static var searchesConversationByContext = false
+
+    /// Searches by `contextObjects.context` and reopens the first match, otherwise creates a conversation
+    /// with that context. An empty context never matches, so it always creates a new conversation.
+    private static func presentConversationSearchingByContext(parent: UIViewController) {
+        let aiAgentId = SampleConfiguration.aiAgentId
+        let contextObjects = self.contextObjects
+        let open: (String) -> Void = { channelURL in
+            AIAgentMessenger.presentConversation(aiAgentId: aiAgentId, channelURL: channelURL) { params in
+                params.language = contextObjects.language
+                params.countryCode = contextObjects.countryCode
+                params.context = contextObjects.context
+                params.parent = parent
+            }
+        }
+
+        let searchParams = AIAgentMessenger.SearchConversationParams(aiAgentId: aiAgentId, context: contextObjects.context)
+        Task { @MainActor in
+            do {
+                if let channelURL = try await AIAgentMessenger.searchConversation(params: searchParams).first {
+                    open(channelURL)
+                    return
+                }
+            } catch {
+                print("[AIAgentStarterKit] searchConversation failed: \(error)")
+            }
+
+            do {
+                let channelURL = try await AIAgentMessenger.createConversation(aiAgentId: aiAgentId) { params in
+                    params.language = contextObjects.language
+                    params.countryCode = contextObjects.countryCode
+                    params.context = contextObjects.context
+                }
+                open(channelURL)
+            } catch {
+                print("[AIAgentStarterKit] createConversation failed: \(error)")
+            }
+        }
+    }
+
     /// Use this when you want to show and use the launcher button from the Delight AI Dashboard.
     /// - Parameter view: The view to parent.
     static func attachLauncher(view: UIView? = nil) {
@@ -234,7 +257,7 @@ extension AIAgentStarterKit {
         let options = AIAgentStarterKit.defaultLauncherOptions
         
         // INFO: Sample
-//      options = SBALauncherOptions(
+//      options = LauncherOptions(
 //            parentView: nil, // the view that will be the launcher's parent view, if not, attach to window.
 //            entryPoint: .conversationList,
 //

@@ -4,16 +4,10 @@
 //
 
 import UIKit
-import SendbirdChatSDK
 import SendbirdAIAgentMessenger
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
-    // MARK: - Properties
-    #if INTERNAL_TEST
-    private var mockTestHost: AIAgentMockTestHost?
-    #endif
-
     // MARK: - Lifecycle
     func application(
         _ application: UIApplication,
@@ -21,9 +15,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     ) -> Bool {
         #if INTERNAL_TEST
         setupInternalTest()
-        if prepareMockTestHostIfNeeded() {
-            return true
-        }
         #endif
 
         setupPushNotifications()
@@ -36,27 +27,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     private func setupInternalTest() {
         #if INTERNAL_TEST
         InternalTestManager.loadTestAppInfo()
-        if !InternalTestManager.isRunningTests {
-            InternalTestManager.restoreQueryParams()
-        }
         #endif
     }
-
-    #if INTERNAL_TEST
-    /// The window arrives later from `SceneDelegate`, which installs the host via `configure(window:)`.
-    private func prepareMockTestHostIfNeeded() -> Bool {
-        do {
-            guard let configuration = try AIAgentMockLaunchConfiguration.load() else {
-                return false
-            }
-
-            self.mockTestHost = AIAgentMockTestHost(configuration: configuration)
-            return true
-        } catch {
-            fatalError("[AppDelegate] Invalid AI Agent mock launch configuration: \(error.localizedDescription)")
-        }
-    }
-    #endif
 
     private func setupPushNotifications() {
         // Note: This may trigger 800100 error during initialization
@@ -75,8 +47,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         #if INTERNAL_TEST
         guard !InternalTestManager.isRunningTests else { return }
         #endif
-
-        SendbirdLogger.setLevel(SampleConfiguration.logLevel)
 
         AIAgentStarterKit.initialize(
             applicationId: SampleConfiguration.appId,
@@ -100,13 +70,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 // MARK: - SceneWindowConfiguring
 extension AppDelegate: SceneWindowConfiguring {
     func configure(window: UIWindow) {
-        #if INTERNAL_TEST
-        if let mockTestHost = self.mockTestHost {
-            mockTestHost.install(on: window)
-            return
-        }
-        #endif
-
         let mainVC = ViewController()
         let navigationController = UINavigationController(rootViewController: mainVC)
         window.rootViewController = navigationController
