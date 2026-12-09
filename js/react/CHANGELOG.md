@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.49.0 (Dec 09, 2026) with ChatSDK ^4.22.19
+
+
+### Minor Changes
+
+- Add a Desk estimated wait banner that shows the expected wait while a conversation is queued for a human agent, and a notice in the conversation when an agent is assigned
+- Disable the message input, attachments, suggested replies and failed-message resend while waiting for a human agent, and announce the wait and assignment to screen readers
+- Add `DESK__ESTIMATED_WAIT_MINUTES` and `DESK__ESTIMATED_WAIT_UNDER_ONE_MINUTE` string set keys for customizing the estimated wait text; existing string sets without them keep working with built-in translations
+
+### Patch Changes
+
+- Improve border contrast for form inputs, choice buttons, message feedback controls, and the Start a conversation button.
+- Improve text contrast for notice links.
+- Add visible keyboard focus rings to the Start a conversation button and conversation list rows.
+- Fix a focused form field in a message being pushed out of view when the on-screen keyboard resizes the message list, and return the list to its previous position once the keyboard closes
+
 ## v1.48.0 (Dec 01, 2026) with ChatSDK ^4.22.18
 
 
