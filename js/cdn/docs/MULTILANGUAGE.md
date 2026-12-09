@@ -362,6 +362,8 @@ A11Y_MEMORY_INDICATOR_OFF: 'Memory is off',
 DESK__TICKET_CLOSURE_CONFIRM: "Yes, it's resolved",
 DESK__TICKET_CLOSURE_DECLINE: 'No, I still need help',
 DESK__TICKET_CLOSURE_ERROR_MESSAGE: 'Failed to update the resolution status. Please try again.',
+DESK__ESTIMATED_WAIT_MINUTES: (minutes) => `about ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`,
+DESK__ESTIMATED_WAIT_UNDER_ONE_MINUTE: 'under 1 minute',
 
 // Connection delay
 CONNECTION_DELAY__TITLE: "Something went wrong. You'll be reconnected shortly.",
