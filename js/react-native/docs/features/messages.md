@@ -1,6 +1,6 @@
 # Messages
 
-In Delight AI agent messenger, AI agent and users can exchange various types of messages to enable rich and interactive conversations, including text, images, files, and rich template-based messages. It allows users to have comprehensive and engaging conversations with AI agents across different use cases.
+In Delight AI agent messenger, AI agent and users can exchange various types of messages to enable rich and interactive conversations, including text, images, files, and rich messages such as CTA buttons and suggested replies. It allows users to have comprehensive and engaging conversations with AI agents across different use cases.
 
 - This guide explains:
 
@@ -32,7 +32,7 @@ Delight AI agent messenger supports various message types to provide comprehensi
 | [Image message](messages.md#image-message) | Visual file sharing                         | Image files in `PNG` and `JPG` only | Visual communication, screenshots, diagrams                                |
 | [File message](messages.md#file-message)   | Document and file sharing                   | Various file formats                | Document sharing, attachments, downloadable resources                      |
 | [Multiple files message](messages.md#multiple-files-message) | Multiple image sharing in a single message | Image files in `JPEG` and `PNG` only | Sharing multiple photos at once |
-| [Rich message](messages.md#rich-message)   | Template-based messages with interactive UI | Structured JSON templates           | Product displays, carousels, CTAs and more. See below section for details. |
+| [Rich message](messages.md#rich-message)   | Messages with interactive UI                | Structured JSON payload             | CTA buttons and suggested replies. See below section for details.          |
 
 ### Text message
 
@@ -80,6 +80,8 @@ Delight AI agent messenger supports various message types to provide comprehensi
 
 **Rich message** utilizes predefined templates to create interactive and visually appealing message experiences. These templates are configurable through the Delight AI dashboard settings and provide enhanced user interaction.
 
+> ℹ️ **Message templates delivered through `message_template`, including carousels, are not yet supported in React Native and will be available in a future release. CTA buttons (`cta_button`) and suggested replies (`suggested_replies`) are supported.**
+
 #### Call to Action (CTA) button
 
 **CTA** messages contain a button that allows users to take specific actions directly from the conversation interface. In the Delight AI messenger, the button opens the specified external URL in a web browser.
@@ -99,8 +101,6 @@ Delight AI agent messenger supports various message types to provide comprehensi
 * Layout: Horizontal scrolling interface.
 * Content: Multiple items with individual interactions.
 * Use case: Product showcases, option selection, content browsing.
-
-![](https://sendbird-files.s3.ap-northeast-1.amazonaws.com/docs/da-mobile-carousel2.png)
 
 #### Suggested replies
 

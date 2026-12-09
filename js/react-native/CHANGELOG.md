@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.34.1 (Dec 09, 2026) with ChatSDK ^4.22.19
+
+
+### Patch Changes
+
+- Improve border contrast for text inputs, unselected message feedback buttons, feedback modal controls, and the Start a conversation button.
+- Improve text contrast for notice links.
+
 ## v1.34.0 (Dec 01, 2026) with ChatSDK ^4.22.18
 
 
