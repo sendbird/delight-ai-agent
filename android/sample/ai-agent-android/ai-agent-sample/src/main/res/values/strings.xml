@@ -24,6 +24,71 @@
     <string name="sample_text_view_demo">Open Messenger</string>
     <string name="sample_text_pinned_channels">Pinned Channels</string>
     <string name="sample_text_powered_by">Powered by Delight.ai</string>
+    <string name="sample_text_settings_panel_app_info" translatable="false">App Info</string>
+    <string name="sample_text_settings_panel_launcher" translatable="false">Launcher</string>
+    <string name="sample_text_settings_panel_header" translatable="false">Conversation · Header</string>
+    <string name="sample_text_settings_panel_list" translatable="false">Conversation · Message list</string>
+    <string name="sample_text_settings_panel_input" translatable="false">Conversation · Input</string>
+    <string name="sample_text_settings_reset_to_sdk_default" translatable="false">Reset to SDK default</string>
+    <string name="sample_text_settings_sdk_default" translatable="false">SDK default</string>
+    <string name="sample_text_settings_changed_summary" translatable="false">Changed: %1$s</string>
+    <string name="sample_text_settings_on" translatable="false">on</string>
+    <string name="sample_text_settings_off" translatable="false">off</string>
+    <string name="sample_text_settings_app_info_summary" translatable="false">%1$s · %2$s</string>
+    <string name="sample_text_settings_launcher_summary" translatable="false">%1$s · %2$s · %3$sdp · badge %4$s</string>
+    <string name="sample_text_settings_header_summary" translatable="false">profile %1$s</string>
+    <string name="sample_text_settings_input_summary_none" translatable="false">No attachments</string>
+    <string name="sample_text_settings_unread_badge" translatable="false">Unread badge</string>
+    <string name="sample_text_settings_property_unread_badge" translatable="false">launcher.unreadBadgeEnabled</string>
+    <string name="sample_text_settings_header_profile" translatable="false">Show profile</string>
+    <string name="sample_text_settings_property_header_profile" translatable="false">header.shouldShowProfile</string>
+    <string name="sample_text_settings_receipt_state" translatable="false">Receipt state</string>
+    <string name="sample_text_settings_property_receipt_state" translatable="false">list.enableMessageReceiptState</string>
+    <string name="sample_text_settings_sender_profile" translatable="false">Sender profile</string>
+    <string name="sample_text_settings_property_sender_profile" translatable="false">list.shouldShowSenderProfile</string>
+    <string name="sample_text_settings_message_footer" translatable="false">Start-new footer</string>
+    <string name="sample_text_settings_property_message_footer" translatable="false">list.shouldShowMessageFooterView</string>
+    <string name="sample_text_settings_new_message_indicator" translatable="false">New message indicator</string>
+    <string name="sample_text_settings_property_new_message_indicator" translatable="false">list.enableNewMessageIndicator</string>
+    <string name="sample_text_settings_scroll_mode" translatable="false">Scroll mode</string>
+    <string name="sample_text_settings_property_scroll_mode" translatable="false">list.scrollMode</string>
+    <string name="sample_text_settings_scroll_mode_auto" translatable="false">auto</string>
+    <string name="sample_text_settings_scroll_mode_fix" translatable="false">fix</string>
+    <string name="sample_text_settings_deferred_markdown" translatable="false">Deferred markdown</string>
+    <string name="sample_text_settings_property_deferred_markdown" translatable="false">list.deferredMarkdownElements</string>
+    <string name="sample_text_settings_deferred_image" translatable="false">image</string>
+    <string name="sample_text_settings_deferred_link" translatable="false">link</string>
+    <string name="sample_text_settings_camera_photo" translatable="false">Camera photo</string>
+    <string name="sample_text_settings_property_camera_photo" translatable="false">input.camera.enablePhoto</string>
+    <string name="sample_text_settings_gallery_photo" translatable="false">Gallery photo</string>
+    <string name="sample_text_settings_property_gallery_photo" translatable="false">input.gallery.enablePhoto</string>
+    <string name="sample_text_settings_file" translatable="false">File</string>
+    <string name="sample_text_settings_property_file" translatable="false">input.enableFile</string>
+    <string name="sample_text_settings_panel_context" translatable="false">Context</string>
+    <string name="sample_text_settings_context_language" translatable="false">Language (BCP 47)</string>
+    <string name="sample_text_settings_context_country" translatable="false">Country (ISO 3166)</string>
+    <string name="sample_text_settings_context_country_hint" translatable="false">Not sent</string>
+    <string name="sample_text_settings_context_data" translatable="false">Context (key=value per line)</string>
+    <string name="sample_text_settings_context_data_hint" translatable="false">plan=premium\nchannel=app</string>
+    <string name="sample_text_settings_context_keys" translatable="false">%1$d context keys</string>
+    <string name="sample_text_settings_context_ignored" translatable="false">%1$d ignored</string>
+    <string name="sample_text_settings_context_note" translatable="false">Applied to the launcher and the full-screen messenger. Context reaches the server only when a new conversation is created.</string>
+    <string name="sample_text_launcher_location" translatable="false">Location</string>
+    <string name="sample_text_launcher_location_top_start" translatable="false">top-start</string>
+    <string name="sample_text_launcher_location_top_end" translatable="false">top-end</string>
+    <string name="sample_text_launcher_location_bottom_start" translatable="false">bottom-start</string>
+    <string name="sample_text_launcher_location_bottom_end" translatable="false">bottom-end</string>
+    <string name="sample_text_launcher_launch_mode" translatable="false">Launch mode</string>
+    <string name="sample_text_launcher_launch_mode_anchored" translatable="false">anchored</string>
+    <string name="sample_text_launcher_launch_mode_expanded" translatable="false">expanded</string>
+    <string name="sample_text_launcher_margin" translatable="false">Margin (dp)</string>
+    <string name="sample_text_launcher_margin_start" translatable="false">start</string>
+    <string name="sample_text_launcher_margin_top" translatable="false">top</string>
+    <string name="sample_text_launcher_margin_end" translatable="false">end</string>
+    <string name="sample_text_launcher_margin_bottom" translatable="false">bottom</string>
+    <string name="sample_text_launcher_margin_linked" translatable="false">Change all four together</string>
+    <string name="sample_text_launcher_margin_reset" translatable="false">Reset to 12</string>
+    <string name="sample_text_launcher_margin_note" translatable="false">Dimmed fields do not apply to the current location.</string>
     <string name="sample_region_production">PRODUCTION</string>
     <string name="sample_region_preprod">PREPROD</string>
     <string name="sample_region_a11y">A11Y (CO-B)</string>

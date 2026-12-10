@@ -41,42 +41,42 @@ internal val us3 = SampleAppInfo(
 
 internal val preprod = SampleAppInfo(
     region = Region.PREPROD,
-    appId = "",
-    aiAgentId = ""
+    appId = "52CEB701-BFBF-4215-9570-AAB640F2B5F0",
+    aiAgentId = "52eaa4b0-86a6-45a8-819f-9a183f7a07fb"
 )
 
 internal val a11y = SampleAppInfo(
     region = Region.A11Y,
-    appId = "",
-    aiAgentId = ""
+    appId = "A6219620-ABD2-4BBD-89C9-A1D071691125",
+    aiAgentId = "4cc2864d-4ad5-46ed-af4e-316b5e5fb2d9"
 )
 
 internal val coA = SampleAppInfo(
     region = Region.CO_A,
-    appId = "",
-    aiAgentId = ""
+    appId = "A854DEB3-1BD2-4CD7-81AA-6956EDD6AD47",
+    aiAgentId = "9a31963a-721a-4d77-836a-03674bff6482"
 )
 
 internal val coB = SampleAppInfo(
     region = Region.CO_B,
-    appId = "",
-    aiAgentId = ""
+    appId = "A6219620-ABD2-4BBD-89C9-A1D071691125",
+    aiAgentId = "a61c6905-691b-4acd-a217-47e323104016"
 )
 
 internal val coC = SampleAppInfo(
     region = Region.CO_C,
-    appId = "",
-    aiAgentId = ""
+    appId = "F3B431CE-9DA9-4664-A38A-8A6A7C84C5FC",
+    aiAgentId = "26fd685d-cca2-420d-9f46-33323a1b81b7"
 )
 
 internal val coD = SampleAppInfo(
     region = Region.CO_D,
-    appId = "",
-    aiAgentId = ""
+    appId = "AB5729DC-DB94-449F-8D11-1A04C8BAEF5F",
+    aiAgentId = "1f956dab-325f-48eb-9c49-41ccd19b8c58"
 )
 
 internal val coE = SampleAppInfo(
     region = Region.CO_E,
-    appId = "",
-    aiAgentId = ""
+    appId = "FDA26BB8-8727-4C85-A1EF-F47E8664AE97",
+    aiAgentId = "485ed1e4-c4f6-4449-bf94-72a7f80d0c3a"
 )

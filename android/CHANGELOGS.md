@@ -1,5 +1,40 @@
 # Changelog
 
+## v1.21.0 (Dec 10, 2026) with Chat SDK `v4.36.7`
+
+### Features
+
+- Added the estimated agent wait notice to conversations handed off to a human agent through Desk.
+    - While the user waits, a card at the bottom of the message list shows the wait text set in the Desk dashboard with the remaining time, such as "about 5 minutes", and the message input is blocked.
+    - Once an agent is assigned, the card shows the assigned text until the agent's first message arrives, and the message input opens.
+    - Added `MessageType.VIEW_TYPE_AGENT_WAIT_NOTICE`, `AgentWaitNoticeStyle`, `LightTheme.AgentWaitNoticeStyleImpl`, and `DarkTheme.AgentWaitNoticeStyleImpl`.
+    - Added `MessageStyles.agentWaitNoticeStyle`.
+- Added answers to a Desk agent's question whether the issue is resolved. "Yes, it's resolved" and "No, I still need help" are shown under the question, and a tap sends the answer to Desk.
+
+### Improvements
+
+- With the default click handlers, links in CTA buttons, markdown, citations, template Web actions, and memory consent messages now keep their URI scheme, so app deep links and `tel:`/`mailto:` links open the app that handles them.
+    - A web address without a scheme that has a port and a host starting with a letter, such as `example.com:8080`, is now read as a URI with a scheme. Include `https://` in such links.
+- `MessengerActivity` and `PhotoViewActivity` now follow the orientation of the screen they are opened over instead of being locked to portrait.
+- `MessengerLauncher` now stays open when its host activity is recreated, for example on rotation.
+- Message list scrolling, the conversation list slide, and loading spinners now follow the system "Remove animations" setting.
+- Raised the contrast of the special notice link and several control borders in the default `LightTheme` and `DarkTheme` to meet WCAG 2.2 AA. Themes that set these properties themselves are not affected.
+
+### Bug Fixes
+
+- Fixed crashes when a theme or a configurable UI property set a resource ID that does not exist.
+- Fixed the app's upload size limit not being applied to attachments after a handoff to a human agent.
+- Fixed `SuggestedRepliesView.onItemClickListener` reporting a wrong position when two replies have the same label.
+- Fixed the steward message's stop button covering the divider.
+- Fixed the conversation list moving to its end on rotation while scrolled to the top.
+- Fixed CSAT follow-up questions not showing a required error, blocking a valid submit, or losing the text input focus in some cases.
+- Fixed layout issues on a landscape phone: option sheets showing only their first item, the message input switching to the keyboard's full-screen editor, and the message list moving away from its newest message.
+
+### Breaking Changes
+
+- If your app redeclares `MessengerActivity` or `PhotoViewActivity` in its manifest with `android:screenOrientation` or `android:configChanges`, the manifest merge now fails. Add those attributes to `tools:replace`, for example `tools:replace="android:screenOrientation,android:configChanges"`.
+- `MessageStyles.agentWaitNoticeStyle` has no default, so a class that implements `MessageStyles` itself must now provide it.
+
 ## v1.20.1 (Nov 12, 2026) with Chat SDK `v4.36.6`
 
 ### Improvements
