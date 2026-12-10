@@ -385,6 +385,8 @@ MessengerLauncher(context, "YOUR_AI_AGENT_ID").attach()
 
 {% hint style="warning" %}
 Call `attach()` in your activity's `onCreate()`. The launcher hosts its messenger screens in a fragment inside the host activity's `FragmentManager`. When the activity is recreated (for example, on rotation or a theme change), Android restores that fragment, and `attach()` cleans it up before it tries to rebuild its view. If `attach()` is skipped or deferred past `onCreate()`, the restored fragment cannot find its container view and the activity crashes on start with a "No view found for id" error.
+
+If the launcher was open when the activity was recreated, `attach()` opens it again on the screen it was opened on, unless another user has signed in since. That screen is loaded again with the launcher's own settings, so a move to another screen inside the launcher, its scroll position, any text being typed, attachments and photos being picked, and `params` passed to `openConversation()` are not kept.
 {% endhint %}
 
 - **`entryPoint`**: Controls which screen is displayed first when the MessengerLauncher is clicked:

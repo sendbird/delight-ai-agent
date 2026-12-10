@@ -16,6 +16,7 @@ import com.sendbird.sdk.aiagent.sample.push.SamplePushHandler
 import com.sendbird.sdk.aiagent.sample.utils.AbstractSessionHandler
 import com.sendbird.sdk.aiagent.sample.utils.PreferenceUtils
 import com.sendbird.sdk.aiagent.sample.utils.apiHost
+import com.sendbird.sdk.aiagent.sample.utils.applySavedSdkConfig
 import com.sendbird.sdk.aiagent.sample.utils.getCurrentTheme
 import com.sendbird.sdk.aiagent.sample.utils.wsHost
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,7 +37,6 @@ class AgentApplication : Application(), MessengerInitResultHandler {
             wsHost = appInfo.region.wsHost(),
             loggerLevel = LoggerLevel.VERBOSE
         ))
-        AIAgentMessenger.config.launcher.unreadBadgeEnabled = true
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -56,6 +56,7 @@ class AgentApplication : Application(), MessengerInitResultHandler {
             SessionInfo.AnonymousSessionInfo()
         }
         AIAgentMessenger.updateSessionInfo(sessionInfo)
+        applySavedSdkConfig()
         // The handler does not outlive the process, so every start registers it again.
         SamplePushHandler.register()
         initState.value = InitState.SUCCEED

@@ -21,6 +21,9 @@
     <string name="aa_text_message_input_hint_steward">Processing your request…</string>
     <string name="aa_text_button_retry">Retry</string>
     <string name="aa_text_error_retry_request">Check your connection and try again.</string>
+    <string name="aa_text_desk_ticket_closure_confirm">Yes, it\'s resolved</string>
+    <string name="aa_text_desk_ticket_closure_decline">No, I still need help</string>
+    <string name="aa_text_desk_ticket_closure_error">Failed to update the resolution status. Please try again.</string>
     <string name="aa_text_default_error_status_message">Couldn\&#39;t retrieve channel.</string>
     <string name="aa_text_default_empty_status_message">No messages</string>
     <string name="aa_text_empty_conversation_status_message">No conversations yet</string>
@@ -119,4 +122,9 @@
     <string name="aa_announce_memory_turned_on">Memory turned on</string>
     <string name="aa_announce_memory_turned_off">Memory turned off</string>
     <string name="aa_announce_memory_consent_required">Memory consent required</string>
+    <!-- Fills {remaining_wait} once the expected agent join time has passed, in the language of the Desk wait texts. -->
+    <string name="aa_text_agent_wait_less_than_a_minute">under 1 minute</string>
+    <!-- Fills {remaining_wait} while time is left, in the language of the Desk wait texts. Same wording as JS. -->
+    <string name="aa_text_agent_wait_about_one_minute">about 1 minute</string>
+    <string name="aa_text_agent_wait_about_minutes">about %d minutes</string>
 </resources>

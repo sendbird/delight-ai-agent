@@ -19,6 +19,11 @@
     <color name="card_bg">#0DFFFFFF</color>
     <color name="card_border">#15FFFFFF</color>
     <color name="input_border">#1AFFFFFF</color>
+    <color name="accent_lime">#D4E645</color>
+    <color name="accent_changed">#FF8A65</color>
+    <color name="option_choice_unchecked">#08FFFFFF</color>
+    <color name="switch_track_on">#626B27</color>
+    <color name="switch_track_off">#333333</color>
     <color name="gradient_yellow_start">#55D4E645</color>
     <color name="gradient_yellow_end">#00D4E645</color>
     <color name="gradient_warm_start">#40F5E642</color>
