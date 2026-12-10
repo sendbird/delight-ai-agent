@@ -1,5 +1,36 @@
 # Changelog
 
+## v1.25.0 (Dec 10, 2026) with Chat SDK v4.39.16
+
+### Features
+
+- Added the estimated agent wait notice. After a conversation is handed off to Sendbird Desk, the conversation shows how long the wait is expected to be and when an agent has been assigned. The input is blocked while the user is waiting. The notice uses the new `SBATheme.Conversation.List.Cell.AgentWait` theme.
+
+### Improvements
+
+- Raised the minimum `SendbirdChatSDK` version to 4.39.16.
+- SendbirdAIAgentCore now gets message templates from `MessageTemplateRenderer` in sendbird-ios-distribution instead of `SendbirdUIMessageTemplate`.
+  - Swift Package Manager: SendbirdAIAgentCore no longer depends on sendbird-uikit-ios-spm. If your app also uses SendbirdUIKit or SendbirdSwiftUI, update them to the versions released on the same day or later. Older sendbird-uikit-ios-spm versions also declare a `SendbirdUIMessageTemplate` product, so they can't be resolved together with this version. `import SendbirdUIMessageTemplate` keeps working.
+  - CocoaPods: add both `source 'https://github.com/sendbird/sendbird-ios-distribution.git'` and `source 'https://cdn.cocoapods.org/'` to your Podfile. The `MessageTemplateRenderer` pod is published only to the sendbird-ios-distribution Specs repository, so `pod update` can't find it without it. Once a Podfile lists any source, CocoaPods no longer adds the CocoaPods CDN by itself, so keep the CDN line for your other pods. Then replace `import SendbirdUIMessageTemplate` with `import MessageTemplateRenderer`.
+  - Prebuilt binaries: `SBAMessageTemplate.Action` now inherits from `TemplateSyntax.Action` in `MessageTemplateRenderer`. This changes `SBAMessageTemplate.Action`, its inherited properties (`type`, `data`, `alterData`, `internalData`), `init(action:)`, and the `templateView(...)` methods of `SBABaseMessageCell`. A prebuilt binary, such as an XCFramework, that uses these APIs must be rebuilt with this version. Apps built from source need no other change.
+- Message template logs now follow the AI Agent log level (`SendbirdLogger.setLevel(_:for: .aiagent)` or `SendbirdLogger.setLevel(_:)`). In an app that also uses UIKit, setting either `.aiagent` or `.messageTemplate` turns them on. They are off by default.
+  - `ProductIdentifier.messageTemplate` now comes only from SendbirdUIKit. If your app uses it without SendbirdUIKit, replace `SendbirdLogger.setLevel(_:for: .messageTemplate)` with `SendbirdLogger.setLevel(_:for: .aiagent)`.
+- The admin message "The channel's custom_type was updated." after a Desk handoff is now shown in the conversation, as on Android.
+- Raised the contrast of links and control borders in the default theme to meet WCAG AA.
+- Buttons now respond to touches in their full 44pt touch area.
+- VoiceOver focus now moves to the conversation title when the header has no menu button, and the entry announcement is read.
+
+### Fixes
+
+- Fixed the feedback buttons appearing on the steward card.
+- Fixed the empty view laying out without end when it was outside a window.
+- Fixed the screen jumping when a reply finished streaming while it was off screen.
+- Fixed crashes from the header button item type passed to the delegate and from extended payload values that cannot be written as JSON. Header button events now pass a `UIBarButtonItem` whose `customView` is the pressed button.
+- Fixed late responses after logout or a user switch applying the previous user's settings, and released screen state on logout.
+- Fixed theme, attachment, and template state being changed off the main thread. `update(colorScheme:)` and `handle(with:)` called from a background thread now finish their updates on the main thread before returning.
+- Fixed setting handlers, pending sends, and launcher images piling up, and a crash from `created_at` overflow.
+- Fixed deleted conversations and streaming replies coming back.
+
 ## v1.24.4 (Nov 20, 2026) with Chat SDK v4.39.15
 
 ### Improvements

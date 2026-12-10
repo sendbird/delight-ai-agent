@@ -96,6 +96,11 @@
 "SBA_Conversation_List_Closed_title" = "Your conversation has ended.";
 "SBA_Conversation_List_Closed_talkToAgent" = "Start a conversation";
 
+// MARK: - AGENT WAIT
+"SBA_Conversation_List_AgentWait_lessThanMinute" = "under 1 minute";
+"SBA_Conversation_List_AgentWait_aboutOneMinute" = "about 1 minute";
+"SBA_Conversation_List_AgentWait_aboutMinutes" = "about %d minutes";
+
 // MARK: - CSAT
 "SBA_Conversation_List_CSAT_topTitleNormal" = "Your feedback matters to us";
 "SBA_Conversation_List_CSAT_topTitleSubmitted" = "Successfully submitted.";
