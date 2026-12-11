@@ -123,7 +123,7 @@ kotlin {
 }
 
 dependencies {
-    implementation("com.sendbird.sdk:ai-agent-messenger:2.+")
+    implementation("com.delight.sdk:ai-agent-messenger:2.+")
 }
 ```
 
@@ -135,11 +135,11 @@ To properly integrate and initialize Delight AI agent in your Android project, [
 
 ```kotlin
 import android.app.Application
-import com.sendbird.sdk.aiagent.exception.AIAgentException
-import com.sendbird.sdk.aiagent.messenger.AIAgentMessenger
-import com.sendbird.sdk.aiagent.messenger.consts.MessengerThemeMode
-import com.sendbird.sdk.aiagent.messenger.interfaces.MessengerInitResultHandler
-import com.sendbird.sdk.aiagent.messenger.model.MessengerInitParams
+import com.delight.sdk.aiagent.exception.AIAgentException
+import com.delight.sdk.aiagent.messenger.AIAgentMessenger
+import com.delight.sdk.aiagent.messenger.consts.MessengerThemeMode
+import com.delight.sdk.aiagent.messenger.interfaces.MessengerInitResultHandler
+import com.delight.sdk.aiagent.messenger.model.MessengerInitParams
 
 internal const val APP_ID = "YOUR_APP_ID"
 
@@ -328,7 +328,7 @@ Handling session expiration involves two separate pieces: the `AIAgentSessionHan
 Here's how to implement a SessionHandler based on the ai-agent-sample:
 
 ```kotlin
-import com.sendbird.sdk.aiagent.messenger.interfaces.AIAgentSessionHandler
+import com.delight.sdk.aiagent.messenger.interfaces.AIAgentSessionHandler
 
 class YourSessionHandler : AIAgentSessionHandler() {
 
@@ -496,9 +496,9 @@ override fun onMessageReceived(remoteMessage: RemoteMessage) {
     if (AIAgentMessenger.isReceivingMessagesLive) return
 
     val jsonStr = remoteMessage.data["sendbird"] ?: return
-    val sendbird = JSONObject(jsonStr)
-    val message = sendbird.getString("message")
-    val channelUrl = sendbird.getJSONObject("channel").getString("channel_url")
+    val payload = JSONObject(jsonStr)
+    val message = payload.getString("message")
+    val channelUrl = payload.getJSONObject("channel").getString("channel_url")
 
     // Show local notification and route user to the correct screen
 }
