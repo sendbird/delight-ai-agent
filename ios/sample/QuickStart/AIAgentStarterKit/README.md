@@ -59,7 +59,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
         // Step 1: Initialize
-        SendbirdLogger.setLevel(SampleConfiguration.logLevel)
+        AIAgentMessenger.logLevel = SampleConfiguration.logLevel
 
         AIAgentStarterKit.initialize(
             applicationId: SampleConfiguration.appId
@@ -141,7 +141,7 @@ AIAgentStarterKit/
 
 #### 1. Initialize
 ```swift
-SendbirdLogger.setLevel(.error)  // .none, .error, .warning, .info, .debug, .verbose
+AIAgentMessenger.logLevel = .error  // .none, .error, .warning, .info, .debug, .verbose
 
 AIAgentStarterKit.initialize(
     applicationId: "YOUR_APP_ID"

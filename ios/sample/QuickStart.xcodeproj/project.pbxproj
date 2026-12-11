@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		05EF3B883F179441278AD591 /* SendbirdAIAgentMessenger in Frameworks */ = {isa = PBXBuildFile; productRef = 691283789AB5ADF115CAE086 /* SendbirdAIAgentMessenger */; };
+		05EF3B883F179441278AD591 /* DelightAIAgentMessenger in Frameworks */ = {isa = PBXBuildFile; productRef = 5FAB714423DFEC6D17785B3D /* DelightAIAgentMessenger */; };
 		06577F4FB26C783EC7A64E9F /* AIAgentStarterKit+Concurrency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761048F31C03BD9BCCBCFE6A /* AIAgentStarterKit+Concurrency.swift */; };
 		10B3A16CB5D825B32EF4E89E /* SampleDiagnosticTemplateCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 350396AD5158AEBFED2EF60E /* SampleDiagnosticTemplateCardView.swift */; };
 		1F04F2DF6D87D1B0F8818CF5 /* UIViewController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE063DDC7D9B81FE0ABF9B62 /* UIViewController+Extension.swift */; };
@@ -91,7 +91,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				05EF3B883F179441278AD591 /* SendbirdAIAgentMessenger in Frameworks */,
+				05EF3B883F179441278AD591 /* DelightAIAgentMessenger in Frameworks */,
 				E9134545B3A6C96D0326C579 /* UserNotifications.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -273,7 +273,7 @@
 			);
 			name = QuickStart;
 			packageProductDependencies = (
-				691283789AB5ADF115CAE086 /* SendbirdAIAgentMessenger */,
+				5FAB714423DFEC6D17785B3D /* DelightAIAgentMessenger */,
 			);
 			productName = QuickStart;
 			productReference = 504F1132070E1B91DFDF8DBA /* AIAgent.app */;
@@ -441,7 +441,7 @@
 					"@loader_path/Frameworks",
 				);
 				LLVM_LTO = YES;
-				MARKETING_VERSION = "2.0.0-beta.1";
+				MARKETING_VERSION = "2.0.0-beta.2";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "-Xfrontend -no-serialize-debugging-options";
@@ -481,7 +481,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = "2.0.0-beta.1";
+				MARKETING_VERSION = "2.0.0-beta.2";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "-DDEBUG";
@@ -636,7 +636,7 @@
 					"@loader_path/Frameworks",
 				);
 				LLVM_LTO = YES;
-				MARKETING_VERSION = "2.0.0-beta.1";
+				MARKETING_VERSION = "2.0.0-beta.2";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "-Xfrontend -no-serialize-debugging-options";
@@ -677,7 +677,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = "2.0.0-beta.1";
+				MARKETING_VERSION = "2.0.0-beta.2";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "-DDEBUG";
@@ -731,16 +731,16 @@
 			repositoryURL = "https://github.com/sendbird/delight-ai-agent-messenger-ios";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = "2.0.0-beta.1";
+				minimumVersion = "2.0.0-beta.2";
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		691283789AB5ADF115CAE086 /* SendbirdAIAgentMessenger */ = {
+		5FAB714423DFEC6D17785B3D /* DelightAIAgentMessenger */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5F95696957171A13C9E77609 /* XCRemoteSwiftPackageReference "delight-ai-agent-messenger-ios" */;
-			productName = SendbirdAIAgentMessenger;
+			productName = DelightAIAgentMessenger;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

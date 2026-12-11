@@ -5,7 +5,7 @@
 //  Created by Tez Park on 5/17/25.
 //
 
-import SendbirdAIAgentMessenger
+import DelightAIAgentMessenger
 import UIKit
 
 // MARK: - CustomSet

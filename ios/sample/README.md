@@ -6,7 +6,7 @@ This sample shows how to integrate the Delight AI agent iOS SDK v2 into an iOS a
 
 - iOS 15.0 or later
 - Xcode 26 or later
-- `SendbirdAIAgentMessenger` 2.0.0-beta.1 or later, added with Swift Package Manager from `https://github.com/sendbird/delight-ai-agent-messenger-ios`
+- `DelightAIAgentMessenger` 2.0.0-beta.2 or later, added with Swift Package Manager from `https://github.com/sendbird/delight-ai-agent-messenger-ios`
 
 The project already references the package. Open `QuickStart.xcodeproj`, and Xcode resolves it.
 
@@ -26,15 +26,15 @@ v2 does not depend on Sendbird Chat SDK. The sample does not use it.
 
 There are two ways to integrate AI Agent functionality into your iOS app.
 
-### 1. Direct use of SendbirdAIAgentMessenger
-- Call the `SendbirdAIAgentMessenger` SDK directly.
+### 1. Direct use of DelightAIAgentMessenger
+- Call the `DelightAIAgentMessenger` SDK directly.
 - Gives you full control and access to every SDK feature.
 
 ### 2. Using AIAgentStarterKit
-- A helper in this sample that wraps `SendbirdAIAgentMessenger`.
+- A helper in this sample that wraps `DelightAIAgentMessenger`.
 - Has common usage patterns ready, which suits prototyping.
 
-**💡 Recommendation**: Read the AIAgentStarterKit code to see how `SendbirdAIAgentMessenger` is called, then choose the approach that fits your project.
+**💡 Recommendation**: Read the AIAgentStarterKit code to see how `DelightAIAgentMessenger` is called, then choose the approach that fits your project.
 
 ## Project structure
 
@@ -58,7 +58,7 @@ sample/
 
 ## Quick start
 
-Each example shows the AIAgentStarterKit call first, then the `SendbirdAIAgentMessenger` call it makes.
+Each example shows the AIAgentStarterKit call first, then the `DelightAIAgentMessenger` call it makes.
 
 ### 1. Initialize the SDK
 
@@ -72,7 +72,7 @@ AIAgentStarterKit.initialize(applicationId: SampleConfiguration.appId) { error i
 }
 ```
 
-#### Direct use of SendbirdAIAgentMessenger
+#### Direct use of DelightAIAgentMessenger
 ```swift
 // Reference implementation in AIAgentStarterKit+Concurrency.swift
 do {
@@ -102,7 +102,7 @@ AIAgentStarterKit.updateSessionInfo(
 AIAgentStarterKit.updateAnonymousSessionInfo()
 ```
 
-#### Direct use of SendbirdAIAgentMessenger
+#### Direct use of DelightAIAgentMessenger
 ```swift
 // Reference implementation in AIAgentStarterKit+Concurrency.swift
 AIAgentMessenger.updateSessionInfo(
@@ -144,7 +144,7 @@ You don't need to connect by yourself. The SDK connects when a screen needs it.
 AIAgentStarterKit.present(parent: self)
 ```
 
-**Direct use of SendbirdAIAgentMessenger:**
+**Direct use of DelightAIAgentMessenger:**
 ```swift
 // Reference implementation in AIAgentStarterKit.swift
 AIAgentMessenger.presentConversation(
@@ -167,7 +167,7 @@ AIAgentStarterKit.attachLauncher(view: self.view)
 AIAgentStarterKit.detachLauncher()
 ```
 
-**Direct use of SendbirdAIAgentMessenger:**
+**Direct use of DelightAIAgentMessenger:**
 ```swift
 // Reference implementation in AIAgentStarterKit.swift
 AIAgentMessenger.attachLauncher(
@@ -192,7 +192,7 @@ AIAgentStarterKit.disconnect { error in
 }
 ```
 
-**Direct use of SendbirdAIAgentMessenger:**
+**Direct use of DelightAIAgentMessenger:**
 ```swift
 // Reference implementation in AIAgentStarterKit+Concurrency.swift
 Task {

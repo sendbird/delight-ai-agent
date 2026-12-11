@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SendbirdAIAgentMessenger
+import DelightAIAgentMessenger
 
 /// Provides sample configuration data for testing Delight AI Agent SDK.
 /// This configuration is designed for QuickStart sample apps and can be customized as needed.

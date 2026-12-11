@@ -15,7 +15,7 @@
 //
 
 #if INTERNAL_SAMPLE_CUSTOM_TEMPLATE
-import SendbirdAIAgentMessenger
+import DelightAIAgentMessenger
 import UIKit
 
 final class SampleDiagnosticTemplateCardView: UIView {
