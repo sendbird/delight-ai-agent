@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		05EF3B883F179441278AD591 /* DelightAIAgentMessenger in Frameworks */ = {isa = PBXBuildFile; productRef = 691283789AB5ADF115CAE086 /* DelightAIAgentMessenger */; };
+		05EF3B883F179441278AD591 /* DelightAIAgentMessenger in Frameworks */ = {isa = PBXBuildFile; productRef = 5FAB714423DFEC6D17785B3D /* DelightAIAgentMessenger */; };
 		06577F4FB26C783EC7A64E9F /* AIAgentStarterKit+Concurrency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761048F31C03BD9BCCBCFE6A /* AIAgentStarterKit+Concurrency.swift */; };
 		10B3A16CB5D825B32EF4E89E /* SampleDiagnosticTemplateCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 350396AD5158AEBFED2EF60E /* SampleDiagnosticTemplateCardView.swift */; };
 		1F04F2DF6D87D1B0F8818CF5 /* UIViewController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE063DDC7D9B81FE0ABF9B62 /* UIViewController+Extension.swift */; };
@@ -273,7 +273,7 @@
 			);
 			name = QuickStart;
 			packageProductDependencies = (
-				691283789AB5ADF115CAE086 /* DelightAIAgentMessenger */,
+				5FAB714423DFEC6D17785B3D /* DelightAIAgentMessenger */,
 			);
 			productName = QuickStart;
 			productReference = 504F1132070E1B91DFDF8DBA /* AIAgent.app */;
@@ -737,7 +737,7 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		691283789AB5ADF115CAE086 /* DelightAIAgentMessenger */ = {
+		5FAB714423DFEC6D17785B3D /* DelightAIAgentMessenger */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5F95696957171A13C9E77609 /* XCRemoteSwiftPackageReference "delight-ai-agent-messenger-ios" */;
 			productName = DelightAIAgentMessenger;
