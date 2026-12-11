@@ -5,11 +5,11 @@
 //  The reference implementation used in
 //  `documents/customization/CustomizationGuide_SuggestedReplies.md`.
 //  Kept identical to the guide snippet, so it uses plain UIKit constraints
-//  instead of the SDK-internal `sba_constraint` helpers.
+//  instead of the SDK-internal `delight_constraint` helpers.
 //
 
 #if INTERNAL_SAMPLE_SUGGESTED_REPLY
-import SendbirdAIAgentMessenger
+import DelightAIAgentMessenger
 import UIKit
 
 final class MenuSuggestedReplyView: SuggestedReplyView {

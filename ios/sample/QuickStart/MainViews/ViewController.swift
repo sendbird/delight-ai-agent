@@ -4,7 +4,7 @@
 //
 
 import UIKit
-import SendbirdAIAgentMessenger
+import DelightAIAgentMessenger
 
 /// Main view controller demonstrating AIAgentStarterKit integration.
 class ViewController: UIViewController {

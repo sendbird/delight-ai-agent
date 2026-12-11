@@ -6,7 +6,7 @@
 //
 
 import UIKit
-import SendbirdAIAgentMessenger
+import DelightAIAgentMessenger
 
 // MARK: - Session Delegate
 

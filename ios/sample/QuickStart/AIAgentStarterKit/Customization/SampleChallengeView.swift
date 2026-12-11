@@ -7,7 +7,7 @@
 
 #if INTERNAL_SAMPLE_CHALLENGE
 import UIKit
-import SendbirdAIAgentMessenger
+import DelightAIAgentMessenger
 
 /// Sample subclass of `ChallengeView` for verifying Challenge AMT end-to-end wiring.
 ///

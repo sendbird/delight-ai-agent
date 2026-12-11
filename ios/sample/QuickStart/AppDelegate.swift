@@ -4,7 +4,7 @@
 //
 
 import UIKit
-import SendbirdAIAgentMessenger
+import DelightAIAgentMessenger
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {

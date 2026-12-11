@@ -66,13 +66,13 @@ Quickly install and initialize the AI Agent SDK by following the steps below.
 ### Step 2. Install AI Agent SDK
 
 1. In **Xcode**, select **File > Add Package Dependencies**.
-2. Add **SendbirdAIAgentMessenger** into your package repository using the following URL:
+2. Add **DelightAIAgentMessenger** into your package repository using the following URL:
 
    ```
    https://github.com/sendbird/delight-ai-agent-messenger-ios.git
    ```
 
-3. Set the **Dependency Rule** to **Up to Next Major Version** and enter `2.0.0-beta.1` as the lower bound. A lower bound of `2.0.0` does not match beta versions.
+3. Set the **Dependency Rule** to **Up to Next Major Version** and enter `2.0.0-beta.2` as the lower bound. A lower bound of `2.0.0` does not match beta versions.
 
 v2 does not depend on Sendbird Chat SDK. You don't need to add it unless your app uses it for other features.
 
@@ -82,7 +82,7 @@ Initialize the SDK by providing the **appId** (generated via Dashboard) and conf
 
 ```swift
 // Import the SDK
-import SendbirdAIAgentMessenger
+import DelightAIAgentMessenger
 
 // Initialize the SDK. It throws when the app ID is empty or a host is invalid.
 do {
