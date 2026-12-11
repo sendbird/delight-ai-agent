@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.0.0-beta.2 (Dec 11, 2026)
+
+This is the second beta of the v2 SDK. The SDK is renamed to Delight.ai: replace the `SendbirdAIAgentMessenger` package product and `import SendbirdAIAgentMessenger` with `DelightAIAgentMessenger`.
+
 ## v2.0.0-beta.1 (Dec 04, 2026)
 
 This is the first beta of the v2 SDK.

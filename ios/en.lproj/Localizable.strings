@@ -1,266 +1,266 @@
 // MARK: - COMMON
-"SBA_Common_okay" = "OK";
-"SBA_Common_cancel" = "Cancel";
-"SBA_Common_retry" = "Retry";
-"SBA_Common_save" = "Save";
-"SBA_Common_delete" = "Delete";
-"SBA_Common_settings" = "Settings";
-"SBA_Common_submit" = "Submit";
-"SBA_Common_confirm" = "Confirm";
+"Delight_Common_okay" = "OK";
+"Delight_Common_cancel" = "Cancel";
+"Delight_Common_retry" = "Retry";
+"Delight_Common_save" = "Save";
+"Delight_Common_delete" = "Delete";
+"Delight_Common_settings" = "Settings";
+"Delight_Common_submit" = "Submit";
+"Delight_Common_confirm" = "Confirm";
 
 // MARK: - COMMON PHOTO
-"SBA_Common_Photo_camera" = "Camera";
-"SBA_Common_Photo_photoLibrary" = "Photo library";
-"SBA_Common_Photo_document" = "Files";
-"SBA_Common_Photo_viewLibrary" = "View library";
-"SBA_Common_Photo_gifNotSupported" = "GIF format is not supported.";
+"Delight_Common_Photo_camera" = "Camera";
+"Delight_Common_Photo_photoLibrary" = "Photo library";
+"Delight_Common_Photo_document" = "Files";
+"Delight_Common_Photo_viewLibrary" = "View library";
+"Delight_Common_Photo_gifNotSupported" = "GIF format is not supported.";
 
 // MARK: - COMMON TOAST
-"SBA_Common_Toast_successDownloadFile" = "File saved.";
-"SBA_Common_Toast_failureDownloadFile" = "Couldn’t download file.";
-"SBA_Common_Toast_failureOpenFile" = "Couldn’t open file.";
+"Delight_Common_Toast_successDownloadFile" = "File saved.";
+"Delight_Common_Toast_failureDownloadFile" = "Couldn’t download file.";
+"Delight_Common_Toast_failureOpenFile" = "Couldn’t open file.";
 
 // MARK: - COMMON EMPTY
-"SBA_Common_Empty_conversation" = "No conversation yet";
-"SBA_Common_Empty_messages" = "No messages";
-"SBA_Common_Empty_error" = "Something went wrong";
+"Delight_Common_Empty_conversation" = "No conversation yet";
+"Delight_Common_Empty_messages" = "No messages";
+"Delight_Common_Empty_error" = "Something went wrong";
 
 // MARK: - COMMON ALERT
-"SBA_Common_Alert_delete" = "Are you sure you want to delete?";
-"SBA_Common_Alert_allowCameraAccess" = "Please allow camera usage from settings";
-"SBA_Common_Alert_allowPhotoLibraryAccess" = "Please Allow PhotoLibrary Access";
-"SBA_Common_Alert_allowPhotoLibraryAccessMessage" = "PhotoLibrary access required to get your photos and videos";
-"SBA_Common_Alert_allowMicrophoneAccess" = "Please allow microphone usage from settings";
-"SBA_Common_Alert_exceededSizeLimit" = "The maximum size per file is  %dMB.";
-"SBA_Common_Alert_noSupportedFileTypes" = "No supported file types available.";
-"SBA_Common_Alert_notSupportedImageType" = "Unsupported image file type.";
-"SBA_Common_Alert_maxImageSelection" = "Select up to %d photos.";
-"SBA_Common_Alert_someFilesExcluded" = "Some files were excluded due to upload restrictions. Please add them one at a time.";
-"SBA_Common_Alert_replaceAttachmentTitle" = "Replace attachment?";
-"SBA_Common_Alert_replaceAttachmentMessage" = "Uploading a different file type will replace the current one.";
-"SBA_Common_Alert_busyServerTitle" = "Something went wrong.\nYou'll be reconnected\nshortly.";
-"SBA_Common_Alert_busyServerMessage" = "Estimated waiting time:";
-"SBA_Common_Error_exceededSizeLimit" = "The maximum size per file is %dMB.";
+"Delight_Common_Alert_delete" = "Are you sure you want to delete?";
+"Delight_Common_Alert_allowCameraAccess" = "Please allow camera usage from settings";
+"Delight_Common_Alert_allowPhotoLibraryAccess" = "Please Allow PhotoLibrary Access";
+"Delight_Common_Alert_allowPhotoLibraryAccessMessage" = "PhotoLibrary access required to get your photos and videos";
+"Delight_Common_Alert_allowMicrophoneAccess" = "Please allow microphone usage from settings";
+"Delight_Common_Alert_exceededSizeLimit" = "The maximum size per file is  %dMB.";
+"Delight_Common_Alert_noSupportedFileTypes" = "No supported file types available.";
+"Delight_Common_Alert_notSupportedImageType" = "Unsupported image file type.";
+"Delight_Common_Alert_maxImageSelection" = "Select up to %d photos.";
+"Delight_Common_Alert_someFilesExcluded" = "Some files were excluded due to upload restrictions. Please add them one at a time.";
+"Delight_Common_Alert_replaceAttachmentTitle" = "Replace attachment?";
+"Delight_Common_Alert_replaceAttachmentMessage" = "Uploading a different file type will replace the current one.";
+"Delight_Common_Alert_busyServerTitle" = "Something went wrong.\nYou'll be reconnected\nshortly.";
+"Delight_Common_Alert_busyServerMessage" = "Estimated waiting time:";
+"Delight_Common_Error_exceededSizeLimit" = "The maximum size per file is %dMB.";
 
 // MARK: - COMMON DATE FORMAT
-"SBA_Common_DateFormat_yesterday" = "Yesterday";
+"Delight_Common_DateFormat_yesterday" = "Yesterday";
 
 // MARK: - CONVERSATION HEADER
-"SBA_Conversation_Header_noMembers" = "(No members)";
+"Delight_Conversation_Header_noMembers" = "(No members)";
 
 // MARK: - CONVERSATION INPUT PLACEHOLDER
-"SBA_Conversation_Input_Placeholder_normal" = "Ask a question";
-"SBA_Conversation_Input_Placeholder_streaming" = "Waiting for the agent's reply...";
-"SBA_Conversation_Input_Placeholder_closeConversation" = "Chat is unavailable in this channel";
-"SBA_Conversation_Input_Placeholder_noConversation" = "Waiting for the agent's reply...";
-"SBA_Conversation_Input_Placeholder_suggestedReplies" = "Select an option to continue";
-"SBA_Conversation_Input_Placeholder_chatUnavailable" = "Chat is unavailable in this channel";
-"SBA_Conversation_Input_Placeholder_steward" = "Processing your request...";
+"Delight_Conversation_Input_Placeholder_normal" = "Ask a question";
+"Delight_Conversation_Input_Placeholder_streaming" = "Waiting for the agent's reply...";
+"Delight_Conversation_Input_Placeholder_closeConversation" = "Chat is unavailable in this channel";
+"Delight_Conversation_Input_Placeholder_noConversation" = "Waiting for the agent's reply...";
+"Delight_Conversation_Input_Placeholder_suggestedReplies" = "Select an option to continue";
+"Delight_Conversation_Input_Placeholder_chatUnavailable" = "Chat is unavailable in this channel";
+"Delight_Conversation_Input_Placeholder_steward" = "Processing your request...";
 
 // MARK: - CONVERSATION HANDOFF
-"SBA_Conversation_Handoff_title" = "Request handoff?";
-"SBA_Conversation_Handoff_description" = "You'll be transferred to a human agent. Your conversation history will be shared.";
-"SBA_Conversation_Handoff_positiveText" = "Handoff";
-"SBA_Conversation_Handoff_negativeText" = "Cancel";
+"Delight_Conversation_Handoff_title" = "Request handoff?";
+"Delight_Conversation_Handoff_description" = "You'll be transferred to a human agent. Your conversation history will be shared.";
+"Delight_Conversation_Handoff_positiveText" = "Handoff";
+"Delight_Conversation_Handoff_negativeText" = "Cancel";
 
 // MARK: - CONVERSATION USER MEMORY
-"SBA_Conversation_UserMemory_alertTitleState" = "Memory";
-"SBA_Conversation_UserMemory_alertTitleStatus" = "User memory usage status";
-"SBA_Conversation_UserMemory_descriptionOn" = "Memory is **turned on**.\nIt remembers your conversation history to provide personalized responses tailored to your previous questions and preferences.";
-"SBA_Conversation_UserMemory_descriptionOff" = "Memory is **turned off**.\nIf turned on, it will remember your conversation history to provide personalized responses tailored to your previous questions and preferences.";
-"SBA_Conversation_UserMemory_use" = "Use";
-"SBA_Conversation_UserMemory_dontUse" = "Don't use";
-"SBA_Conversation_UserMemory_keepUsing" = "Keep using";
-"SBA_Conversation_UserMemory_disableAndDelete" = "Disable & Delete memory";
-"SBA_Conversation_UserMemory_disable" = "Disable";
-"SBA_Conversation_UserMemory_keepOff" = "Keep off";
-"SBA_Conversation_UserMemory_enable" = "Enable memory";
-"SBA_Conversation_UserMemory_close" = "Close";
-"SBA_Conversation_UserMemory_errorToast" = "Failed to update memory state. Please try again.";
+"Delight_Conversation_UserMemory_alertTitleState" = "Memory";
+"Delight_Conversation_UserMemory_alertTitleStatus" = "User memory usage status";
+"Delight_Conversation_UserMemory_descriptionOn" = "Memory is **turned on**.\nIt remembers your conversation history to provide personalized responses tailored to your previous questions and preferences.";
+"Delight_Conversation_UserMemory_descriptionOff" = "Memory is **turned off**.\nIf turned on, it will remember your conversation history to provide personalized responses tailored to your previous questions and preferences.";
+"Delight_Conversation_UserMemory_use" = "Use";
+"Delight_Conversation_UserMemory_dontUse" = "Don't use";
+"Delight_Conversation_UserMemory_keepUsing" = "Keep using";
+"Delight_Conversation_UserMemory_disableAndDelete" = "Disable & Delete memory";
+"Delight_Conversation_UserMemory_disable" = "Disable";
+"Delight_Conversation_UserMemory_keepOff" = "Keep off";
+"Delight_Conversation_UserMemory_enable" = "Enable memory";
+"Delight_Conversation_UserMemory_close" = "Close";
+"Delight_Conversation_UserMemory_errorToast" = "Failed to update memory state. Please try again.";
 
 // MARK: - CONVERSATION LIST
-"SBA_Conversation_List_UnknownMessage_title" = "(Unknown message type)";
-"SBA_Conversation_List_UnknownMessage_description" = "Can't read this message.";
-"SBA_Conversation_List_PoweredByMessage_title" = "Powered by Sendbird";
+"Delight_Conversation_List_UnknownMessage_title" = "(Unknown message type)";
+"Delight_Conversation_List_UnknownMessage_description" = "Can't read this message.";
+"Delight_Conversation_List_PoweredByMessage_title" = "Powered by Delight.ai";
 
 // MARK: - MESSAGE TEMPLATE
-"SBA_Conversation_List_MessageTemplate_errorTitle" = "(Template error)";
-"SBA_Conversation_List_MessageTemplate_errorSubtitle" = "Can't read this message template.";
-"SBA_Conversation_List_NewMessageInfo_countFormatTitle" = "%d new message";
-"SBA_Conversation_List_NewMessageInfo_maxCountFormatTitle" = "%d+ new message";
+"Delight_Conversation_List_MessageTemplate_errorTitle" = "(Template error)";
+"Delight_Conversation_List_MessageTemplate_errorSubtitle" = "Can't read this message template.";
+"Delight_Conversation_List_NewMessageInfo_countFormatTitle" = "%d new message";
+"Delight_Conversation_List_NewMessageInfo_maxCountFormatTitle" = "%d+ new message";
 
 // MARK: - USER
-"SBA_Conversation_List_User_me" = "(You)";
-"SBA_Conversation_List_User_noName" = "(No name)";
+"Delight_Conversation_List_User_me" = "(You)";
+"Delight_Conversation_List_User_noName" = "(No name)";
 
 // MARK: - CONVERSATION CLOSED
-"SBA_Conversation_List_Closed_title" = "Your conversation has ended.";
-"SBA_Conversation_List_Closed_talkToAgent" = "Start a conversation";
+"Delight_Conversation_List_Closed_title" = "Your conversation has ended.";
+"Delight_Conversation_List_Closed_talkToAgent" = "Start a conversation";
 
 // MARK: - CSAT
-"SBA_Conversation_List_CSAT_topTitleNormal" = "Your feedback matters to us";
-"SBA_Conversation_List_CSAT_topTitleSubmitted" = "Successfully submitted.";
-"SBA_Conversation_List_CSAT_resolutionTitle" = "Was your issue resolved?";
-"SBA_Conversation_List_CSAT_resolutionYes" = "Yes, thank you! 👍";
-"SBA_Conversation_List_CSAT_resolutionNo" = "No, that didn’t help.";
-"SBA_Conversation_List_CSAT_satisfactionTitle" = "How would you rate your experience?";
-"SBA_Conversation_List_CSAT_satisfactionInputPlaceholder" = "Share your feedback";
-"SBA_Conversation_List_CSAT_expiredTitle" = "We're sorry, the survey period has ended.";
-"SBA_Conversation_List_CSAT_followUpOptionalTitle" = "(optional)";
-"SBA_Conversation_List_CSAT_followUpFreeTextErrorTitle" = "This field is required.";
-"SBA_Conversation_List_CSAT_followUpSingleChoiceErrorTitle" = "This question is required";
-"SBA_Conversation_List_CSAT_optionalTitle" = "(optional)";
+"Delight_Conversation_List_CSAT_topTitleNormal" = "Your feedback matters to us";
+"Delight_Conversation_List_CSAT_topTitleSubmitted" = "Successfully submitted.";
+"Delight_Conversation_List_CSAT_resolutionTitle" = "Was your issue resolved?";
+"Delight_Conversation_List_CSAT_resolutionYes" = "Yes, thank you! 👍";
+"Delight_Conversation_List_CSAT_resolutionNo" = "No, that didn’t help.";
+"Delight_Conversation_List_CSAT_satisfactionTitle" = "How would you rate your experience?";
+"Delight_Conversation_List_CSAT_satisfactionInputPlaceholder" = "Share your feedback";
+"Delight_Conversation_List_CSAT_expiredTitle" = "We're sorry, the survey period has ended.";
+"Delight_Conversation_List_CSAT_followUpOptionalTitle" = "(optional)";
+"Delight_Conversation_List_CSAT_followUpFreeTextErrorTitle" = "This field is required.";
+"Delight_Conversation_List_CSAT_followUpSingleChoiceErrorTitle" = "This question is required";
+"Delight_Conversation_List_CSAT_optionalTitle" = "(optional)";
 
 // MARK: - FEEDBACK
-"SBA_Conversation_List_Feedback_good" = "Good";
-"SBA_Conversation_List_Feedback_bad" = "Bad";
-"SBA_Conversation_List_Feedback_Alert_title" = "Submit feedback";
-"SBA_Conversation_List_Feedback_Alert_submit" = "Submit";
-"SBA_Conversation_List_Feedback_Alert_cancel" = "Cancel";
-"SBA_Conversation_List_Feedback_Alert_commentTitle" = "Comment (optional)";
-"SBA_Conversation_List_Feedback_Alert_commentPlaceHolder" = "Leave a comment";
-"SBA_Conversation_List_Feedback_edit" = "Edit feedback";
-"SBA_Conversation_List_Feedback_remove" = "Remove feedback";
+"Delight_Conversation_List_Feedback_good" = "Good";
+"Delight_Conversation_List_Feedback_bad" = "Bad";
+"Delight_Conversation_List_Feedback_Alert_title" = "Submit feedback";
+"Delight_Conversation_List_Feedback_Alert_submit" = "Submit";
+"Delight_Conversation_List_Feedback_Alert_cancel" = "Cancel";
+"Delight_Conversation_List_Feedback_Alert_commentTitle" = "Comment (optional)";
+"Delight_Conversation_List_Feedback_Alert_commentPlaceHolder" = "Leave a comment";
+"Delight_Conversation_List_Feedback_edit" = "Edit feedback";
+"Delight_Conversation_List_Feedback_remove" = "Remove feedback";
 
 // MARK: - FAILED MESSAGE
-"SBA_Conversation_List_FailedMessage_retry" = "Retry";
-"SBA_Conversation_List_FailedMessage_delete" = "Delete";
-"SBA_Conversation_List_AttachmentIndicator_fileAttachedFormat" = "%d file attached";
-"SBA_Conversation_List_AttachmentIndicator_filesAttachedFormat" = "%d files attached";
-"SBA_Conversation_List_DeskTicketClosure_confirm" = "Yes, it's resolved";
-"SBA_Conversation_List_DeskTicketClosure_decline" = "No, I still need help";
-"SBA_Conversation_List_DeskTicketClosure_errorMessage" = "Failed to update the resolution status. Please try again.";
+"Delight_Conversation_List_FailedMessage_retry" = "Retry";
+"Delight_Conversation_List_FailedMessage_delete" = "Delete";
+"Delight_Conversation_List_AttachmentIndicator_fileAttachedFormat" = "%d file attached";
+"Delight_Conversation_List_AttachmentIndicator_filesAttachedFormat" = "%d files attached";
+"Delight_Conversation_List_DeskTicketClosure_confirm" = "Yes, it's resolved";
+"Delight_Conversation_List_DeskTicketClosure_decline" = "No, I still need help";
+"Delight_Conversation_List_DeskTicketClosure_errorMessage" = "Failed to update the resolution status. Please try again.";
 
 // MARK: - CONVERSATION LIST
-"SBA_ConversationList_Header_headerTitle" = "Conversations";
-"SBA_ConversationList_List_defaultTopic" = "No category";
-"SBA_ConversationList_List_closeStatus" = "Ended";
-"SBA_ConversationList_List_dateJustNow" = "Just now";
-"SBA_ConversationList_List_dateMinuteFormat" = "%d minutes ago";
-"SBA_ConversationList_List_dateHourFormat" = "%d hours ago";
-"SBA_ConversationList_List_lastMessageFile" = "File";
-"SBA_ConversationList_List_lastMessagePhotosFormat" = "%d photos";
-"SBA_ConversationList_List_lastMessageFilesFormat" = "%d files";
-"SBA_ConversationList_Footer_talkToAgent" = "Start a conversation";
+"Delight_ConversationList_Header_headerTitle" = "Conversations";
+"Delight_ConversationList_List_defaultTopic" = "No category";
+"Delight_ConversationList_List_closeStatus" = "Ended";
+"Delight_ConversationList_List_dateJustNow" = "Just now";
+"Delight_ConversationList_List_dateMinuteFormat" = "%d minutes ago";
+"Delight_ConversationList_List_dateHourFormat" = "%d hours ago";
+"Delight_ConversationList_List_lastMessageFile" = "File";
+"Delight_ConversationList_List_lastMessagePhotosFormat" = "%d photos";
+"Delight_ConversationList_List_lastMessageFilesFormat" = "%d files";
+"Delight_ConversationList_Footer_talkToAgent" = "Start a conversation";
 
 // MARK: - CITATION
-"SBA_Conversation_List_Citation_title" = "Source";
+"Delight_Conversation_List_Citation_title" = "Source";
 
 // MARK: - NEW MESSAGE
-"SBA_Conversation_List_NewMessageView_title" = "New Message";
+"Delight_Conversation_List_NewMessageView_title" = "New Message";
 
 
 // MARK: - ACCESSIBILITY - LAUNCHER
-"SBA_Accessibility_Launcher_openChat" = "Open conversation";
-"SBA_Accessibility_Launcher_closeChat" = "Close conversation";
-"SBA_Accessibility_Launcher_newMessagesAvailable" = "New messages available";
+"Delight_Accessibility_Launcher_openChat" = "Open conversation";
+"Delight_Accessibility_Launcher_closeChat" = "Close conversation";
+"Delight_Accessibility_Launcher_newMessagesAvailable" = "New messages available";
 
 // MARK: - ACCESSIBILITY - HEADER
-"SBA_Accessibility_Header_closeConversation" = "Close conversation";
-"SBA_Accessibility_Header_menu" = "Menu";
-"SBA_Accessibility_Header_connectToAgent" = "Talk to human agent";
-"SBA_Accessibility_Header_conversationList" = "Conversations";
-"SBA_Accessibility_Header_userMemory" = "Manage memory";
+"Delight_Accessibility_Header_closeConversation" = "Close conversation";
+"Delight_Accessibility_Header_menu" = "Menu";
+"Delight_Accessibility_Header_connectToAgent" = "Talk to human agent";
+"Delight_Accessibility_Header_conversationList" = "Conversations";
+"Delight_Accessibility_Header_userMemory" = "Manage memory";
 
 // MARK: - ACCESSIBILITY - INPUT
-"SBA_Accessibility_Input_messageInput" = "Message";
-"SBA_Accessibility_Input_sendMessage" = "Send message";
-"SBA_Accessibility_Input_attachFile" = "Attach file";
+"Delight_Accessibility_Input_messageInput" = "Message";
+"Delight_Accessibility_Input_sendMessage" = "Send message";
+"Delight_Accessibility_Input_attachFile" = "Attach file";
 
 // MARK: - ACCESSIBILITY - MESSAGE
-"SBA_Accessibility_Message_mePrefix" = "Me";
-"SBA_Accessibility_Message_systemMessage" = "System message";
-"SBA_Accessibility_Message_imageLabel" = "Image";
-"SBA_Accessibility_Message_fileFormat" = "File: %@";
-"SBA_Accessibility_Message_imageFileFormat" = "Image file: %@";
-"SBA_Accessibility_Message_videoFileFormat" = "Video file: %@";
-"SBA_Accessibility_Message_pdfFileFormat" = "PDF file: %@";
-"SBA_Accessibility_Message_audioFileFormat" = "Audio file: %@";
-"SBA_Accessibility_Message_file" = "File";
-"SBA_Accessibility_Message_imageFile" = "Image file";
-"SBA_Accessibility_Message_videoFile" = "Video file";
-"SBA_Accessibility_Message_pdfFile" = "PDF file";
-"SBA_Accessibility_Message_audioFile" = "Audio file";
-"SBA_Accessibility_Message_imagesFormat" = "%d images";
-"SBA_Accessibility_Message_filesFormat" = "%d files";
-"SBA_Accessibility_Message_codeBlock" = "code block";
+"Delight_Accessibility_Message_mePrefix" = "Me";
+"Delight_Accessibility_Message_systemMessage" = "System message";
+"Delight_Accessibility_Message_imageLabel" = "Image";
+"Delight_Accessibility_Message_fileFormat" = "File: %@";
+"Delight_Accessibility_Message_imageFileFormat" = "Image file: %@";
+"Delight_Accessibility_Message_videoFileFormat" = "Video file: %@";
+"Delight_Accessibility_Message_pdfFileFormat" = "PDF file: %@";
+"Delight_Accessibility_Message_audioFileFormat" = "Audio file: %@";
+"Delight_Accessibility_Message_file" = "File";
+"Delight_Accessibility_Message_imageFile" = "Image file";
+"Delight_Accessibility_Message_videoFile" = "Video file";
+"Delight_Accessibility_Message_pdfFile" = "PDF file";
+"Delight_Accessibility_Message_audioFile" = "Audio file";
+"Delight_Accessibility_Message_imagesFormat" = "%d images";
+"Delight_Accessibility_Message_filesFormat" = "%d files";
+"Delight_Accessibility_Message_codeBlock" = "code block";
 
 // MARK: - ACCESSIBILITY - CSAT
-"SBA_Accessibility_CSAT_good" = "Good";
-"SBA_Accessibility_CSAT_bad" = "Bad";
-"SBA_Accessibility_CSAT_submitButton" = "Submit";
-"SBA_Accessibility_CSAT_submitted" = "Submitted";
-"SBA_Accessibility_CSAT_enterAnswer" = "Enter answer";
-"SBA_Accessibility_CSAT_satisfactionSurvey" = "Satisfaction survey";
-"SBA_Accessibility_CSAT_scoreValueFormat" = "%d out of 5 — %@";
+"Delight_Accessibility_CSAT_good" = "Good";
+"Delight_Accessibility_CSAT_bad" = "Bad";
+"Delight_Accessibility_CSAT_submitButton" = "Submit";
+"Delight_Accessibility_CSAT_submitted" = "Submitted";
+"Delight_Accessibility_CSAT_enterAnswer" = "Enter answer";
+"Delight_Accessibility_CSAT_satisfactionSurvey" = "Satisfaction survey";
+"Delight_Accessibility_CSAT_scoreValueFormat" = "%d out of 5 — %@";
 
 // MARK: - ACCESSIBILITY - FEEDBACK
-"SBA_Accessibility_Feedback_like" = "Like";
-"SBA_Accessibility_Feedback_dislike" = "Dislike";
-"SBA_Accessibility_Feedback_submitComment" = "Submit";
-"SBA_Accessibility_Feedback_enterComment" = "Enter comment";
+"Delight_Accessibility_Feedback_like" = "Like";
+"Delight_Accessibility_Feedback_dislike" = "Dislike";
+"Delight_Accessibility_Feedback_submitComment" = "Submit";
+"Delight_Accessibility_Feedback_enterComment" = "Enter comment";
 
 // MARK: - ACCESSIBILITY - IMAGE VIEWER
-"SBA_Accessibility_ImageViewer_closeViewer" = "Close image viewer";
-"SBA_Accessibility_ImageViewer_previousImage" = "Previous image";
-"SBA_Accessibility_ImageViewer_nextImage" = "Next image";
-"SBA_Accessibility_ImageViewer_viewerFormat" = "Image viewer, %2$d of %1$d";
-"SBA_Accessibility_ImageViewer_viewImage" = "View image";
+"Delight_Accessibility_ImageViewer_closeViewer" = "Close image viewer";
+"Delight_Accessibility_ImageViewer_previousImage" = "Previous image";
+"Delight_Accessibility_ImageViewer_nextImage" = "Next image";
+"Delight_Accessibility_ImageViewer_viewerFormat" = "Image viewer, %2$d of %1$d";
+"Delight_Accessibility_ImageViewer_viewImage" = "View image";
 
 // MARK: - ACCESSIBILITY - SCROLL INDICATOR
-"SBA_Accessibility_ScrollIndicator_scrollToBottom" = "Scroll to bottom";
-"SBA_Accessibility_ScrollIndicator_newMessagesFormat" = "%d new messages";
+"Delight_Accessibility_ScrollIndicator_scrollToBottom" = "Scroll to bottom";
+"Delight_Accessibility_ScrollIndicator_newMessagesFormat" = "%d new messages";
 
 // MARK: - ACCESSIBILITY - HINT
-"SBA_Accessibility_Hint_sendMessage" = "Sends the message";
-"SBA_Accessibility_Hint_openConversation" = "Opens the conversation";
-"SBA_Accessibility_Hint_openChat" = "Opens the conversation";
-"SBA_Accessibility_Hint_closeChat" = "Closes the conversation";
-"SBA_Accessibility_Hint_closeConversation" = "Closes the conversation";
-"SBA_Accessibility_Hint_openMenu" = "Opens the menu";
-"SBA_Accessibility_Hint_connectToAgent" = "Escalates to a human agent";
-"SBA_Accessibility_Hint_attachFile" = "Opens file attachment options";
-"SBA_Accessibility_Hint_viewNewMessages" = "Scrolls to new messages";
-"SBA_Accessibility_Hint_openFile" = "Opens the file";
-"SBA_Accessibility_Hint_openImage" = "Opens the image";
-"SBA_Accessibility_Hint_sendReply" = "Sends this reply";
-"SBA_Accessibility_Hint_selectRating" = "Selects this rating";
-"SBA_Accessibility_Hint_userMemoryOn" = "Memory is on";
-"SBA_Accessibility_Hint_userMemoryOff" = "Memory is off";
+"Delight_Accessibility_Hint_sendMessage" = "Sends the message";
+"Delight_Accessibility_Hint_openConversation" = "Opens the conversation";
+"Delight_Accessibility_Hint_openChat" = "Opens the conversation";
+"Delight_Accessibility_Hint_closeChat" = "Closes the conversation";
+"Delight_Accessibility_Hint_closeConversation" = "Closes the conversation";
+"Delight_Accessibility_Hint_openMenu" = "Opens the menu";
+"Delight_Accessibility_Hint_connectToAgent" = "Escalates to a human agent";
+"Delight_Accessibility_Hint_attachFile" = "Opens file attachment options";
+"Delight_Accessibility_Hint_viewNewMessages" = "Scrolls to new messages";
+"Delight_Accessibility_Hint_openFile" = "Opens the file";
+"Delight_Accessibility_Hint_openImage" = "Opens the image";
+"Delight_Accessibility_Hint_sendReply" = "Sends this reply";
+"Delight_Accessibility_Hint_selectRating" = "Selects this rating";
+"Delight_Accessibility_Hint_userMemoryOn" = "Memory is on";
+"Delight_Accessibility_Hint_userMemoryOff" = "Memory is off";
 
 // MARK: - ACCESSIBILITY - ANNOUNCE
-"SBA_Accessibility_Announce_conversationFormat" = "Conversation with %@";
-"SBA_Accessibility_Announce_conversationListFormat" = "Conversations, %d total";
-"SBA_Accessibility_Announce_typingFormat" = "%@ is typing";
-"SBA_Accessibility_Announce_conversationClosed" = "Conversation has ended";
-"SBA_Accessibility_Announce_connectedToAgent" = "Connected to human agent";
-"SBA_Accessibility_Announce_conversationResolved" = "Conversation resolved";
-"SBA_Accessibility_Announce_newMessage" = "New message";
-"SBA_Accessibility_Announce_sendFailed" = "Message send failed";
-"SBA_Accessibility_Announce_loading" = "Loading";
-"SBA_Accessibility_Announce_loadingComplete" = "Complete";
-"SBA_Accessibility_Announce_inputDisabled" = "Chat is unavailable in this channel";
-"SBA_Accessibility_Announce_surveySubmitted" = "Satisfaction survey submitted";
-"SBA_Accessibility_Announce_surveyExpired" = "Survey period ended";
-"SBA_Accessibility_Announce_feedbackSubmitted" = "Feedback has been submitted";
+"Delight_Accessibility_Announce_conversationFormat" = "Conversation with %@";
+"Delight_Accessibility_Announce_conversationListFormat" = "Conversations, %d total";
+"Delight_Accessibility_Announce_typingFormat" = "%@ is typing";
+"Delight_Accessibility_Announce_conversationClosed" = "Conversation has ended";
+"Delight_Accessibility_Announce_connectedToAgent" = "Connected to human agent";
+"Delight_Accessibility_Announce_conversationResolved" = "Conversation resolved";
+"Delight_Accessibility_Announce_newMessage" = "New message";
+"Delight_Accessibility_Announce_sendFailed" = "Message send failed";
+"Delight_Accessibility_Announce_loading" = "Loading";
+"Delight_Accessibility_Announce_loadingComplete" = "Complete";
+"Delight_Accessibility_Announce_inputDisabled" = "Chat is unavailable in this channel";
+"Delight_Accessibility_Announce_surveySubmitted" = "Satisfaction survey submitted";
+"Delight_Accessibility_Announce_surveyExpired" = "Survey period ended";
+"Delight_Accessibility_Announce_feedbackSubmitted" = "Feedback has been submitted";
 
 // MARK: - ACCESSIBILITY - STATE
-"SBA_Accessibility_State_selected" = "Selected";
-"SBA_Accessibility_State_fileSelectedFormat" = "%@, selected";
+"Delight_Accessibility_State_selected" = "Selected";
+"Delight_Accessibility_State_fileSelectedFormat" = "%@, selected";
 
 // MARK: - ACCESSIBILITY - CONVERSATION CELL
-"SBA_Accessibility_ConversationCell_unreadMessagesFormat" = "%d unread messages";
+"Delight_Accessibility_ConversationCell_unreadMessagesFormat" = "%d unread messages";
 
 // MARK: - ACCESSIBILITY - ACTION
-"SBA_Accessibility_Action_copyMessage" = "Copy message";
-"SBA_Accessibility_Action_deleteMessage" = "Delete message";
-"SBA_Accessibility_Action_removeFileFormat" = "Remove %@";
-"SBA_Accessibility_Action_removeFile" = "Remove";
-"SBA_Accessibility_Action_cancelTasks" = "Cancel tasks";
+"Delight_Accessibility_Action_copyMessage" = "Copy message";
+"Delight_Accessibility_Action_deleteMessage" = "Delete message";
+"Delight_Accessibility_Action_removeFileFormat" = "Remove %@";
+"Delight_Accessibility_Action_removeFile" = "Remove";
+"Delight_Accessibility_Action_cancelTasks" = "Cancel tasks";
 
 
 // MARK: - ACCESSIBILITY - CONVERSATION
-"SBA_Accessibility_Conversation_newMessage" = "New messages, scroll to bottom";
-"SBA_Accessibility_Conversation_poweredBySendbird" = "Powered by Sendbird";
+"Delight_Accessibility_Conversation_newMessage" = "New messages, scroll to bottom";
+"Delight_Accessibility_Conversation_poweredBy" = "Powered by Delight.ai";
 
 // https://docs.google.com/spreadsheets/d/14JHjaM3Y9sNITSc3ej1QZT39tUGehuCKhSoL9_4GF6I/edit?gid=0#gid=0

@@ -37,8 +37,8 @@ Edit the `Localizable.strings` files per language:
 ### `Localizable.strings` (English)
 
 ```swift
-"SBA_Common_cancel" = "Cancel";
-"SBA_Common_retry" = "Retry";
+"Delight_Common_cancel" = "Cancel";
+"Delight_Common_retry" = "Retry";
 ...
 ```
 
