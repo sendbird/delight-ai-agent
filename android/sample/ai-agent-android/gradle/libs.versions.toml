@@ -32,7 +32,7 @@ viewpager2 = "1.0.0"
 markwon = "4.6.2"
 kotlinBom = "2.1.21"
 sdkUikit = "3.23.0"
-sdkAiAgentMessenger = "2.0.0-beta.1"
+sdkAiAgentMessenger = "2.0.0-beta.2"
 sdkDesk = "1.1.6"
 sdkMockk = "1.13.4"
 sdkMockkAndroid = "1.13.3"
@@ -59,7 +59,7 @@ okhttp-dnsoverhttps = { group = "com.squareup.okhttp3", name = "okhttp-dnsoverht
 wire-runtime = { group = "com.squareup.wire", name = "wire-runtime", version.ref = "wireRuntime" }
 sdk-sendbird-message-template = { group = "com.sendbird.sdk", name = "message-template", version.ref = "sdkSendbirdMessageTemplate" }
 sdk-sendbird-uikit = { group = "com.sendbird.sdk", name = "uikit", version.ref = "sdkUikit" }
-sdk-sendbird-aiagent-messenger = { group = "com.sendbird.sdk", name = "ai-agent-messenger", version.ref = "sdkAiAgentMessenger" }
+sdk-delight-aiagent-messenger = { group = "com.delight.sdk", name = "ai-agent-messenger", version.ref = "sdkAiAgentMessenger" }
 sdk-sendbird-desk = { group = "com.sendbird.sdk", name = "sendbird-desk-android-sdk", version.ref = "sdkDesk" }
 noties-markwon = { group = "io.noties.markwon", name = "core", version.ref = "markwon" }
 noties-markwon-image-glide = { module = "io.noties.markwon:image-glide", version.ref = "markwon" }

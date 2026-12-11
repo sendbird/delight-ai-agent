@@ -6,12 +6,12 @@ plugins {
 
 val MESSENGER_VERSION: String by project
 android {
-    namespace = "com.sendbird.sdk.aiagent.sample"
+    namespace = "com.delight.sdk.aiagent.sample"
     compileSdk = 35
     version = MESSENGER_VERSION
 
     defaultConfig {
-        applicationId = "com.sendbird.sdk.aiagent.sample"
+        applicationId = "com.delight.sdk.aiagent.sample"
         minSdk = 21
         targetSdk = 35
         versionCode = 1
@@ -68,7 +68,7 @@ kotlin {
 }
 
 dependencies {
-    api(libs.sdk.sendbird.aiagent.messenger)
+    api(libs.sdk.delight.aiagent.messenger)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

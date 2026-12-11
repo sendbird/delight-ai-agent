@@ -7,6 +7,44 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:1096745601007:android:5b54a9103a4e0fbb84581a",
+        "android_client_info": {
+          "package_name": "com.delight.sdk.aiagent.sample"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsMqYa0pxUcKf73hjTLLGJ20zWVGZZGKU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1096745601007:android:6424f1b67a7e476884581a",
+        "android_client_info": {
+          "package_name": "com.sendbird.sdk.aiagent.jet.sample"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsMqYa0pxUcKf73hjTLLGJ20zWVGZZGKU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:1096745601007:android:1d288a6178057e6984581a",
         "android_client_info": {
           "package_name": "com.sendbird.sdk.aiagent.sample"
