@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.50.0 (Dec 18, 2026) with ChatSDK ^4.22.19
+
+
+### Minor Changes
+
+- Add optional `pending_custom_message_template_ids` to `ExtendedMessagePayload` for custom message template IDs announced by an in-progress AI agent reply
+- Add `pending_custom_message_template_ids` to the `extendedMessagePayload` that `IncomingMessageLayout.CustomMessageTemplate` receives while a reply is streaming, so custom UIs can reserve space for cards that will appear when the reply finishes
+
+### Patch Changes
+
+- Fix conversation list failing to load when filtered to a single conversation status (open or closed)
+- Fix unread badge failing to load when the conversation list is filtered by status
+
 ## v1.49.0 (Dec 09, 2026) with ChatSDK ^4.22.19
 
 
