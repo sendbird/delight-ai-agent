@@ -297,6 +297,38 @@ function MyCustomMessageTemplate({ extendedMessagePayload }: Props) {
 }
 ```
 
+##### Keep a placeholder until its card renders
+
+Use `useConversationContext().messageSource.messages` in React Web and React
+Native to read `message.extendedMessagePayload.pending_custom_message_template_ids`
+from the first streaming message. This works during the initial typing hold,
+before the message row mounts. Web also exposes the hint to the custom-template
+slot once the row appears.
+
+Keep one reservation per conversation, `messageId`, and template ID. Additional
+streaming updates may keep the same IDs. The terminal update removes the hint
+and supplies the final `custom_message_templates`. If the final source message
+has a matching renderable template, keep its placeholder until the corresponding
+custom card mounts. The `IncomingMessageLayout.CustomMessageTemplate` slot
+receives the final templates after text animation. Use only the slot to render
+completed cards when you use this handoff.
+
+The [Web example](../examples/pending-custom-message-templates.web.tsx) remembers
+announced IDs in the incoming row template. The custom-template slot renders
+each placeholder and its completed card inside the same keyed region of that row.
+The placeholder becomes visible when the SDK reveals the row after the typing hold.
+Size the region for your card so the handoff does not increase the list height.
+Use your app's card registry to decide whether a terminal entry is renderable.
+A preconfigured static card can render by ID alone. A response-backed card should
+validate its response.
+
+Release a reservation when the message finishes without a matching renderable
+card, the app cancels the request, or the conversation changes. Give streaming
+reservations an inactivity deadline that restarts as updates arrive. This clears
+the reservation if the stream stops without a final update. Stop that deadline
+once the terminal message arrives. Skip new reservations for closed conversation
+history. The default messenger does not show a card placeholder.
+
 ##### How to handle a fallback and an error {#a-fallback-ui-for-unregistered-template}
 
 Refer to the snippets in the tabs in the case of exceptions such as:
