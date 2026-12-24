@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.50.1 (Dec 24, 2026) with ChatSDK ^4.22.20
+
+
+### Patch Changes
+
+- Now requires `@sendbird/chat` `^4.22.20`
+- Fix the media viewer for multiple-file messages so it only pages through images and videos, skipping attached documents
+- Fix the active conversation's open/closed status not updating, or reverting to a stale value, when the channel changed shortly after another update
+- Fix `fixed` scroll mode leaving empty space under the last reply of a restored conversation, or under a reply streamed into one paragraph, and pushing the first question above the list when the footer grows back right after it is sent
+
 ## v1.50.0 (Dec 18, 2026) with ChatSDK ^4.22.19
 
 
