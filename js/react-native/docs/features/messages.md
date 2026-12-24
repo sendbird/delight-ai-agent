@@ -273,6 +273,15 @@ const MyCustomMessageTemplate = ({ extendedMessagePayload }: Props) => {
 };
 ```
 
+##### Keep a placeholder until its card renders
+
+Use `useConversationContext().messageSource.messages` to read
+`message.extendedMessagePayload.pending_custom_message_template_ids` during
+the initial typing hold. Use the [reservation hooks](../../../messenger-react/docs/examples/pending-custom-message-templates.ts)
+with your React Native placeholder. Let `IncomingMessageLayout.CustomMessageTemplate`
+render the final card after text animation. Report the card from its slot when
+it mounts so the reservation can be released.
+
 ##### How to handle a fallback and an error
 
 Refer to the snippets in the following sections in the case of exceptions such as:
