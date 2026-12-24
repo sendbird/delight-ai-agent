@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.34.2 (Dec 24, 2026) with ChatSDK ^4.22.20
+
+
+### Patch Changes
+
+- Now requires `@sendbird/chat` `^4.22.20`
+
 ## v1.34.1 (Dec 09, 2026) with ChatSDK ^4.22.19
 
 
